@@ -2,6 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Twelve frames</title>
 <meta name="claude:search" content="A quiet photography and editing puzzle game set across one day in Lagos. The player picks a feeling as a brief, takes twelve black and white photos of live illustrated scenes, choosing three of six places such as a market, a barber shop and the lagoon, then orders five photos for an audience that votes and five critics who each judge differently. Reactions depend on which photo came before. Darkroom red page with film strips. Based on the Kuleshov effect in film editing.">
+<meta name="description" content="One day in Lagos, one roll of film. Take twelve photos, then put five in an order that makes people feel something.">
+<meta property="og:title" content="Twelve frames"><meta property="og:description" content="One day in Lagos, one roll of film. Take twelve photos, then put five in an order that makes people feel something."><meta property="og:type" content="website">
+<meta property="og:url" content="https://chi-olly.github.io/twelve-frames/"><meta property="og:image" content="https://chi-olly.github.io/twelve-frames/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700&family=Saira:wght@450;650&display=swap">
 <style>
@@ -23,6 +26,9 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:3px}
 #demo div{display:grid;grid-template-columns:1fr 1fr;gap:4px}#demo b{grid-column:1/-1;font:700 clamp(20px,3vw,30px)/1.1 "Saira Condensed","Arial Narrow",sans-serif;padding-top:8px}
 #briefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#briefs button{text-align:left;padding:16px;font-size:21px;line-height:1.2;display:flex;flex-direction:column;gap:6px}#briefs small{font-weight:450;font-size:15px;line-height:1.4}
 #briefs button:hover{background:var(--w);color:var(--k)}
+#resume{margin:0 0 24px}
+#print{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px 28px;align-items:center;margin:28px 0 0}#printed{display:block;width:100%;aspect-ratio:9/16;background:var(--k);box-shadow:0 10px 40px #0007}#kept{margin:12px 0 0}
+@media(max-width:640px){#print{grid-template-columns:minmax(0,1fr)}}
 /* shoot */
 #shoot{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px 20px;align-items:start}
 #shoot header{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;align-items:end}#shoot header p{margin:0}#shoot h2{margin:0}
@@ -35,6 +41,9 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:3px}
 #roll{grid-column:1/-1}.film i{aspect-ratio:3/2;background:#3a1214;display:block}
 #legs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin:18px 0}#legs div{display:grid;gap:12px;align-content:start}#legs h2{margin:0}#legs button{padding:0;overflow:hidden;text-align:left}#legs button span{display:block;padding:10px 12px}#legs button canvas{opacity:.6}#legs button[aria-pressed=true] canvas{opacity:1}
 #route header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:0 20px}#route header>div{flex:1 1 300px}#begin{margin-bottom:14px;flex:none}
+/* critics' tastes */
+.wants{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 20px;font-size:15px;line-height:1.35}.wants b{display:block}
+@media(max-width:820px){.wants{grid-template-columns:minmax(0,1fr)}.wants b{display:inline}.wants b::after{content:": "}}
 /* verdict */
 #view{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}#view li{background:var(--k);padding:14px;border-radius:4px}#view li.on{background:#fff;color:var(--k)}#view b{display:block;line-height:1.2;margin-bottom:6px}#view li:not(.on) b::after{content:" (not won)";font-weight:450}
 #argue{background:var(--k);padding:16px;margin:0 0 20px}#argue p{margin-bottom:10px}.cut li>button{padding:6px 10px;font-size:14px}
@@ -66,16 +75,17 @@ details{margin-top:22px;max-width:70ch}summary{cursor:pointer;min-height:44px;fo
 </style></head><body><main>
 <section id="title"><canvas id="hero" role="img" aria-label="The lagoon at dusk, with three people waiting on a jetty"></canvas><h1>Twelve frames</h1><p>One day in Lagos, one roll of film, no deleting. Shoot twelve photos, then put five in an order that makes an audience feel something. What they feel depends on which photo came before.</p>
 <div id="demo" aria-label="The same face after three different photos reads as hungry, lonely or hopeful"></div>
-<h2>Pick a brief</h2><div id="briefs"></div></section>
-<section id="route" hidden><header><div><h1>Plan your day</h1><p id="want0"></p></div><button id="begin" class="go">Start the day</button></header><div id="legs"></div></section>
-<section id="shoot" hidden><header><div><h2 id="where"></h2><p id="want"></p></div><div class="row" id="top"><button id="mute" aria-pressed="false">Sound on</button><button id="next"></button></div></header>
+<button id="resume" class="go" hidden></button><h2>Pick a brief</h2><div id="briefs"></div></section>
+<section id="route" hidden><header><div><h1>Plan your day</h1><p id="want0"></p></div><button id="begin" class="go">Start the day</button></header><p>Five critics will judge your five photos. Win as many as you can.</p><ul class="wants"></ul><div id="legs"></div></section>
+<section id="shoot" hidden><header><div><h2 id="where"></h2><p id="want"></p><p id="pace"></p></div><div class="row" id="top"><button id="mute" aria-pressed="false">Sound on</button><button id="next"></button></div></header>
 <canvas id="scene" class="live" tabindex="0" role="img" aria-label="Live scene. Move the viewfinder with the arrow keys and press space to shoot."></canvas>
 <div id="side"><canvas id="finder" class="bw" role="img" aria-label="Viewfinder"></canvas><output id="seen"></output>
 <div id="zoom"><button data-z="0">Wide</button><button data-z="1">Medium</button><button data-z="2">Close</button></div><button id="snap" class="go"></button>
 <small class="mouse">Move over the scene and click to shoot. Scroll to change distance. Arrow keys, 1 to 3 and space also work.</small></div>
 <div id="roll" class="film"></div></section>
-<section id="edit" hidden><h1>Choose five, in order</h1><p id="want2"></p><div id="sheet" class="film"></div><h2>Your cut</h2><ol class="cut" id="cut"></ol><div class="row"><button id="show" class="go">Show it to the audience</button><button id="clear">Clear the cut</button></div></section>
+<section id="edit" hidden><h1>Choose five, in order</h1><p id="want2"></p><ul class="wants"></ul><div id="sheet" class="film"></div><h2>Your cut</h2><ol class="cut" id="cut"></ol><div class="row"><button id="show" class="go">Show it to the audience</button><button id="clear">Clear the cut</button></div></section>
 <section id="end" hidden><p id="score"></p><h2 id="line"></h2><p id="note"></p><ol class="cut" id="res"></ol><div id="argue" hidden></div><h2>What the five critics said</h2><ul id="view"></ul><div class="row" id="acts"></div>
+<div id="print" hidden><img id="printed" alt=""><div><h2>Your photo strip</h2><p><span class="mouse">Right-click the picture to save or copy it.</span><span class="touch">Press and hold the picture to save or share it.</span></p><div class="row"><button id="send" class="go" hidden>Share the picture</button><button id="keep" class="go" hidden>Save the picture</button></div><p id="kept" role="status"></p></div></div>
 <details><summary>How the audience decides</summary><p>Everything in a photo gives it weight: who’s in it, where they look, what shares the frame, and the photos before it. Five people in the audience vote on each photo, and they can disagree. A photo counts when two of them feel it and is strong at three. Showing the same moment twice earns nothing.</p><p>Then five critics judge the whole cut, and they want different things. The passer-by needs a couple of clear moments. The romantic needs one strong photo and a good ending. The sceptic wants at least four of five on the feeling. The photographer wants you to change distance. The storyteller wants two places and two strong photos.</p><p>If a photo was misread, you can argue for it once per cut by pointing to something that’s really in the frame.</p><h2>What it’s based on</h2><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/27056181/">Barratt and colleagues (2016)</a> found that context shifts how a neutral face is read on average, not in every viewer. That’s why votes split.</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5632723">Calbi and colleagues (2017)</a> review the mixed history, including an earlier study where most viewers just saw a neutral face.</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3448657">Bryan, Perona and Adolphs (2012)</a> found that faces photographed from inside personal space were trusted less. So a medium shot helps trust more than a close one.</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7732071">A study of how people judge helpers</a> discusses how a helper’s personal sacrifice affects the impression they make. So the shared umbrella counts for more.</li></ul><p>Those four shaped the rules. The other cues and all the exact weights are judgement calls, tuned to make a good game.</p></details></section>
 </main>
 <div id="cinema" hidden><div id="screen"></div><div><div id="words" aria-live="polite"></div><div id="seats"></div></div></div>
@@ -194,11 +204,11 @@ function evidence(r){const o=[],add=(c,t,...f)=>c&&o.push({t,f});const n=r.faces
  add(n>1,'Two people in one frame','trust');add(n==1&&r.z<2,'One person and all that space','lonely');add(r.all.includes('chair'),'The empty chair','lonely');add(r.all.includes('coming'),'Somebody arriving','hope');add(r.all.includes('leaving'),'Somebody leaving','lonely');
  add(r.sunny,'The light','hope');add(r.wet,'The rain','lonely');add(r.dark,'The dark around it','lonely');add(r.p==0,'The early hour','hope');add(r.p==1,'Midday light, nothing hidden','trust');add(r.p==2,'The end of the day','lonely','hope');add(r.p==3,'A room where people are looked after','trust');return o}
 const VIEW=[
- ['The passer-by',x=>x.pts>=4,'I wasn’t even trying, and I felt it.',()=>'I walked past. Nothing stopped me.'],
- ['The romantic',x=>!x.cap&&x.end&&x.two>0,'That last photo is coming home with me.',x=>x.cap?'I never got to know her.':x.end?'It ended well, but nothing took my breath.':'You lost me at the last photo.'],
- ['The sceptic',x=>!x.cap&&x.hits>=4,'It said one thing and it kept saying it.',x=>x.cap?'You want me to trust someone I barely saw?':`Only ${x.hits} of five said it. I’m not convinced.`],
- ['The photographer',x=>x.moves>=2&&x.hits>=2,'You moved in and stepped back when it mattered.',x=>x.moves<2?'You stood in one spot the whole time. Change your distance.':'Nice framing. What was it about?'],
- ['The storyteller',x=>!x.cap&&x.places>1&&x.two>=2,'I followed it from one place to another.',x=>x.cap?'Whose story is this?':x.places<2?'It all happens in one place. Where does it go?':'I couldn’t connect one photo to the next.']];
+ ['The passer-by',x=>x.pts>=4,'I wasn’t even trying, and I felt it.',()=>'I walked past. Nothing stopped me.','A few clear moments'],
+ ['The romantic',x=>!x.cap&&x.end&&x.two>0,'That last photo is coming home with me.',x=>x.cap?'I never got to know her.':x.end?'It ended well, but nothing took my breath.':'You lost me at the last photo.','One strong photo and a good ending'],
+ ['The sceptic',x=>!x.cap&&x.hits>=4,'It said one thing and it kept saying it.',x=>x.cap?'You want me to trust someone I barely saw?':`Only ${x.hits} of five said it. I’m not convinced.`,'At least four of five photos on the feeling'],
+ ['The photographer',x=>x.moves>=2&&x.hits>=2,'You moved in and stepped back when it mattered.',x=>x.moves<2?'You stood in one spot the whole time. Change your distance.':'Nice framing. What was it about?','Two changes of distance, and two photos on the feeling'],
+ ['The storyteller',x=>!x.cap&&x.places>1&&x.two>=2,'I followed it from one place to another.',x=>x.cap?'Whose story is this?':x.places<2?'It all happens in one place. Where does it go?':'I couldn’t connect one photo to the next.','Two places and two strong photos']];
 function judge(rs,f,arg){const seen=[];const out=rs.map((r,i)=>{const q=feel(rs,i,seen),v=votes(q.w);seen.push(r.key);
   const top=Object.keys(v).sort((a,b)=>v[b]-v[a]||q.w[b]-q.w[a])[0],show=force(v[f])?f:top;return[v[show]?show:'flat',force(v[show]),v[show]?q.y[show][1]:q.why,v]});
  if(arg&&rs[arg.i]){const ev=evidence(rs[arg.i]),e=ev[arg.e],ok=e?.f.includes(f),o=out[arg.i];if(ok){const v={...o[3]};let n=ev.filter(x=>x.f.includes(f)).length>1?3:2;v[f]=Math.min(5,(v[f]||0)+n);let over=Object.values(v).reduce((a,b)=>a+b,0)-5;for(const k in v)while(k!=f&&over>0&&v[k]){v[k]--;over--}out[arg.i]=[f,force(v[f]),`You pointed to it: ${e.t.toLowerCase()}. Now they see it.`,v]}
@@ -584,7 +594,7 @@ let grain;function film(cv,seed){const g=cv.getContext('2d'),W=cv.width,H=cv.hei
  if(!grain){grain=document.createElement('canvas');grain.width=grain.height=256;const q=grain.getContext('2d'),d=q.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const n=128+(Math.random()+Math.random()+Math.random()-1.5)*120;d.data[i]=d.data[i+1]=d.data[i+2]=n;d.data[i+3]=255}q.putImageData(d,0,0)}
  g.globalCompositeOperation='overlay';g.globalAlpha=.12;const s=Math.max(1,W/900)*256,ox=(seed*97.7%1)*s,oy=(seed*31.3%1)*s;for(let x=-ox;x<W;x+=s)for(let y=-oy;y<H;y+=s)g.drawImage(grain,x,y,s,s);g.globalCompositeOperation='source-over';g.globalAlpha=1}
 function paint(p,t,s){const w=stage(p,t,s);back(p,w,t);front(p,w,t)}
-function fit(cv,w,h){const d=Math.min(devicePixelRatio||1,cv.id=='scene'||cv.id=='finder'?Q:2),W=Math.round((cv.clientWidth||w)*d),H=Math.round(W*h/w);if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}return cv.getContext('2d')}
+function fit(cv,w,h){const d=Math.min(devicePixelRatio||1,cv.id=='scene'||cv.id=='finder'?Q:2),W=cv._w||Math.round((cv.clientWidth||w)*d),H=Math.round(W*h/w);if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}return cv.getContext('2d')}
 let Q=2; // live canvases drop resolution on slow devices
 const FAR=['coming','leaving','sun','mirror','none'];
 function photo(cv,f){const[W,H]=Z[f.z],m=fit(cv,W,H),s=cv.width/W,w=stage(f.p,f.t,f.s),X=-(f.x-W/2),Y=-(f.y-H/2),k=f.z&&!FAR.includes(read(f).tag)?(f.z==2?7:4)*cv.width/700:0;still=!!cv._f;
@@ -604,24 +614,43 @@ function play(A,k){const n=A.currentTime;if(k=='click'){for(const d of[0,.07]){c
  const ch={trust:[57,61,64],lonely:[57,60,67],hope:[57,64,71],hungry:[57,58,63],flat:[45]}[k];ch.forEach((m,i)=>{const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.0001,n+i*.12);g.gain.linearRampToValueAtTime(.09,n+i*.12+.08);g.gain.exponentialRampToValueAtTime(.0001,n+2.6);o.connect(g);g.connect(A.destination);o.start(n+i*.12);o.stop(n+2.7)})}
 
 /* ---------- screens ---------- */
-function go(s){S.screen=s;for(const i of['title','route','shoot','edit','end'])$(i).hidden=i!=s;$('cinema').hidden=s!='cinema';scrollTo(0,0);({route:drawRoute,shoot:drawShoot,edit:drawEdit,end:drawEnd,title(){}})[s]?.();develop()}
+function go(s){S.screen=s;for(const i of['title','route','shoot','edit','end'])$(i).hidden=i!=s;$('cinema').hidden=s!='cinema';scrollTo(0,0);({route:drawRoute,shoot:drawShoot,edit:drawEdit,end:drawEnd,title:drawTitle})[s]?.();if(s!='cinema')save();develop()}
 const brief=()=>BRIEFS[S.brief];
+document.querySelectorAll('.wants').forEach(u=>u.append(...VIEW.map(v=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=v[0];l.append(b,v[4]);return l})));
+// The roll is kept in this browser. A new brief only replaces it once the first photo is taken.
+const KEY='twelve-roll',save=()=>{if(S.roll.length)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+function saved(){try{const d=JSON.parse(localStorage.getItem(KEY)),int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+ if(!d||!int(d.brief,0,2)||!int(d.leg,0,2)||!Number.isFinite(d.seed)||!Array.isArray(d.route)||!LEGS.every((l,i)=>l.indexOf(d.route[i])>0))return null;
+ if(!Array.isArray(d.roll)||!int(d.roll.length,1,12)||!d.roll.every(f=>f&&int(f.p,0,5)&&int(f.z,0,2)&&[f.s,f.t,f.x,f.y].every(Number.isFinite)))return null;
+ if(!Array.isArray(d.cut)||d.cut.length>5||new Set(d.cut).size!=d.cut.length||!d.cut.every(i=>int(i,0,d.roll.length-1)))return null;
+ let screen=d.screen=='end'&&d.cut.length==5?'end':d.screen=='shoot'&&d.roll.length<12?'shoot':'edit';if(screen=='edit'&&d.roll.length<5)screen='shoot';
+ const g=d.arg,arg=g&&int(g.i,0,d.cut.length-1)&&int(g.e,0,evidence(read(d.roll[d.cut[g.i]])).length-1)?{i:g.i,e:g.e}:null;
+ return{screen,brief:d.brief,route:d.route.slice(0,3),leg:d.leg,seed:d.seed,roll:d.roll,cut:d.cut,arg}}catch{return null}}
+function drawTitle(){const d=saved(),b=$('resume');b.hidden=!d;if(d)b.textContent=d.screen=='end'?'Back to your last verdict':d.screen=='edit'?'Continue your cut':`Continue your roll (${d.roll.length} of 12 shot)`}
+$('resume').onclick=()=>{const d=saved();if(!d)return drawTitle();S=d;t=0;frozen=0;F={x:800,y:560,z:1};go(S.screen)};
 BRIEFS.forEach((b,i)=>{const e=document.createElement('button');e.id='brief'+i;e.innerHTML=`${b.t}<small>${b.d}</small>`;e.onclick=()=>{S={screen:'route',brief:i,route:S.route,leg:0,seed:1+Math.floor(Math.random()*1e9),roll:[],cut:[],arg:null};go('route')};$('briefs').append(e)});
 const FACE={p:2,t:7,x:548,y:588,z:2};[[{p:1,t:3,x:905,y:568,z:2},'Hungry'],[{p:2,t:3,x:270,y:738,z:2},'Lonely'],[{p:2,t:20,x:1110,y:585,z:1},'Hopeful']].forEach(([f,w])=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=w;d.append(pic(f),pic(FACE),b);$('demo').append(d)});
 const STILL=[{p:0,t:19,x:700,y:560,z:0},{p:1,t:15.5,x:760,y:540,z:0},{p:2,t:18,x:800,y:520,z:0},{p:3,t:12,x:800,y:520,z:0},{p:4,t:17,x:860,y:520,z:0},{p:5,t:9,x:760,y:540,z:0}];
 function drawRoute(){$('want0').textContent=brief().t+'. Pick one place for each part of the day. You have twelve shots for all three.';
  $('legs').replaceChildren(...LEGS.map(([n,...ps],i)=>{const d=document.createElement('div'),h=document.createElement('h2');h.textContent=n;d.append(h,...ps.map(p=>{const b=document.createElement('button'),s=document.createElement('span');b.id='place'+p;s.textContent=PLACES[p].split(',')[0];b.append(pic(STILL[p],0),s);b.setAttribute('aria-pressed',S.route[i]==p);b.onclick=()=>{S.route[i]=p;for(const o of ps)$('place'+o).setAttribute('aria-pressed',o==p)};return b}));return d}))}
 $('begin').onclick=()=>{t=0;F={x:800,y:560,z:1};go('shoot')};
+const here=()=>S.roll.filter(f=>f.s==S.seed+S.leg).length;
+let sure=0;function nextLabel(){clearTimeout(sure);sure=0;$('next').textContent=S.leg<2?'Go to '+TO[S.route[S.leg+1]]:'Develop the roll'}
+// Leaving early can't be undone, so the first press asks and the second one goes.
+function early(){if(sure||S.roll.length>=12||S.leg<2&&here()>=4)return false;$('next').textContent=S.leg<2?'Press again to leave':'Press again to finish';sure=setTimeout(nextLabel,4000);return true}
 const now=()=>({p:S.route[S.leg],s:S.seed+S.leg,t,...F});
 function drawShoot(){$('where').textContent=PLACES[S.route[S.leg]];{const d=document.createElement('span');d.textContent=' '+brief().d;$('want').replaceChildren(brief().t+'.',d)}
- $('next').textContent=S.leg<2?'Go to '+TO[S.route[S.leg+1]]:'Develop the roll';$('next').disabled=S.leg==2&&S.roll.length<5;
+ const n=here(),left=12-S.roll.length;$('pace').textContent=S.leg==2?`Last place. ${n} taken here.`:left<=4*(2-S.leg)?`${n} taken here. Save the last ${left} for later in the day.`:`${n} taken here. Aim for about 4 at each place.`;
+ nextLabel();$('next').disabled=S.leg==2&&S.roll.length<5;
  $('snap').textContent=S.roll.length<12?`Shoot (${12-S.roll.length} left)`:'Roll finished';$('snap').disabled=S.roll.length>=12;
  document.querySelectorAll('#zoom button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z==F.z));
  $('roll').replaceChildren(...Array.from({length:12},(_,i)=>S.roll[i]?pic(S.roll[i]):document.createElement('i')))}
 function hold(){const[W,H]=Z[F.z];F.x=clamp(F.x,W/2,1600-W/2);F.y=clamp(F.y,H/2,900-H/2)}
 function zoom(z){F.z=clamp(z,0,2);hold();document.querySelectorAll('#zoom button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z==F.z))}
-function shoot(){if(S.screen!='shoot'||S.roll.length>=12||frozen>0)return;S.roll.push({p:S.route[S.leg],s:S.seed+S.leg,t:+t.toFixed(2),x:Math.round(F.x),y:Math.round(F.y),z:F.z});snd('click');frozen=.7;drawShoot();develop();if(S.roll.length==12)setTimeout(()=>S.screen=='shoot'&&go('edit'),1100)}
-$('snap').onclick=shoot;$('next').onclick=()=>{if(S.leg<2){S.leg++;t=0;frozen=0;F={x:800,y:560,z:F.z};hold();go('shoot')}else go('edit')};
+function shoot(){if(S.screen!='shoot'||S.roll.length>=12||frozen>0)return;S.roll.push({p:S.route[S.leg],s:S.seed+S.leg,t:+t.toFixed(2),x:Math.round(F.x),y:Math.round(F.y),z:F.z});snd('click');frozen=.7;drawShoot();save();develop();if(S.roll.length==12)setTimeout(()=>S.screen=='shoot'&&go('edit'),1100)}
+// A mouse or touch press must not keep focus, or space would press that button again instead of shooting.
+$('shoot').addEventListener('click',e=>{if(e.detail)document.activeElement?.blur()});
+$('snap').onclick=shoot;$('next').onclick=()=>{if(early())return;clearTimeout(sure);sure=0;if(S.leg<2){S.leg++;t=0;frozen=0;F={x:800,y:560,z:F.z};hold();go('shoot')}else go('edit')};
 document.querySelectorAll('#zoom button').forEach(b=>b.onclick=()=>zoom(+b.dataset.z));
 const sv=$('scene'),fv=$('finder');let drag=null;
 const aim=e=>{const b=sv.getBoundingClientRect();F.x=(e.clientX-b.left)/b.width*1600;F.y=(e.clientY-b.top)/b.height*900;hold()};
@@ -634,7 +663,7 @@ function drawEdit(){$('want2').textContent=brief().t+'. '+brief().d;
  $('cut').replaceChildren(...Array.from({length:5},(_,i)=>{const l=document.createElement('li'),k=S.cut[i];if(k==null){l.innerHTML=`<div class="slot"></div><span>Photo ${i+1}</span>`;return l}
   const s=document.createElement('span');s.textContent=read(S.roll[k]).text;const m=document.createElement('div');m.className='mv';[['◀','Move earlier',i>0,()=>{[S.cut[i-1],S.cut[i]]=[S.cut[i],S.cut[i-1]]}],['▶','Move later',i<S.cut.length-1,()=>{[S.cut[i+1],S.cut[i]]=[S.cut[i],S.cut[i+1]]}],['✕','Remove',true,()=>S.cut.splice(i,1)]].forEach(([x,n,ok,fn],j)=>{const b=document.createElement('button');b.id=`m${i}${j}`;b.textContent=x;b.setAttribute('aria-label',n);b.disabled=!ok;b.onclick=()=>{fn();redo(b.id)};m.append(b)});l.append(pic(S.roll[k]),s,m);return l}));
  $('show').disabled=S.cut.length!=5;$('clear').disabled=!S.cut.length}
-const redo=id=>{S.arg=null;drawEdit();develop();$(id)?.focus({preventScroll:true})};
+const redo=id=>{S.arg=null;drawEdit();save();develop();$(id)?.focus({preventScroll:true})};
 $('clear').onclick=()=>{S.cut=[];redo('clear')};$('show').onclick=()=>{shotI=0;go('cinema');screening()};
 const result=()=>judge(S.cut.map(i=>read(S.roll[i])),brief().f,S.arg);
 function screening(){const r=result(),q=r.out[shotI];$('screen').replaceChildren(pic(S.roll[S.cut[shotI]]));
@@ -644,13 +673,42 @@ function screening(){const r=result(),q=r.out[shotI];$('screen').replaceChildren
 function strip(el,cut,f,j){el.replaceChildren(...cut.map((k,i)=>{const l=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span'),o=j.out[i];l.className=o[0]==f&&o[1]?'hit':'';b.textContent=WORD[o[0]];s.textContent=o[2]+' ('+tally(o[3])+')';l.append(pic(S.roll[k]),b,s);
  if(!l.className&&!S.arg){const a=document.createElement('button');a.id='arg'+i;a.textContent='Argue for this';a.onclick=()=>argue(i);l.append(a)}return l}))}
 function argue(i){const f=brief().f,b=$('argue'),p=document.createElement('p'),d=document.createElement('div');d.className='row';p.textContent=`Photo ${i+1}. You meant ${WORD[f].toLowerCase()}. What in the frame says so? You get one argument per cut.`;
- d.append(...evidence(read(S.roll[S.cut[i]])).map((e,k)=>{const x=document.createElement('button');x.id='ev'+k;x.textContent=e.t;x.onclick=()=>{S.arg={i,e:k};drawEnd();develop();$('score').scrollIntoView({block:'center'})};return x}));b.replaceChildren(p,d);b.hidden=false;b.scrollIntoView({block:'nearest'});d.firstChild?.focus({preventScroll:true})}
-function drawEnd(){$('argue').hidden=true;const r=result(),f=brief().f,best=bestCut(f);$('score').textContent=`${r.n} of 5 critics won`;$('line').textContent=brief().t;
+ d.append(...evidence(read(S.roll[S.cut[i]])).map((e,k)=>{const x=document.createElement('button');x.id='ev'+k;x.textContent=e.t;x.onclick=()=>{S.arg={i,e:k};drawEnd();save();develop();$('score').scrollIntoView({block:'center'})};return x}));b.replaceChildren(p,d);b.hidden=false;b.scrollIntoView({block:'nearest'});d.firstChild?.focus({preventScroll:true})}
+/* ---------- photo strip ----------
+   One tall picture of the cut and its verdict. It's shown as an image so anyone can save it, because only some viewers get the Save button. */
+function bwPhoto(f,w){const v=document.createElement('canvas');v._w=w;v._f=f;photo(v,f);const g=v.getContext('2d'),d=g.getImageData(0,0,v.width,v.height),a=d.data;
+ for(let i=0;i<a.length;i+=4){const l=Math.min(255,(a[i]*.2126+a[i+1]*.7152+a[i+2]*.0722)*1.28);a[i]=a[i+1]=a[i+2]=(l-127.5)*1.1+127.5}g.putImageData(d,0,0);return v}
+function stripPicture(cut,r,b){const v=document.createElement('canvas');v.width=1080;v.height=1920;const g=v.getContext('2d'),big='"Saira Condensed","Arial Narrow",sans-serif',txt='Saira,system-ui,sans-serif';
+ const wrap=(s,w)=>{const o=[];let l='';for(const x of s.split(' ')){const n=l?l+' '+x:x;if(l&&g.measureText(n).width>w){o.push(l);l=x}else l=n}o.push(l);return o};
+ g.fillStyle='#8f1218';g.fillRect(0,0,1080,1920);g.textBaseline='alphabetic';g.fillStyle='#fff';let z=104;do g.font=`700 ${z}px ${big}`;while(g.measureText(b.t).width>960&&(z-=2)>50);g.fillText(b.t,60,150);
+ const X=60,Y=205,W=435,H=290,G=14;g.fillStyle='#120506';g.fillRect(X,Y,W+100,H*5+G*6);
+ g.fillStyle='#8f1218';for(let y=Y+12;y<Y+H*5+G*6-20;y+=38)for(const x of[X+14,X+W+64]){g.beginPath();g.rect(x,y,22,20);g.fill()}
+ cut.forEach((k,i)=>{const f=S.roll[k],o=r.out[i],y=Y+G+i*(H+G),x=X+W+135,hit=o[0]==b.f&&o[1];g.drawImage(bwPhoto(f,W*2),X+50,y,W,H);
+  g.font=`700 60px ${big}`;const w=g.measureText(WORD[o[0]]).width;if(hit){g.fillStyle='#fff';g.fillRect(x,y+30,w+32,76)}g.fillStyle=hit?'#120506':'#fff';g.fillText(WORD[o[0]],x+(hit?16:0),y+88);
+  g.fillStyle='#fff';g.font=`450 30px ${txt}`;const n=o[3][o[0]]||0;let ty=y+152;for(const l of[...wrap(n?`${n} of 5 people felt it`:'Nobody felt it',330),...wrap(read(f).text,330)]){g.fillText(l,x,ty);ty+=40}});
+ g.fillStyle='#fff';g.font=`700 92px ${big}`;g.fillText(`${r.n} of 5 critics won`,60,1822);g.font=`450 30px ${txt}`;g.fillText(SITE?'Play at '+SITE:'Twelve frames, a photo game set in Lagos',60,1876);return v}
+// On its own website the page can save and share by itself, and the strip carries the address. Inside claude.ai it needs the downloads capability.
+const SITE=!window.claude&&self===top&&location.protocol=='https:'?location.host+location.pathname.replace(/(index\.html)?$/,'').replace(/\/$/,''):'';
+let made=null,making=0;
+async function makePrint(){const id=++making,b=brief(),cut=[...S.cut],r=result(),btn=$('mkprint');btn.disabled=true;
+ try{await Promise.all(['700 60px "Saira Condensed"','450 30px Saira'].map(f=>document.fonts.load(f).catch(()=>{})));if(id!=making)return;
+  const cv=stripPicture(cut,r,b),blob=await new Promise(f=>cv.toBlob(f,'image/png'));if(id!=making)return;if(!blob)throw 0;if(made)URL.revokeObjectURL(made.url);made={blob,url:URL.createObjectURL(blob)};
+  const im=$('printed');im.src=made.url;im.alt=`${b.t}. ${r.n} of 5 critics won. `+cut.map((k,i)=>`Photo ${i+1}: ${read(S.roll[k]).text}, ${WORD[r.out[i][0]].toLowerCase()}`).join('. ')+'.';
+  $('kept').textContent='';$('print').hidden=false;$('print').scrollIntoView({block:'start'})}
+ catch{if(id==making){$('acts').after($('oops')||Object.assign(document.createElement('p'),{id:'oops'}));$('oops').textContent='The picture couldn’t be made. Try again.'}}
+ if(btn.isConnected)btn.disabled=false}
+let dl=null;const NAME_='twelve-frames-strip.png';
+if(SITE){dl={save({filename,data}){const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4)}};$('keep').hidden=false;
+ try{$('send').hidden=!navigator.canShare?.({files:[new File(['x'],NAME_,{type:'image/png'})]})}catch{}}
+$('send').onclick=async()=>{if(!made)return;const k=$('kept');k.textContent='';try{await navigator.share({files:[new File([made.blob],NAME_,{type:'image/png'})],text:`${brief().t}. Can you do better? https://${SITE}/`})}catch(e){if(e.name!='AbortError')k.textContent='Sharing didn’t work here. Save the picture instead.'}};
+window.claude?.use?.('downloads').then(d=>{dl=d;$('keep').hidden=!d}).catch(()=>{});
+$('keep').onclick=async()=>{if(!dl||!made)return;const k=$('kept');k.textContent='';try{await dl.save({filename:NAME_,data:made.blob});k.textContent='Sent to your downloads.'}catch{k.textContent='It wasn’t saved. You can still save it from the picture itself.'}};
+function drawEnd(){$('argue').hidden=true;making++;$('print').hidden=true;$('oops')?.remove();const r=result(),f=brief().f,best=bestCut(f);$('score').textContent=`${r.n} of 5 critics won`;$('line').textContent=brief().t;
  $('note').textContent=(r.cap?'You were asked to make them trust her, but she’s barely in it. ':r.n==5?'You won the whole room. Now try the same roll on a different brief. ':r.n>=3?'Most of the room is with you. ':'They felt something, but not what you were asked for. ')+(best.n>r.n?`This roll has a cut that wins ${best.n} of 5.`:r.n<5?'No other cut of this roll does better without an argument. The rest needed different photos.':'');
- strip($('res'),S.cut,f,r);$('view').replaceChildren(...r.view.map(v=>{const l=document.createElement('li'),b=document.createElement('b');if(v.on)l.className='on';b.textContent=v.n;l.append(b,v.t);return l}));const acts=[['Cut it again',()=>{go('edit')},1]];
+ strip($('res'),S.cut,f,r);$('view').replaceChildren(...r.view.map(v=>{const l=document.createElement('li'),b=document.createElement('b');if(v.on)l.className='on';b.textContent=v.n;l.append(b,v.t);return l}));const acts=[['Cut it again',()=>{go('edit')},1],['Make a photo strip',makePrint,0,'mkprint']];
  if(best.n>r.n)acts.push([`Show me the ${best.n} of 5 cut`,()=>{S.cut=[...best.c];S.arg=null;go('end')}]);
  BRIEFS.forEach((b,i)=>i!=S.brief&&acts.push([`Same roll: ${b.t.toLowerCase()}`,()=>{S.brief=i;S.cut=[];S.arg=null;go('edit')}]));acts.push(['Load a new roll',()=>go('title')]);
- $('acts').replaceChildren(...acts.map(([x,fn,g],i)=>{const b=document.createElement('button');b.id='act'+i;b.textContent=x;if(g)b.className='go';b.onclick=fn;return b}))}
+ $('acts').replaceChildren(...acts.map(([x,fn,g,id],i)=>{const b=document.createElement('button');b.id=id||'act'+i;b.textContent=x;if(g)b.className='go';b.onclick=fn;return b}))}
 document.fonts?.ready.then(()=>{cache.delete(3);develop()});
 let last=0,slow=0,turn=0;function loop(n){const gap=n-last,dt=Math.min(.05,gap/1000||0);last=n;
  if(S.screen=='shoot'&&gap<400){slow=slow*.95+gap*.05;if(slow>27&&Q>.75){Q=Math.max(.75,Q*.75);slow=16}}

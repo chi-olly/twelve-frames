@@ -2,7 +2,7 @@ const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(
 const p=await b.newPage({viewport:{width:1200,height:800}});p.on('pageerror',e=>console.log('ERR',e.stack));p.on('console',m=>m.type()=='error'&&console.log(m.text()));
 await p.goto('file://'+require('path').join(__dirname,'../index.html'));await p.waitForTimeout(500);await p.click('#brief2');await p.waitForTimeout(300);await p.screenshot({path:S+'r.png'});
 for(const i of[3,4,5])await p.click('#place'+i);await p.click('#begin');
-for(let i=0;i<3;i++){await p.evaluate(i=>{twelve.S.seed=-i;twelve.setT([12,17,16][i])},i);await p.mouse.move(560,470);await p.waitForTimeout(250);await p.screenshot({path:S+`n${i}.png`});if(i<2)await p.click('#next')}
+for(let i=0;i<3;i++){await p.evaluate(i=>{twelve.S.seed=-i;twelve.setT([12,17,16][i])},i);await p.mouse.move(560,470);await p.waitForTimeout(250);await p.screenshot({path:S+`n${i}.png`});if(i<2){await p.click('#next');await p.click('#next')}}
 console.log(await p.evaluate(()=>{const T=twelve,o=[];
  // every place, many seeds: what is shootable, no crashes; collect rolls per route
  const tags={};const pool={};for(let q=0;q<6;q++){pool[q]=[];for(let s=1;s<6;s++)for(let t=0;t<80;t+=1.3){const w=T.world(q,t,s);const pts=['her','man','boy'].map(k=>T.headAt(w[k]));if(w.chair)pts.push([w.chair[0],w.chair[1]-62]);if(w.sun)pts.push(w.sun);if(w.food)pts.push([905,570]);if(w.lamp)pts.push(w.lamp);if(w.mirror)pts.push([1110,490]);if(w.give)pts.push(w.give===true?[888,545]:w.give);for(const v of[w.bus,w.boat,w.visit])if(v!=null)pts.push([v,600]);
