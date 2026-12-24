@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Twelve frames</title>
-<meta name="claude:search" content="A quiet photography and editing puzzle game set across one day in Lagos. The player picks a feeling as a brief, takes twelve black and white photos of live illustrated scenes, choosing three of six places such as a market, a barber shop and the lagoon, then orders five photos for an audience that votes and five critics who each judge differently. Reactions depend on which photo came before. Darkroom red page with film strips. Based on the Kuleshov effect in film editing.">
+<meta name="claude:search" content="A quiet photography and editing puzzle game set across one day in Lagos. The player picks a feeling as a brief, takes twelve black and white photos of live illustrated scenes, choosing three of six places such as Balogun Market, Makoko and Ojuelegba, then orders five photos for an audience that votes and five critics who each judge differently. Reactions depend on which photo came before. Darkroom red page with film strips. Based on the Kuleshov effect in film editing.">
 <meta name="description" content="One day in Lagos, one roll of film. Take twelve photos, then put five in an order that makes people feel something.">
 <meta property="og:title" content="Twelve frames"><meta property="og:description" content="One day in Lagos, one roll of film. Take twelve photos, then put five in an order that makes people feel something."><meta property="og:type" content="website">
 <meta property="og:url" content="https://chi-olly.github.io/twelve-frames/"><meta property="og:image" content="https://chi-olly.github.io/twelve-frames/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -48,6 +48,7 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:3px}
 @media(max-width:640px){.five{grid-template-columns:minmax(0,1fr)}#askpics{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#askpics span{display:none}.bars div{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2em}}
 /* daily feeling */
 #today{background:var(--k);padding:20px clamp(14px,2vw,24px);margin:0 0 26px}#today p{margin-bottom:12px}
+#dclues{margin:0 0 18px;padding:0;list-style:none;font-weight:650;font-size:20px;line-height:1.35;display:grid;gap:8px}
 #dpic{max-width:680px;margin:0 0 18px}#dask p,#dmsg{margin:0 0 16px}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 24px}.shots b,.shots span{display:block}.shots b{padding-top:10px}.shots .bars{margin:8px 0 0}
 @media(max-width:640px){.shots{grid-template-columns:minmax(0,1fr)}}
@@ -83,9 +84,9 @@ details{margin-top:22px;max-width:70ch}summary{cursor:pointer;min-height:44px;fo
 @media(max-height:500px) and (orientation:landscape){#shoot{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px 12px}#shoot header{align-items:center}#shoot header p{display:none}#top{flex-direction:row}#scene{margin:0;width:100%}#finder{width:min(100%,calc((100vh - 190px)*1.5));margin:auto}#snap{min-height:46px}#seen{font-size:14px}#cinema{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}#screen{padding:12px}#screen>canvas{width:min(100%,calc((100vh - 24px)*1.5))}#seats{gap:10px}#seats i{width:44px}#seats i::before{left:7px}}
 @media(pointer:coarse){.mouse{display:none}#scene{cursor:auto}}@media(pointer:fine){.touch{display:none}}
 </style></head><body><main>
-<section id="title"><canvas id="hero" role="img" aria-label="The lagoon at dusk, with three people waiting on a jetty"></canvas><h1>Twelve frames</h1><p>One day in Lagos, one roll of film, no deleting. Shoot twelve photos, then put five in an order that makes an audience feel something. What they feel depends on which photo came before.</p>
+<section id="title"><canvas id="hero" role="img" aria-label="Makoko at dusk, with three people waiting on a jetty"></canvas><h1>Twelve frames</h1><p>One day in Lagos, one roll of film, no deleting. Shoot twelve photos, then put five in an order that makes an audience feel something. What they feel depends on which photo came before.</p>
 <div id="demo" aria-label="The same face after three different photos reads as hungry, lonely or hopeful"></div>
-<button id="resume" class="go" hidden></button><div id="today" hidden><h2>Today’s feeling</h2><p>Say what two people’s photos make you feel. Then you find out today’s feeling and take one photo of your own.</p><button id="daily0" class="go">Play today</button></div><div id="mine" hidden><h2>Out for judging</h2><div class="row" id="links"></div></div><h2>Pick a brief</h2><div id="briefs"></div></section>
+<button id="resume" class="go" hidden></button><div id="today" hidden><h2>Today’s feeling</h2><p>Say what two people’s photos make you feel. Then follow the clues to today’s feeling, and take one photo of your own.</p><button id="daily0" class="go">Play today</button></div><div id="mine" hidden><h2>Out for judging</h2><div class="row" id="links"></div></div><h2>Pick a brief</h2><div id="briefs"></div></section>
 <section id="route" hidden><header><div><h1>Plan your day</h1><p id="want0"></p></div><button id="begin" class="go">Start the day</button></header><p>Five practice critics judge your cut by fixed rules. Here’s what each one wants.</p><ul class="wants"></ul><div id="legs"></div></section>
 <section id="shoot" hidden><header><div><h2 id="where"></h2><p id="want"></p><p id="pace"></p></div><div class="row" id="top"><button id="mute" aria-pressed="false">Sound on</button><button id="next"></button></div></header>
 <canvas id="scene" class="live" tabindex="0" role="img" aria-label="Live scene. Move the viewfinder with the arrow keys and press space to shoot."></canvas>
@@ -103,8 +104,8 @@ details{margin-top:22px;max-width:70ch}summary{cursor:pointer;min-height:44px;fo
 <section id="judge" hidden><h1 id="jh"></h1><p id="jp"></p><div id="spread" class="bars"></div><div class="five" id="jpics"></div>
 <div id="jask" hidden><h2>What do they make you feel?</h2><div class="row feel" id="felt"></div><p>If one photo did the most, press it too.</p><p><button id="answer" class="go">Send my answer</button></p><p>The photographer sees your answer, but not who sent it.</p></div>
 <p id="jmsg" role="status"></p><div class="row" id="jacts"></div></section>
-<section id="daily" hidden><h1 id="dh"></h1><p id="dp"></p><div id="dpic"></div>
-<div id="dask" hidden><h2>What does it make you feel?</h2><div class="row feel" id="dfelt"></div><p><button id="dsend" class="go">Send my answer</button></p></div>
+<section id="daily" hidden><h1 id="dh"></h1><p id="dp"></p><ul id="dclues"></ul><div id="dpic"></div>
+<div id="dask" hidden><h2 id="dq">What does it make you feel?</h2><div class="row feel" id="dfelt"></div><p><button id="dsend" class="go">Send my answer</button></p></div>
 <p id="dmsg" role="status"></p><div class="row feel" id="dacts"></div>
 <div id="dmine" hidden><h2>Your photos</h2><div class="shots"></div></div><div id="djudged" hidden><h2>Photos you judged today</h2><div class="shots"></div></div></section>
 </main>
@@ -113,8 +114,8 @@ details{margin-top:22px;max-width:70ch}summary{cursor:pointer;min-height:44px;fo
 {
 const $=i=>document.getElementById(i),TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),LOOP=36;
 const Z=[[1080,720],[570,380],[300,200]],ZN=['Wide','Medium','Close'];
-const PLACES=['Bus stop, morning','Market, noon','Lagoon, dusk','Barber shop, morning','Rain, afternoon','Compound, night'];
-const TO=['the bus stop','the market','the lagoon','the barber shop','the rain','the compound'],LEGS=[['Morning',0,3],['Midday',1,4],['Evening',2,5]];
+const PLACES=['Obalende, morning','Balogun Market, noon','Makoko, dusk','Yaba barber shop, morning','Ojuelegba, rainy afternoon','Mushin, night'];
+const TO=['Obalende','Balogun','Makoko','Yaba','Ojuelegba','Mushin'],LEGS=[['Morning',0,3],['Midday',1,4],['Evening',2,5]];
 const BRIEFS=[{f:'trust',t:'Make them trust her',d:'She sells akara. Show her in at least two of the five, and show what she does.'},{f:'lonely',t:'Make the city feel lonely',d:'Millions of people, and nobody to sit with.'},{f:'hope',t:'Make waiting look like hope',d:'Nothing has happened yet. Make them believe it will.'}];
 const WORD={trust:'Trust',lonely:'Loneliness',hope:'Hope',hungry:'Hunger',flat:'Nothing much'};
 let S={screen:'title',brief:0,route:[0,1,2],leg:0,seed:1,roll:[],cut:[],arg:null},t=0,F={x:800,y:450,z:1},frozen=0,shotI=0;
@@ -494,6 +495,7 @@ const wire=(x0,y0,x1,y1,s,f='#22262a',w=1.8)=>C(x0,y0,(x0+x1)/2,Math.max(y0,y1)+
 function palm(x,y,h,f,k=1){C(x,y,x+h*.06,y-h*.5,x+h*.02,y-h,f,7*k);for(let i=0;i<9;i++){const a=-2.95+i*.35,e=[x+h*.02+Math.cos(a)*58*k,y-h+Math.sin(a)*30*k+20*k];C(x+h*.02,y-h,x+h*.02+Math.cos(a)*36*k,y-h+Math.sin(a)*48*k,e[0],e[1],f,4*k);for(let j=2;j<7;j++){const u=j/7,X=x+h*.02+(e[0]-x-h*.02)*u,Y=y-h+(e[1]-y+h)*u-Math.sin(u*3.1)*16*k;L([[X,Y],[X+2,Y+13*k]],f,1.8*k)}}}
 
 /* the parts that never move, one function per place */
+const sign=(x,y,z,f,s)=>{c.font=`700 ${z}px "Saira Condensed","Arial Narrow",sans-serif`;c.textAlign='center';c.fillStyle=f;c.fillText(s,x,y);c.textAlign='left'};
 const STATIC=[
 ()=>{ // bus stop
  R(0,0,1600,620,V(0,590,'#6f9db3','#b9cfd0','#f4dcb8','#f9cf9a'));seedR(2);for(let i=0;i<15;i++)soft(rn()*1600,60+rn()*230,150+rn()*200,14+rn()*22,'#fff6e6',.35);halo(1400,215,520,'#ffdf9e',.7);halo(1400,215,170,'#fff5d2',1);O(1400,215,40,'#fffbe9');
@@ -506,12 +508,12 @@ const STATIC=[
  R(52,-10,16,580,lin(52,0,68,0,'#3a3530','#7d7466'));R(20,60,84,9,'#4a443c');R(16,108,92,8,'#4a443c');R(72,120,42,58,lin(72,0,114,0,'#5a6468','#97a2a2'),6);for(let i=0;i<7;i++)wire(60,62+i*10,1620,120+i*22,40+i*9);for(let i=0;i<4;i++)wire(60,66+i*8,-40,30+i*20,10);wire(66,110,560,384,30);
  // shelter
  for(const x of[150,560]){R(x-7,388,14,414,lin(x-7,0,x+7,0,'#243b39','#5d8a83'));R(x-14,794,28,8,'#243b39',2)}R(170,430,376,250,'#24383620');for(let i=0;i<3;i++){R(196+i*118,446,96,128,['#f0e6cf','#b9432f','#e9b33a'][i],2);R(206+i*118,458,76,54,['#2d6f74','#f6e6c8','#3b2a26'][i]);for(let j=0;j<4;j++)R(206+i*118,524+j*11,[70,60,74,40][j],5,['#8d8370','#f6e6c8','#6b4a1a'][i])}
- shape(V(350,400,'#8fbdb2','#3e6f68','#284b47'),()=>{M(92,362);c.lineTo(626,352);c.lineTo(600,398);c.lineTo(118,402)});for(let i=0;i<26;i++)L([[104+i*20,362-i*.4],[124+i*18.6,401]],i%2?'#24454188':'#bfe0d566',2);R(92,356,536,6,'#b9ddd2');P([[140,740],[560,740],[470,830],[60,830]],'#1a141c44');
+ shape(V(350,400,'#8fbdb2','#3e6f68','#284b47'),()=>{M(92,362);c.lineTo(626,352);c.lineTo(600,398);c.lineTo(118,402)});for(let i=0;i<26;i++)L([[104+i*20,362-i*.4],[124+i*18.6,401]],i%2?'#24454188':'#bfe0d566',2);R(92,356,536,6,'#b9ddd2');for(const x of[262,458])R(x-3,340,6,18,'#243b39');R(236,298,248,46,'#f0e6cf',4);R(240,302,240,38,'#1f4c78',3);sign(360,332,32,'#fff','Obalende');P([[140,740],[560,740],[470,830],[60,830]],'#1a141c44');
  R(180,692,345,9,'#a5714c',3);R(180,703,345,9,'#7d5236',3);for(const x of[205,500])R(x-5,706,10,94,lin(x-5,0,x+5,0,'#243b39','#5d8a83'))},
 ()=>{ // market
  R(0,0,1600,600,V(0,560,'#4e9cc4','#9fd0dc','#f7ead0'));seedR(4);for(let i=0;i<9;i++){const x=rn()*1600,y=70+rn()*120;for(let j=0;j<5;j++)soft(x+j*34,y+rn()*20,70,28,'#ffffff',.5)}
  {let x=-20,i=0;while(x<1620){const w=120+rn()*70;lagos(x,590,w,[330,395,290,420,350][i%5]+rn()*24,['#c98b5a','#dcb884','#a8b09a','#c7a894','#b9785a'][i%5],[1,1,0,3,2,1,0][i%7],{on:.02,hc:'#e9dcc0',hk:.18,sign:'#2c5f7a'});x+=w+4;i++}}
- for(let i=0;i<9;i++){const X=i*190-40,f=['#1f7f80','#c4472f','#d99a1e','#3e7a3f'][i%4];R(X,376,182,220,V(376,596,'#2e1c15','#5a3a28'));R(X+22,300,140,48,V(300,348,['#f3ead8','#b53a28','#2c5f7a'][i%3],sh(['#f3ead8','#b53a28','#2c5f7a'][i%3],-.25)),3);for(let j=0;j<2;j++)R(X+34,314+j*14,[104,76][j],6,i%3?'#f6e6c8cc':'#8f2c1ccc',2);
+ for(let i=0;i<9;i++){const X=i*190-40,f=['#1f7f80','#c4472f','#d99a1e','#3e7a3f'][i%4];R(X,376,182,220,V(376,596,'#2e1c15','#5a3a28'));R(X+22,300,140,48,V(300,348,['#f3ead8','#b53a28','#2c5f7a'][i%3],sh(['#f3ead8','#b53a28','#2c5f7a'][i%3],-.25)),3);if(i==1)sign(X+92,332,21,'#fff4dc','Balogun Market');else for(let j=0;j<2;j++)R(X+34,314+j*14,[104,76][j],6,i%3?'#f6e6c8cc':'#8f2c1ccc',2);
   for(let k=0;k<3;k++){R(X+12,416+k*42,158,5,'#8a6242');for(let j=0;j<11;j++){const g=(i*3+k+j)%6;k==2?O(X+20+j*14.5,408+k*42,8,['#c4372a','#e0912a','#6d9a3a','#d9c04a','#a8322a','#e8b86a'][g]):R(X+16+j*14,400+k*42-g*2,10,16+g*2,['#e9d9b5','#b53a28','#2d6f74','#e0a11c','#7a4a6a','#eee'][g],2)}}
   for(let j=0;j<9;j++)P([[X-10+j*22,352],[X+12+j*22,352],[X+12+j*22+(j-4)*2.5,404],[X-10+j*22+(j-4)*2.5,404]],j%2?sh(f,.55):f);R(X-10,350,200,6,sh(f,-.3));for(let j=0;j<9;j++)O(X+1+j*22+(j-4)*2.5,404,11,j%2?sh(f,.4):sh(f,-.12),7);soft(X+90,425,120,26,'#0d0605',.6)}
  for(const[x,y,f]of[[30,330,'#d99a1e'],[1330,316,'#1f7f80'],[1530,340,'#b53a28']]){R(x-3,y,6,270,'#5a4636');for(let i=0;i<6;i++)shape(i%2?sh(f,.5):f,()=>{M(x,y-46);Qd(x-100+i*33.3,y-20,x-110+i*36.6,y+14);c.lineTo(x-110+(i+1)*36.6,y+14);Qd(x-100+(i+1)*33.3,y-20,x,y-46)})}
@@ -521,7 +523,7 @@ const STATIC=[
 ()=>{ // lagoon
  R(0,0,1600,440,V(0,425,'#2a2450','#6a3d72','#c65b62','#f58f56','#ffc877'));seedR(6);for(let i=0;i<26;i++){const y=60+rn()*280;soft(rn()*1600,y,140+rn()*260,5+rn()*13,y>200?'#ffc48a':'#b8658a',.5);soft(rn()*1600,y+8,140+rn()*240,5+rn()*10,'#4a2a5a',.35)}halo(760,372,560,'#ffab5c',.75);halo(760,372,190,'#ffe9a8',1);O(760,372,46,'#fff6d2');
  for(let i=0;i<44;i++){const h=16+rn()*62,x=i*38-20,k=clamp(Math.abs(x-760)/600,0,1);R(x,420-h,20+rn()*26,h+14,mix2('#d0705c','#5c3458',k));if(rn()<.5)R(x+6,420-h+8,3,3,'#ffe7a0');if(rn()<.2)L([[x+10,420-h],[x+10,396-h]],'#5c3458',2)}
- L([[0,407],[1600,395]],'#3b2340',9);L([[0,402],[1600,390]],'#e58a62',1.6);for(let i=0;i<30;i++)R(i*56+14,402-i*.4,7,40,'#3b2340');for(const x of[300,1290]){L([[x,400],[x,308]],'#3b2340',5);for(let i=1;i<7;i++)for(const m of[-1,1])L([[x,310+i*3],[x+m*i*21,400]],'#3b2340',1.3)}
+ L([[0,407],[1600,395]],'#3b2340',9);L([[0,402],[1600,390]],'#e58a62',1.6);for(let i=0;i<30;i++)R(i*56+14,402-i*.4,7,40,'#3b2340');
  // houses on stilts
  for(const[x,k]of[[60,1],[190,.8],[1500,.95]]){const y=462;for(let i=0;i<4;i++)L([[x-44*k+i*29*k,y-10],[x-44*k+i*29*k,y+26]],'#24152a',4);R(x-52*k,y-62*k,104*k,54*k,V(y-62*k,y-8,'#5a3448','#33203a'));P([[x-64*k,y-60*k],[x-44*k,y-88*k],[x+48*k,y-88*k],[x+64*k,y-60*k]],'#40263f');R(x-10*k,y-46*k,20*k,18*k,'#ffc46b');halo(x,y-36*k,40,'#ffb35a',.5);soft(x,y+30,60,9,'#1d1126',.5)}
  R(0,430,1600,310,V(430,740,'#e88a62','#a9546a','#4f3a68','#24274c'));for(let i=0;i<220;i++){const y=434+Math.pow(rn(),1.4)*290,k=(y-430)/300,x=rn()*1600;c.globalAlpha=.16+rn()*.2;R(x,y,18+rn()*70*(.4+k),1.2+k*2.6,rn()<.5?'#ffbf8c':'#1f1c40',2)}c.globalAlpha=1;for(let i=0;i<70;i++){const k=i/70,y=434+k*286,w=(24+k*88)*(.4+rn()*.8);c.globalAlpha=(.75-k*.55)*(.5+rn()*.5);R(760-w/2+(rn()-.5)*50*k,y,w,2+k*2,'#ffe3a0',2)}c.globalAlpha=1;
@@ -530,7 +532,7 @@ const STATIC=[
 ()=>{ // barber shop
  R(0,0,1600,610,V(0,600,'#2f716b','#4c968c','#5aa297'));seedR(8);speck(0,0,1600,600,1200,'#16403c',.2,3);stain(0,0,1600,420,16,'#1d4541',.35);R(0,600,1600,146,V(600,746,'#c2a472','#a08050'));speck(0,604,1600,140,500,'#6b5230',.35,2);R(0,592,1600,12,V(592,604,'#cf5a45','#7f2a1e'));R(0,734,1600,12,'#4a2f22');
  R(0,745,1600,160,'#d3c5ab');for(let j=0;j<4;j++){const y0=745+[0,26,62,108][j],y1=745+[26,62,108,160][j],f0=1+(y0-745)/210,f1=1+(y1-745)/210;for(let i=-8;i<9;i++)if((i+j)%2)P([[800+i*118*f0,y0],[800+(i+1)*118*f0,y0],[800+(i+1)*118*f1,y1],[800+i*118*f1,y1]],'#4c4340')}soft(800,748,1000,24,'#0d0808',.5);speck(0,748,1600,150,300,'#241814',.5,2.5);
- c.font='700 62px "Saira Condensed","Arial Narrow",sans-serif';c.textAlign='left';c.fillStyle='#16403c';c.fillText('Barbing salon',93,153);c.fillStyle='#fff0cc';c.fillText('Barbing salon',90,150);R(90,168,310,6,'#e0a11c',3);
+ c.font='700 62px "Saira Condensed","Arial Narrow",sans-serif';c.textAlign='left';c.fillStyle='#16403c';c.fillText('Yaba barbing salon',93,153);c.fillStyle='#fff0cc';c.fillText('Yaba barbing salon',90,150);R(90,168,430,6,'#e0a11c',3);
  for(let i=0;i<4;i++){const X=95+i*135;c.save();c.translate(X+56,292);c.rotate([-.02,.015,-.01,.02][i]);R(-54,-70,112,146,'#0f2b2888',2);R(-56,-73,112,146,V(-73,73,'#fff8e6','#d9ccb0'),2);c.save();c.beginPath();c.rect(-50,-67,100,116);c.clip();R(-50,-67,100,116,V(-67,49,['#e8b89a','#a9cdd0','#ecd08a','#b9c6de'][i],'#f6ecd8'));limb([[0,24],[0,60]],30,60,['#b9432f','#e9e4d8','#2d6f74','#3b2a26'][i]);const f=SKIN[['boy','man','her','man'][i]];O(0,0,24,lin(-24,0,24,0,f[2],f[1],f[0]),31);shape('#120a08',()=>{[()=>{M(-25,-4);B(-28,-40,28,-40,25,-4);Qd(0,-26,-25,-4)},()=>{M(-25,-8);B(-30,-58,30,-58,25,-8);Qd(0,-24,-25,-8)},()=>{M(-24,-14);c.lineTo(-22,-46);c.lineTo(24,-52);c.lineTo(24,-12);Qd(0,-24,-24,-14)},()=>{M(-25,6);B(-52,-60,52,-60,25,6);Qd(22,-20,0,-22);Qd(-22,-20,-25,6)}][i]()});c.restore();R(-48,54,60,5,'#b9432f');R(-48,62,40,4,'#7a6a52');c.restore()}
  R(660,214,170,196,'#0f2b2866',3);R(656,208,170,196,V(208,404,'#22312f','#1a2423'),3);c.strokeStyle='#a5764a';c.lineWidth=6;c.strokeRect(656,208,170,196);for(let i=0;i<6;i++){R(674,232+i*27,[70,84,58,78,64,74][i],6,'#f3ead8cc',2);R(780,232+i*27,28,6,'#e9b33a',2)}
  R(1306,246,228,554,'#2a1a14');R(1326,266,188,534,V(266,800,'#fff9e2','#ffe7b4','#f0c890'));R(1326,470,80,140,'#dcb48c');R(1400,500,60,110,'#c99a78');R(1326,608,188,62,'#b98d64');R(1326,668,188,132,V(668,800,'#e6cba0','#cfae80'));palm(1484,610,130,'#8c9a6a',.6);R(1320,260,10,540,'#5a3a2a');R(1512,250,46,552,lin(1512,0,1558,0,'#6b4632','#3a241a'),2);O(1522,540,5,'#e9b33a');halo(1420,470,480,'#fff0c0',.6);P([[1326,800],[1514,800],[1420,900],[1020,900]],'#fff0c455');P([[1326,270],[1326,800],[700,900],[980,900]],'#fff0c414');
@@ -543,7 +545,7 @@ const STATIC=[
  R(0,739,1600,165,V(739,900,'#737d80','#454d52'));for(let i=0;i<14;i++)L([[i*130+60,739],[(i*130+60-800)*1.35+800,900]],'#2d343899',2.4);for(const y of[768,806,856])L([[0,y],[1600,y]],'#2d343888',2.4);
  for(let i=0;i<13;i++){const X=530+i*92+rn()*30,Y=762+i*47%118,w=52+rn()*50;shape(V(Y-10,Y+10,'#8ea0a6','#c6d4d7'),()=>c.ellipse(X,Y,w,9,0,0,TAU));O(X+10,Y-1,w*.6,'#dfe9ea88',4)}
  // flyover
- R(0,112,474,150,V(112,262,'#7f8784','#555c5b','#2b3030'));R(0,104,486,14,'#a3aaa6');for(let i=0;i<12;i++)R(i*42,82,6,24,'#8a918e');R(0,80,486,5,'#9da4a1');seedR(12);stain(0,118,470,130,34,'#1f2525',.6);speck(0,112,470,140,400,'#262b2b',.4,3);P([[52,262],[218,262],[176,330],[92,330]],'#5d6563');R(90,322,86,480,lin(90,0,176,0,'#33393a','#737b78','#8a928e'));stain(90,322,86,400,14,'#1f2525',.5);for(let i=0;i<4;i++){R(98+i%2*36,470+(i>>1)*70+i*5,32,48,['#d8c9a5','#b9432f','#2d6f74','#e0b44a'][i],1);for(let j=0;j<3;j++)R(102+i%2*36,482+(i>>1)*70+i*5+j*9,22,4,'#00000055')}P([[0,739],[480,739],[430,900],[0,900]],'#0c101255')},
+ R(0,112,474,150,V(112,262,'#7f8784','#555c5b','#2b3030'));R(0,104,486,14,'#a3aaa6');for(let i=0;i<12;i++)R(i*42,82,6,24,'#8a918e');R(0,80,486,5,'#9da4a1');seedR(12);stain(0,118,470,130,34,'#1f2525',.6);R(236,146,206,62,'#d9e0da',4);R(240,150,198,54,'#1f5a3a',3);sign(339,190,38,'#f4f7f2','Ojuelegba');speck(0,112,470,140,400,'#262b2b',.4,3);P([[52,262],[218,262],[176,330],[92,330]],'#5d6563');R(90,322,86,480,lin(90,0,176,0,'#33393a','#737b78','#8a928e'));stain(90,322,86,400,14,'#1f2525',.5);for(let i=0;i<4;i++){R(98+i%2*36,470+(i>>1)*70+i*5,32,48,['#d8c9a5','#b9432f','#2d6f74','#e0b44a'][i],1);for(let j=0;j<3;j++)R(102+i%2*36,482+(i>>1)*70+i*5+j*9,22,4,'#00000055')}P([[0,739],[480,739],[430,900],[0,900]],'#0c101255')},
 ()=>{ // rain, clearing: warm light on the same street
  STATIC[4]();c.globalCompositeOperation='soft-light';c.globalAlpha=.6;R(0,0,1600,900,'#ffb870');c.globalAlpha=1;c.globalCompositeOperation='source-over';halo(1330,190,560,'#ffe0a0',.6);halo(1330,190,150,'#fffbe0',1);O(1330,190,38,'#fffdf0');for(let i=0;i<5;i++)P([[1330,190],[600+i*230,740],[690+i*230,740]],'#fff0c012')},
 ()=>night(false),()=>night(true)];
@@ -770,21 +772,32 @@ function drawJudge(d){const n=opened;mark={feel:null,best:null};$('jask').hidden
  develop()}
 /* ---------- daily feeling ----------
    Everyone gets the same feeling and place. Judging two photos comes first: the server names the feeling only after that, so nobody judges knowing it. */
-const fresh=()=>({screen:'title',brief:0,route:[0,1,2],leg:0,seed:1,roll:[],cut:[],arg:null}),spot=p=>['the bus stop in the morning','the market at noon','the lagoon at dusk','the barber shop in the morning','a rainy street in the afternoon','the compound at night'][p];
-let day=null;
+const fresh=()=>({screen:'title',brief:0,route:[0,1,2],leg:0,seed:1,roll:[],cut:[],arg:null}),spot=p=>['Obalende in the morning','Balogun Market at noon','Makoko at dusk','a barber shop in Yaba','Ojuelegba in the rain','a compound in Mushin at night'][p];
+// What each feeling looks like, from vague to plain. Used to guess the day's feeling, then as things to look for with the camera.
+const CLUES={trust:['It takes years to build and a minute to lose.','You’d let this person hold your change.','Eyes that meet yours, and hands that give.'],lonely:['It can happen in a crowd.','Look for space around one person.','An empty chair says it best.'],
+ hope:['It needs something that hasn’t happened yet.','Look for someone watching the distance.','A light in the dark, or somebody arriving.'],hungry:['It gets louder the longer you wait.','Look at who is watching the pan.','Your stomach knows this one.'],
+ joy:['You can often hear it before you see it.','It’s hard to hide, and it spreads.','Look for a smile or a wave.'],calm:['Nobody is in a hurry.','Look for stillness and soft light.','It’s like breathing out slowly.'],
+ worry:['It’s about something that might happen.','Look for lowered eyes.','The bus is late and the sky is dark.'],pride:['It stands up straight.','Look for someone who made something.','A fresh haircut, and the whole street should see it.'],
+ work:['It often starts before sunrise.','Look at the hands more than the face.','Sweat, skill, and another customer waiting.'],city:['It’s never just one person.','Step back and let the frame fill up.','Danfos, sellers and horns, all at once.']};
+let day=null,guess={};try{guess=JSON.parse(localStorage.getItem('twelve-guess'))||{}}catch{}
+const keepGuess=()=>{try{localStorage.setItem('twelve-guess',JSON.stringify(guess))}catch{}},clues=(f,n)=>$('dclues').replaceChildren(...CLUES[f].slice(0,n).map(x=>{const l=document.createElement('li');l.textContent=x;return l}));
 const dacts=(...a)=>$('dacts').replaceChildren(...a.filter(Boolean).map(([x,fn,g],i)=>{const b=document.createElement('button');b.id='dact'+i;b.textContent=x;if(g)b.className='go';b.onclick=fn;return b}));
-function clearDaily(h,p){$('dh').textContent=h;say('dp',p);say('dmsg','');$('dpic').replaceChildren();$('dask').hidden=$('dmine').hidden=$('djudged').hidden=true;dacts()}
+function clearDaily(h,p){$('dh').textContent=h;say('dp',p);say('dmsg','');$('dpic').replaceChildren();$('dclues').replaceChildren();$('dask').hidden=$('dmine').hidden=$('djudged').hidden=true;dacts()}
 async function openDaily(){const n=++opened;S=fresh();if(location.hash!='#daily')history.replaceState(null,'','#daily');clearDaily('Today’s feeling','Loading…');go('daily');
  try{const d=await call('daily_home',{});if(n==opened)drawDaily(d)}catch{if(n==opened){say('dp','Today couldn’t be loaded. Check your connection and try again.');dacts(['Try again',openDaily,1],['Go to the start',leave])}}}
-function drawDaily(d){day=d;if(!d.open)return judgeDaily(d);const now_=d.mine.find(m=>m.day==d.day),more=d.next&&['Judge another photo',()=>judgeDaily(d)];
- clearDaily('Today: '+low(d.feeling),now_?(count(now_.felt)?'Your photo is in, and people are answering.':'Your photo is in. Nobody has answered yet, so check back later.')+' A new feeling comes at midnight in Lagos.':`Everyone gets the same place today: ${spot(d.place)}. Take one photo that makes people feel ${low(d.feeling)}.`);
- now_?dacts(['Check for new answers',openDaily,1],more,[navigator.share?'Invite someone':'Copy the invite link',invite],['Go to the start',leave]):dacts(['Take your photo',shootDaily,1],['Go to the start',leave]);
+function drawDaily(d){day=d;if(!d.open)return judgeDaily(d);const now_=d.mine.find(m=>m.day==d.day),more=d.next&&['Judge another photo',()=>judgeDaily(d)];if(!now_&&!(guess.day==d.day&&guess.done))return guessDaily(d);
+ clearDaily('Today: '+low(d.feeling),now_?(count(now_.felt)?'Your photo is in, and people are answering.':'Your photo is in. Nobody has answered yet, so check back later.')+' A new feeling comes at midnight in Lagos.':(guess.got?`You got it on clue ${guess.got}. `:'')+`Everyone gets the same place today: ${spot(d.place)}. Take one photo that makes people feel ${low(d.feeling)}.`);
+ if(!now_)clues(d.feeling,3);now_?dacts(['Check for new answers',openDaily,1],more,[navigator.share?'Invite someone':'Copy the invite link',invite],['Go to the start',leave]):dacts(['Take your photo',shootDaily,1],['Go to the start',leave]);
  const card=(m,title,text)=>{const e=document.createElement('div'),b=document.createElement('b'),t=document.createElement('span'),w=document.createElement('div');b.textContent=title;t.textContent=text;w.className='bars';w.append(...bars(m.felt,m.meant));e.append(pic(m.photo),b,t,w);return e},
   put_=(id,a)=>{$(id).hidden=!a.length;$(id).lastElementChild.replaceChildren(...a)};
  put_('dmine',d.mine.map(m=>{const n=count(m.felt),[y,mo,da]=m.day.split('-');return card(m,(m.day==d.day?'Today':new Date(y,mo-1,da).toLocaleDateString(undefined,{day:'numeric',month:'short'}))+', you meant '+low(m.meant),n?`${m.felt[m.meant]||0} of ${people(n)} felt it.`:'Nobody has answered yet.')}));
  put_('djudged',d.judged.map(m=>card(m,'They meant '+low(m.meant),`You felt ${low(m.yours)}.`)));develop()}
+function guessDaily(d,wrong){if(guess.day!=d.day)guess={day:d.day,tried:[]};const n=Math.min(3,guess.tried.length+1),end=got=>{guess.done=1;guess.got=got;keepGuess();drawDaily(d);scrollTo(0,0)};let feel=null;
+ clearDaily('Guess today’s feeling',(wrong?`Not ${low(wrong)}. `:'')+(n<3?`Clue ${n} of 3. A wrong guess brings the next clue.`:'Last clue, last guess.'));clues(d.feeling,n);$('dq').textContent='What is it?';$('dask').hidden=false;$('dsend').textContent='Guess';$('dsend').disabled=true;
+ chips($('dfelt'),Object.keys(FEEL).filter(k=>k!='flat'&&!guess.tried.includes(k)),null,k=>{feel=k;$('dsend').disabled=false});dacts(['Just tell me',()=>end(0)],['Go to the start',leave]);
+ $('dsend').onclick=()=>{if(feel==d.feeling)return end(n);guess.tried.push(feel);keepGuess();if(guess.tried.length>2)return end(0);guessDaily(d,feel);scrollTo(0,0)}}
 function judgeDaily(d){const n=opened,q=d.next;let feel=null;clearDaily('What do you feel?',d.open?'This photo is from an earlier day.':`Photo ${d.done+1} of ${d.need}. Someone took this to make you feel something. There’s no right answer.`);
- $('dpic').append(pic(q.photo));$('dask').hidden=false;$('dsend').disabled=true;chips($('dfelt'),Object.keys(FEEL),null,k=>{feel=k;$('dsend').disabled=false});dacts(d.open?['Back to today',()=>drawDaily(d)]:['Go to the start',leave]);develop();
+ $('dpic').append(pic(q.photo));$('dq').textContent='What does it make you feel?';$('dsend').textContent='Send my answer';$('dask').hidden=false;$('dsend').disabled=true;chips($('dfelt'),Object.keys(FEEL),null,k=>{feel=k;$('dsend').disabled=false});dacts(d.open?['Back to today',()=>drawDaily(d)]:['Go to the start',leave]);develop();
  $('dsend').onclick=async()=>{$('dsend').disabled=true;say('dmsg','Sending…');try{const v=await call('daily_answer',{p_id:q.id,p_feeling:feel});if(n==opened){drawDaily(v);scrollTo(0,0)}}catch{if(n==opened){say('dmsg','Your answer wasn’t sent. Check your connection and try again.');$('dsend').disabled=false}}}}
 function shootDaily(){S={...fresh(),screen:'shoot',daily:1,route:[day.place,day.place,day.place],seed:day.seed};t=0;frozen=0;F={x:800,y:560,z:1};go('shoot')}
 function drawDailyShoot(){$('where').textContent=PLACES[day.place];$('want').textContent=`Make people feel ${low(day.feeling)}. One photo, and you can retake it.`;$('next').textContent='Back';$('next').disabled=false;$('snap').textContent='Take the photo';$('snap').disabled=S.roll.length>0;zoom(F.z)}
@@ -794,7 +807,7 @@ function keepDaily(f){const n=++opened;clearDaily('Send this photo?',`People wil
 const invite=async()=>{const u=`https://${SITE}/#daily`;if(!navigator.share)return copy(u,'dmsg');try{await navigator.share({text:'I took a photo today to make you feel something. Can you tell what?',url:u})}catch(e){if(e.name!='AbortError')copy(u,'dmsg')}};
 $('daily0').onclick=()=>openDaily();
 if(SITE){$('today').hidden=false;$('askreal').hidden=false;$('show').className='';$('show').textContent='Practise with the critics';$('sendlink').hidden=!navigator.share;addEventListener('hashchange',()=>{const m=location.hash.match(LINK);if(m)openCut(m[1]);else if(location.hash=='#daily')openDaily()})}
-document.fonts?.ready.then(()=>{cache.delete(3);develop()});
+document.fonts?.ready.then(()=>{cache.clear();develop()});
 let last=0,slow=0,turn=0;function loop(n){const gap=n-last,dt=Math.min(.05,gap/1000||0);last=n;
  if(S.screen=='shoot'&&gap<400){slow=slow*.95+gap*.05;if(slow>27&&Q>.75){Q=Math.max(.75,Q*.75);slow=16}}
  if(S.screen=='shoot'){if(frozen>0)frozen-=dt;t+=dt;const v=620*dt*Z[F.z][0]/570;F.x+=((held.ArrowRight||0)-(held.ArrowLeft||0))*v;F.y+=((held.ArrowDown||0)-(held.ArrowUp||0))*v;hold();

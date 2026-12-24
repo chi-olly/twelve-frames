@@ -1,6 +1,6 @@
 # Twelve frames
 
-A quiet photography and editing puzzle, set across one day in Lagos. Pick a feeling, take twelve black and white photos in three of six places, then put five in order for an audience and five critics. What people feel about a photo depends on the one before it, after the Kuleshov effect in film editing.
+A quiet photography and editing puzzle, set across one day in Lagos. Pick a feeling, take twelve black and white photos in three of six places (Obalende, Balogun Market, Makoko, a barber shop in Yaba, Ojuelegba in the rain, a compound in Mushin), then put five in order for an audience and five critics. What people feel about a photo depends on the one before it, after the Kuleshov effect in film editing.
 
 The whole game is `index.html`. There is no build step: open it in a browser.
 
@@ -12,7 +12,7 @@ GitHub Pages serves the `main` branch as it is. `preview.jpg` is the picture sho
 
 A player can send their five photos to real people, who say what they feel before they see what was meant. This runs only on the hosted site. The answers live in a Supabase project, set up by `supabase/migrations`. The browser can call three functions there and read no tables, so the key in `index.html` is safe to publish.
 
-The daily feeling gives everyone the same feeling and place each day, from the list in the `daily_feeling` migration. A player judges two photos first, and only then does the server name the feeling, so nobody judges knowing the answer. If there are too few photos to judge, the day opens anyway. Days change at midnight in Lagos.
+The daily feeling gives everyone the same feeling and place each day, from the list in the `daily_feeling` migration. A player judges two photos first, and only then does the server send the feeling, so nobody judges knowing the answer. The page then gives up to three clues to guess it from (`CLUES` in `index.html`), which stay on screen as things to look for. If there are too few photos to judge, the day opens anyway. Days change at midnight in Lagos.
 
 Photos are stored as numbers and redrawn, so changing how a scene moves or looks also changes photos already sent out. Free Supabase projects pause after about a week without use and must be woken from the dashboard.
 
