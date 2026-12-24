@@ -18,7 +18,7 @@ Each player has a character of their own who stands somewhere in every place and
 
 ## Lessons
 
-Each lesson teaches one skill: notice it, try it, then say what it did to you. Lesson 1 is distance. The place is cleared of everyone but one person (`solo`), and time stops after the first photo, so distance is the only thing that changes. The page checks only facts, such as whether there is a face in the frame. The player says what they feel. Lesson photos stay on the page and are never saved or sent.
+Each lesson teaches one skill: notice it, try it, then say what it did to you. Lesson 1 is distance. The place is cleared of everyone but one person (`solo`), and time stops after the first photo, so distance is the only thing that changes. The page checks only facts, such as whether there is a face in the frame. The player says what they feel. Lesson 2 is eyes: the frame locks too, and only where the person looks can change. Lesson photos stay on the page and are never saved or sent.
 
 ## Changing scenes
 
@@ -34,4 +34,4 @@ Need Node and Playwright with Chromium. Screenshots go to `tests/out/`.
 - `node tests/judge.js`: sending photos out and answering, against a stand-in for the server
 - `node tests/daily.js`: the daily feeling, against a stand-in for the server
 - `node tests/character.js`: the player's own character
-- `node tests/lesson.js`: the distance lesson
+- `node tests/lesson.js`: the two lessons
