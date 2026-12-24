@@ -54,6 +54,10 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:3px}
 #dpic{max-width:680px;margin:0 0 18px}#dask p,#dmsg{margin:0 0 16px}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 24px}.shots b,.shots span{display:block}.shots b{padding-top:10px}.shots .bars{margin:8px 0 0}
 @media(max-width:640px){.shots{grid-template-columns:minmax(0,1fr)}}
+/* lessons */
+#lessons{margin:0 0 28px}#lessons p{margin-bottom:12px}
+#lpics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}#lpics button{padding:0;border-width:4px;border-color:transparent;border-radius:0;text-align:left;overflow:hidden}#lpics button[aria-pressed=true]{border-color:#fff}#lpics span{display:block;padding:8px 0;font-weight:650}#lpics button span{padding:8px 10px}#lask h2{font-size:26px}
+@media(max-width:480px){#lpics.big{grid-template-columns:minmax(0,1fr)}}
 /* your character */
 #card{display:grid;grid-template-columns:140px minmax(0,1fr);gap:clamp(14px,2vw,24px);align-items:center;margin:0 0 28px}#card p{margin-bottom:12px}#cardpic{background:#7d8f92}
 #fit{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px clamp(20px,4vw,48px);align-items:start}#look{position:sticky;top:16px}#full{background:#7d8f92}
@@ -94,7 +98,7 @@ details{margin-top:22px;max-width:70ch}summary{cursor:pointer;min-height:44px;fo
 </style></head><body><main>
 <section id="title"><canvas id="hero" role="img" aria-label="Makoko at dusk, with three people waiting on a jetty"></canvas><h1>Twelve frames</h1><p>One day in Lagos, one roll of film, no deleting. Shoot twelve photos, then put five in an order that makes an audience feel something. What they feel depends on which photo came before.</p>
 <div id="demo" aria-label="The same face after three different photos reads as hungry, lonely or hopeful"></div>
-<button id="resume" class="go" hidden></button><div id="today" hidden><h2>Today’s feeling</h2><p>Say what two people’s photos make you feel. Then follow the clues to today’s feeling, and take one photo of your own.</p><button id="daily0" class="go">Play today</button></div><div id="card"><canvas id="cardpic" role="img"></canvas><div><h2 id="cardname"></h2><p id="cardtext"></p><button id="toself"></button></div></div><div id="mine" hidden><h2>Out for judging</h2><div class="row" id="links"></div></div><h2>Pick a brief</h2><div id="briefs"></div></section>
+<button id="resume" class="go" hidden></button><div id="today" hidden><h2>Today’s feeling</h2><p>Say what two people’s photos make you feel. Then follow the clues to today’s feeling, and take one photo of your own.</p><button id="daily0" class="go">Play today</button></div><div id="card"><canvas id="cardpic" role="img"></canvas><div><h2 id="cardname"></h2><p id="cardtext"></p><button id="toself"></button></div></div><div id="mine" hidden><h2>Out for judging</h2><div class="row" id="links"></div></div><div id="lessons"><h2>Learn to see</h2><p id="ltext"></p><button id="tolesson"></button></div><h2>Pick a brief</h2><div id="briefs"></div></section>
 <section id="route" hidden><header><div><h1>Plan your day</h1><p id="want0"></p></div><button id="begin" class="go">Start the day</button></header><p>Five practice critics judge your cut by fixed rules. Here’s what each one wants.</p><ul class="wants"></ul><div id="legs"></div></section>
 <section id="shoot" hidden><header><div><h2 id="where"></h2><p id="want"></p><p id="pace"></p></div><div class="row" id="top"><button id="mute" aria-pressed="false">Sound on</button><button id="next"></button></div></header>
 <canvas id="scene" class="live" tabindex="0" role="img" aria-label="Live scene. Move the viewfinder with the arrow keys and press space to shoot."></canvas>
@@ -114,6 +118,7 @@ details{margin-top:22px;max-width:70ch}summary{cursor:pointer;min-height:44px;fo
 <p id="jmsg" role="status"></p><div class="row" id="jacts"></div></section>
 <section id="self" hidden><h1>Your character</h1><p>They stand somewhere in every place you visit, and they’re the one person you can direct. Judging photos and playing unlocks more to wear.</p>
 <div id="fit"><div id="look"><canvas id="full" role="img"></canvas></div><div><label for="nick">Name</label><input id="nick" maxlength="16" autocomplete="off" spellcheck="false"><p id="nickhelp">The name stays on this device. Other people see how they look, not what they’re called.</p><div id="opts"></div><div class="row"><button id="selfdone" class="go">Done</button><button id="shuffle">Surprise me</button></div></div></div></section>
+<section id="lesson" hidden><h1 id="lh"></h1><p id="lp"></p><div id="lpics"></div><div id="lask"></div><p id="lsay" role="status"></p><div class="row" id="lacts"></div></section>
 <section id="daily" hidden><h1 id="dh"></h1><p id="dp"></p><ul id="dclues"></ul><div id="dpic"></div>
 <div id="dask" hidden><h2 id="dq">What does it make you feel?</h2><div class="row feel" id="dfelt"></div><p><button id="dsend" class="go">Send my answer</button></p></div>
 <p id="dmsg" role="status"></p><div class="row feel" id="dacts"></div>
@@ -136,6 +141,7 @@ const within=(t,a,b)=>t>=a&&t<b,ease=(t,a,b)=>{t=clamp((t-a)/(b-a),0,1);return t
 // A seed changes the pace of every loop, moves each person's glances and sometimes changes what happens. No seed means the plain 36-second loop.
 const hash=(...a)=>{let h=2166136261;for(const v of a)for(const ch of String(v)+'/')h=Math.imul(h^ch.charCodeAt(0),16777619);h=Math.imul(h^h>>>15,2246822519);return((h^h>>>13)>>>0)/4294967296};
 function clock(t,s){if(!s)return[t%LOOP,0];let k=0,l;while(t>=(l=31+hash(s,k)*12)){t-=l;k++}return[t/l*LOOP,k]}
+let solo=''; // lessons clear the place of everyone but this person
 function world(p,t,s){let k;[t,k]=clock(t,s);const alt=s&&hash(s,k,'alt')<.4;const her={who:'her'},man={who:'man'},boy={who:'boy'},o={her,man,boy};
  const look=(q,cams,downs,dir)=>{const u=s?(t+hash(s,k,q.who)*9+LOOP-4.5)%LOOP:t;const within=(_,a,b)=>u>=a&&u<b;q.look=cams.some(c=>within(t,...c))?'cam':downs.some(c=>within(t,...c))?'down':'away';q.dir=dir};
  if(p==0){Object.assign(her,{x:985,y:800});look(her,[[7,8.1],[20.5,21.6],[31,32]],[[1,4],[26,29]],-1);her.smile=within(t,20.8,23);
@@ -167,12 +173,13 @@ function world(p,t,s){let k;[t,k]=clock(t,s);const alt=s&&hash(s,k,'alt')<.4;con
   Object.assign(man,{x:1090,y:800});look(man,[[11,12.2],[26,27]],[[2,4]],1);
   o.visit=t<4?null:t<12?1800-440*ease(t,3,12):t<28?1360:1360+480*ease(t,28,35);if(o.visit>1720)o.visit=null;o.leaving=t>=28;o.chair=[250,800];o.lamp=[640,664];if(o.lit)o.sun=[720,318]}
  for(const q of[her,man,boy])for(const x of[o.bus,o.boat,o.visit])if(x!=null&&x>-250&&x<1850&&Math.abs(x-q.x)>40)q.dir=x>q.x?1:-1;
+ if(solo)for(const q of[her,man,boy])if(q.who!=solo)Object.assign(q,{x:-3000,out:true});
  return o}
 
 /* ---------- reading a photo ----------
    The player's character can hold any pose anywhere, so each of their poses counts once in a cut, whatever the place. */
 const NAME={her:'The akara seller',man:'The old man',boy:'The boy'},IT={her:'her',man:'him',boy:'him'},HE={her:'She',man:'He',boy:'He'};
-function read(f){const w=world(f.p,f.t,f.s),[W,H]=Z[f.z],L=f.x-W/2,T=f.y-H/2,c=[],all=[];
+function read(f){solo=f.solo||'';const w=world(f.p,f.t,f.s);solo='';const [W,H]=Z[f.z],L=f.x-W/2,T=f.y-H/2,c=[],all=[];
  const add=(tag,x,y,bw,bh,o={})=>{const iw=Math.min(x+bw/2,L+W)-Math.max(x-bw/2,L),ih=Math.min(y+bh/2,T+H)-Math.max(y-bh/2,T);if(iw<=0||ih<=0)return;const vis=iw*ih/(bw*bh);if(vis<.55)return;
   const d=Math.hypot((x-f.x)/W,(y-f.y)/H);all.push({tag,...o});if(f.z&&d>.38)return;c.push({tag,s:vis*Math.pow(Math.min(1,bw*bh/(W*H)),.3)*(1.15-d*1.7),...o})};
  for(const k of['her','man','boy']){const q=w[k],h=headAt(q);if(q.out)continue;add(k,h[0],h[1],84,96,{face:1,look:q.look,smile:!!q.smile,wave:!!q.wave})}
@@ -186,7 +193,7 @@ function read(f){const w=world(f.p,f.t,f.s),[W,H]=Z[f.z],L=f.x-W/2,T=f.y-H/2,c=[
  r=Object.assign({},r);r.z=f.z;r.p=f.p;r.all=all.map(q=>q.tag);r.faces=all.filter(q=>q.face);r.v=r.v||all.find(q=>q.v)?.v;r.wet=w.rain>.4;r.dark=f.p==5&&!w.lit;r.sunny=all.some(q=>q.tag=='sun'||q.tag=='lamp');r.her=r.her||r.tag=='her';
  r.key=r.face?r.tag+(r.wave?'wave':r.smile?'smile':r.look)+(r.tag=='you'?'':f.p):r.tag=='chair'?'chair':r.tag+f.p;
  r.text=r.face?(r.theirs?'Someone':NAME[r.tag])+(r.wave?', waving':r.smile?', smiling':r.look=='cam'?', looking at you':r.look=='down'?', looking down':', looking away'):
-  ({wide:r.n?'People, small in a big place':'The place, with nobody in it',chair:'An empty chair',food:'Akara in the pan',give:{food:'Food passing between hands',cut:'Careful hands, a haircut',umbrella:'Two people, one umbrella'}[r.g],mirror:'The mirror',lamp:'A lamp, burning',sun:['The sun, low','','The sun, low','Daylight at the door','The rain, stopping','The light, back on'][f.p],none:'Nothing in particular',coming:({bus:'The bus, here',boat:'The boat, coming in',visitor:'A visitor, arriving'})[r.v],leaving:({bus:'The bus, leaving',boat:'The boat, going',visitor:'The visitor, going home'})[r.v]})[r.tag];
+  ({wide:r.n==1?'One person, small in a big place':r.n?'People, small in a big place':'The place, with nobody in it',chair:'An empty chair',food:'Akara in the pan',give:{food:'Food passing between hands',cut:'Careful hands, a haircut',umbrella:'Two people, one umbrella'}[r.g],mirror:'The mirror',lamp:'A lamp, burning',sun:['The sun, low','','The sun, low','Daylight at the door','The rain, stopping','The light, back on'][f.p],none:'Nothing in particular',coming:({bus:'The bus, here',boat:'The boat, coming in',visitor:'A visitor, arriving'})[r.v],leaving:({bus:'The bus, leaving',boat:'The boat, going',visitor:'The visitor, going home'})[r.v]})[r.tag];
  return r}
 // a = photo before, b = this photo. Returns feeling, strength, reason.
 // Every cue adds weight to a feeling, and the weights become votes from five viewers. Cues can pull different ways,
@@ -214,7 +221,7 @@ function feel(rs,i,seen){const b=rs[i],a=rs[i-1],z=rs[i-2],w={},y={},add=(f,n,t)
    if(A=='wide')add('lonely',1,'One face out of that whole place.');
    if(b.look=='down')add('lonely',.5,H+' won’t look up.');
    if(b.all.includes('coming'))add('hope',1.6,`The ${b.v} is right there in the frame with ${IT[b.tag]}.`);else if(b.all.includes('leaving'))add('lonely',1.6,`The ${b.v} is leaving, and ${lc(H)}’s in the same frame.`);
-   if(b.all.includes('chair'))add('lonely',1.6,`The empty chair is right there beside ${IT[b.tag]}.`);
+   if(b.all.includes('chair')){const again=rs.slice(0,i).some(q=>q.face&&q.all.includes('chair'));add('lonely',again?.4:b.faces.length>1?.8:1.6,again?'An empty chair beside someone, again. They’ve seen that one.':`The empty chair is right there beside ${IT[b.tag]}.`)}
    if(z&&!o&&OBJ[z.tag]&&!a.face)add(OBJ[z.tag][0],.7,'They’re still thinking about the photo two back.')}
   if(b.look=='cam'&&!b.smile)add('trust',1,H+' meets their eyes.');
   if(b.z==1&&(b.look=='cam'||b.smile))add('trust',.5,'Close enough to know '+IT[b.tag]+', far enough to be polite.');
@@ -402,7 +409,7 @@ function reach(q,t){const y=shY(q),her=q.who=='her';let l=q.sit?[-53,y+58,-22,-1
  if(q.wave){const a=-1.22+Math.sin(t*8)*.36;r=[70,y+4,70+Math.cos(a)*62,y+4+Math.sin(a)*62,a]}
  return[...l,...r]}
 const stages=new Map();
-function stage(p,t,s){const key=p+'|'+t+'|'+s;let w=stages.get(key);if(w)return w;w=world(p,t,s);// samples sit on a fixed time grid and only their weights slide, so poses move without steps
+function stage(p,t,s){const key=p+'|'+t+'|'+s+solo;let w=stages.get(key);if(w)return w;w=world(p,t,s);// samples sit on a fixed time grid and only their weights slide, so poses move without steps
  const j0=Math.floor(t/STEP),W=[],KW=[],LATE=[];let KS=0,LS=0;for(let j=j0-7;j<=j0+8;j++){const d=j*STEP-t,a=Math.abs(d)<.35?1+Math.cos(d/.35*Math.PI):0,b=Math.abs(d+.12)<.25?1+Math.cos((d+.12)/.25*Math.PI):0;W.push(moment(p,j,s));KW.push(a);LATE.push(b);KS+=a;LS+=b}
  const A=world(p,Math.max(0,t-.1),s),Bn=world(p,t+.1,s);
  for(const k of['her','man','boy']){const q=w[k],o=q.po={tu:0,dn:0,sm:0,lean:0,wv:0,st:0,hy:0,y:0,a:Array(10).fill(0)};
@@ -728,7 +735,7 @@ function paint(p,t,s){const w=stage(p,t,s);back(p,w,t);front(p,w,t)}
 function fit(cv,w,h){const d=Math.min(devicePixelRatio||1,cv.id=='scene'||cv.id=='finder'?Q:2),W=cv._w||Math.round((cv.clientWidth||w)*d),H=Math.round(W*h/w);if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}return cv.getContext('2d')}
 let Q=2; // live canvases drop resolution on slow devices
 const FAR=['coming','leaving','sun','mirror','none'];
-function photo(cv,f){const[W,H]=Z[f.z],m=fit(cv,W,H),s=cv.width/W,w=stage(f.p,f.t,f.s),X=-(f.x-W/2),Y=-(f.y-H/2),k=f.z&&!FAR.includes(read(f).tag)?(f.z==2?7:4)*cv.width/700:0;still=!!cv._f;you=f.c||'';
+function photo(cv,f){solo=f.solo||'';const w=stage(f.p,f.t,f.s);solo='';const[W,H]=Z[f.z],m=fit(cv,W,H),s=cv.width/W,X=-(f.x-W/2),Y=-(f.y-H/2),k=f.z&&!FAR.includes(read(f).tag)?(f.z==2?7:4)*cv.width/700:0;still=!!cv._f;you=f.c||'';
  if(k>1.2){const[v,g]=off(0,cv.width/k,cv.height/k),q=v.width/W;c=g;g.setTransform(q,0,0,q,X*q,Y*q);back(f.p,w,f.t);const[u,gu]=off(1,v.width/2,v.height/2);gu.drawImage(v,0,0,u.width,u.height);g.setTransform(1,0,0,1,0,0);g.globalAlpha=.6;g.drawImage(u,0,0,v.width,v.height);g.globalAlpha=1;c=m;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(v,0,0,cv.width,cv.height);c.setTransform(s,0,0,s,X*s,Y*s)}
  else{c=m;c.setTransform(s,0,0,s,X*s,Y*s);back(f.p,w,f.t)}
  front(f.p,w,f.t);still=false;film(cv,f.t+f.x)}
@@ -749,7 +756,7 @@ const NAMES=['Tola','Tobi','Temi','Dayo','Ife','Simi','Ebere','Chidera','Efe','A
 // what each locked thing asks for: [counter, how many, words]
 const LOCKS={h4:['cut',1,'Finish a cut with the critics'],h5:['judge',2,'Judge 2 photos'],h6:['daily',1,'Send a daily photo'],h7:['judge',10,'Judge 10 photos'],h8:['daily',3,'Send 3 daily photos'],p1:['link',1,'Send a cut to real people'],p2:['judge',5,'Judge 5 photos'],p5:['daily',2,'Send 2 daily photos']},WON={h4:'a beanie',h5:'a headscarf',h6:'a straw hat',h7:'a gele',h8:'a fila cap',p1:'ankara cloth',p2:'adire cloth',p5:'lace'};
 const any=n=>Math.floor(Math.random()*n);let pose=0;
-const self_=(()=>{let d;try{d=JSON.parse(localStorage.getItem('twelve-self'))}catch{}const n=v=>Number.isInteger(v)&&v>0?v:0;const kept=/^\d{6}$/.test(d?.c)&&LOOK.test(d.c+'0');return{c:kept?d.c:roll_(),f:LOOK.test('0000000'+d?.f)&&d.f?.length==3?d.f:kept?'000':rollFace(),name:clean(d?.name)||NAMES[any(NAMES.length)],did:Object.fromEntries(['cut','judge','daily','link'].map(k=>[k,n(d?.did?.[k])])),seen:Array.isArray(d?.seen)?d.seen.filter(k=>WON[k]):[]}})();
+const self_=(()=>{let d;try{d=JSON.parse(localStorage.getItem('twelve-self'))}catch{}const n=v=>Number.isInteger(v)&&v>0?v:0;const kept=/^\d{6}$/.test(d?.c)&&LOOK.test(d.c+'0');return{c:kept?d.c:roll_(),f:LOOK.test('0000000'+d?.f)&&d.f?.length==3?d.f:kept?'000':rollFace(),name:clean(d?.name)||NAMES[any(NAMES.length)],did:Object.fromEntries(['cut','judge','daily','link','far'].map(k=>[k,n(d?.did?.[k])])),seen:Array.isArray(d?.seen)?d.seen.filter(k=>WON[k]):[]}})();
 function clean(x){return typeof x=='string'?x.replace(/\s+/g,' ').trim().slice(0,16):''}
 function rollFace(){return''+any(6)+[0,0,1,2][any(4)]+[0,0,0,1,2,3][any(6)]}
 function lookNow(p){return self_.c+p+self_.f}
@@ -770,14 +777,14 @@ function drawSelf(){for(const k in WON)if(has(k)&&!self_.seen.includes(k))self_.
 $('nick').oninput=()=>{self_.name=clean($('nick').value)||'Your character';named();keepSelf()};
 $('toself').onclick=()=>go('self');$('selfdone').onclick=()=>go('title');$('shuffle').onclick=()=>{self_.c=roll_();self_.f=rollFace();keepSelf();drawSelf();portraits()};
 function drawPose(){const s=$('pose');s.setAttribute('aria-label',`Tell ${self_.name} what to do`);s.replaceChildren(...POSES.map((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(self_.name.length>7?self_.name.slice(0,6)+'…':self_.name)+': '+x.toLowerCase();return o}));s.value=pose}
-{let byHand=0;$('pose').onpointerdown=()=>byHand=1;$('pose').onkeydown=()=>byHand=0;$('pose').onchange=()=>{pose=+$('pose').value;if(byHand)$('pose').blur()}}
+{let byHand=0;$('pose').onpointerdown=()=>byHand=1;$('pose').onkeydown=()=>byHand=0;$('pose').onchange=()=>{pose=+$('pose').value;if(byHand)$('pose').blur();if(S.lesson)drawLessonShoot()}}
 
 /* ---------- screens ---------- */
-function go(s){S.screen=s;for(const i of['title','route','shoot','edit','end','ask','judge','daily','self'])$(i).hidden=i!=s;$('cinema').hidden=s!='cinema';scrollTo(0,0);({route:drawRoute,shoot:drawShoot,edit:drawEdit,end:drawEnd,title:drawTitle,ask:drawAsk,self:drawSelf})[s]?.();if(s!='cinema')save();develop()}
+function go(s){S.screen=s;for(const i of['title','route','shoot','edit','end','ask','judge','daily','self','lesson'])$(i).hidden=i!=s;$('cinema').hidden=s!='cinema';scrollTo(0,0);({route:drawRoute,shoot:drawShoot,edit:drawEdit,end:drawEnd,title:drawTitle,ask:drawAsk,self:drawSelf})[s]?.();if(s!='cinema')save();develop()}
 const brief=()=>BRIEFS[S.brief];
 document.querySelectorAll('.wants').forEach(u=>u.append(...VIEW.map(v=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=v[0];l.append(b,v[4]);return l})));
 // The roll is kept in this browser. A new brief only replaces it once the first photo is taken.
-const KEY='twelve-roll',save=()=>{if(S.roll.length&&!S.daily)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const KEY='twelve-roll',save=()=>{if(S.roll.length&&!S.daily&&!S.lesson)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 function saved(){try{const d=JSON.parse(localStorage.getItem(KEY)),int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
  if(!d||!int(d.brief,0,2)||!int(d.leg,0,2)||!Number.isFinite(d.seed)||!Array.isArray(d.route)||!LEGS.every((l,i)=>l.indexOf(d.route[i])>0))return null;
  if(!Array.isArray(d.roll)||!int(d.roll.length,1,12)||!d.roll.every(f=>f&&int(f.p,0,5)&&int(f.z,0,2)&&[f.s,f.t,f.x,f.y].every(Number.isFinite)&&(f.c==null||LOOK.test(f.c))))return null;
@@ -785,7 +792,7 @@ function saved(){try{const d=JSON.parse(localStorage.getItem(KEY)),int=(v,a,b)=>
  let screen=d.screen=='end'&&d.cut.length==5?'end':d.screen=='shoot'&&d.roll.length<12?'shoot':'edit';if(screen=='edit'&&d.roll.length<5)screen='shoot';
  const g=d.arg,arg=g&&int(g.i,0,d.cut.length-1)&&int(g.e,0,evidence(read(d.roll[d.cut[g.i]])).length-1)?{i:g.i,e:g.e}:null;
  return{screen,brief:d.brief,route:d.route.slice(0,3),leg:d.leg,seed:d.seed,roll:d.roll,cut:d.cut,arg}}catch{return null}}
-function drawTitle(){drawLinks();drawCard();const d=saved(),b=$('resume');b.hidden=!d;if(d)b.textContent=d.screen=='end'?'Back to your last verdict':d.screen=='edit'?'Continue your cut':`Continue your roll (${d.roll.length} of 12 shot)`}
+function drawTitle(){drawLinks();drawCard();drawLessons();const d=saved(),b=$('resume');b.hidden=!d;if(d)b.textContent=d.screen=='end'?'Back to your last verdict':d.screen=='edit'?'Continue your cut':`Continue your roll (${d.roll.length} of 12 shot)`}
 $('resume').onclick=()=>{const d=saved();if(!d)return drawTitle();S=d;t=0;frozen=0;F={x:800,y:560,z:1};go(S.screen)};
 BRIEFS.forEach((b,i)=>{const e=document.createElement('button');e.id='brief'+i;e.innerHTML=`${b.t}<small>${b.d}</small>`;e.onclick=()=>{S={screen:'route',brief:i,route:S.route,leg:0,seed:1+Math.floor(Math.random()*1e9),roll:[],cut:[],arg:null};go('route')};$('briefs').append(e)});
 const FACE={p:2,t:7,x:548,y:588,z:2};[[{p:1,t:3,x:905,y:568,z:2},'Hungry'],[{p:2,t:3,x:270,y:738,z:2},'Lonely'],[{p:2,t:20,x:1110,y:585,z:1},'Hopeful']].forEach(([f,w])=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=w;d.append(pic(f),pic(FACE),b);$('demo').append(d)});
@@ -797,19 +804,19 @@ const here=()=>S.roll.filter(f=>f.s==S.seed+S.leg).length;
 let sure=0;function nextLabel(){clearTimeout(sure);sure=0;$('next').textContent=S.leg<2?'Go to '+TO[S.route[S.leg+1]]:'Develop the roll'}
 // Leaving early can't be undone, so the first press asks and the second one goes.
 function early(){if(sure||S.roll.length>=12||S.leg<2&&here()>=4)return false;$('next').textContent=S.leg<2?'Press again to leave':'Press again to finish';sure=setTimeout(nextLabel,4000);return true}
-const now=()=>({p:S.route[S.leg],s:S.seed+S.leg,t,...F,...(pose<5?{c:lookNow(pose)}:{})});
-function drawShoot(){drawPose();$('dkeep').hidden=!S.daily;$('roll').hidden=!!S.daily;$('pace').hidden=!!S.daily;if(S.daily)return drawDailyShoot();$('where').textContent=PLACES[S.route[S.leg]];{const d=document.createElement('span');d.textContent=' '+brief().d;$('want').replaceChildren(brief().t+'.',d)}
+const now=()=>({p:S.route[S.leg],s:S.seed+S.leg,t,...F,...(pose<5?{c:lookNow(pose)}:{}),...(S.lesson?{solo:'you'}:{})});
+function drawShoot(){drawPose();$('dkeep').hidden=!S.daily;$('roll').hidden=$('pace').hidden=!!(S.daily||S.lesson);$('pose').disabled=!!(S.lesson&&S.roll.length);document.querySelectorAll('#zoom button').forEach(b=>b.disabled=!!S.lesson&&+b.dataset.z!=S.roll.length*2);if(S.lesson)return drawLessonShoot();if(S.daily)return drawDailyShoot();$('where').textContent=PLACES[S.route[S.leg]];{const d=document.createElement('span');d.textContent=' '+brief().d;$('want').replaceChildren(brief().t+'.',d)}
  const n=here(),left=12-S.roll.length;$('pace').textContent=S.leg==2?`Last place. ${n} taken here.`:left<=4*(2-S.leg)?`${n} taken here. Save the last ${left} for later in the day.`:`${n} taken here. Aim for about 4 at each place.`;
  nextLabel();$('next').disabled=S.leg==2&&S.roll.length<5;
  $('snap').textContent=S.roll.length<12?`Shoot (${12-S.roll.length} left)`:'Roll finished';$('snap').disabled=S.roll.length>=12;
  document.querySelectorAll('#zoom button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z==F.z));
  $('roll').replaceChildren(...Array.from({length:12},(_,i)=>S.roll[i]?pic(S.roll[i]):document.createElement('i')))}
 function hold(){const[W,H]=Z[F.z];F.x=clamp(F.x,W/2,1600-W/2);F.y=clamp(F.y,H/2,900-H/2)}
-function zoom(z){F.z=clamp(z,0,2);hold();document.querySelectorAll('#zoom button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z==F.z))}
-function shoot(){if(S.screen!='shoot'||S.roll.length>=(S.daily?1:12)||frozen>0)return;S.roll.push({p:S.route[S.leg],s:S.seed+S.leg,t:+t.toFixed(2),x:Math.round(F.x),y:Math.round(F.y),z:F.z,...(pose<5?{c:lookNow(pose)}:{})});snd('click');frozen=.7;drawShoot();save();develop();if(S.daily){const f=S.roll[0];setTimeout(()=>S.screen=='shoot'&&S.roll[0]==f&&keepDaily(f),900)}if(S.roll.length==12)setTimeout(()=>S.screen=='shoot'&&go('edit'),1100)}
+function zoom(z){F.z=S.lesson?Math.min(1,S.roll.length)*2:clamp(z,0,2);hold();document.querySelectorAll('#zoom button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z==F.z))}
+function shoot(){if(S.screen!='shoot'||S.roll.length>=(S.daily?1:S.lesson?2:12)||frozen>0||S.lesson&&!lessonShot())return;S.roll.push({p:S.route[S.leg],s:S.seed+S.leg,t:+t.toFixed(2),x:Math.round(F.x),y:Math.round(F.y),z:F.z,...(pose<5?{c:lookNow(pose)}:{}),...(S.lesson?{solo:'you'}:{})});snd('click');frozen=.7;drawShoot();save();develop();if(S.lesson){const l=S.roll,n=l.length;setTimeout(()=>{if(S.screen!='shoot'||S.roll!=l)return;n<2?drawShoot():compareLesson()},900)}if(S.daily){const f=S.roll[0];setTimeout(()=>S.screen=='shoot'&&S.roll[0]==f&&keepDaily(f),900)}if(S.roll.length==12)setTimeout(()=>S.screen=='shoot'&&go('edit'),1100)}
 // A mouse or touch press must not keep focus, or space would press that button again instead of shooting.
 $('shoot').addEventListener('click',e=>{if(e.detail&&e.target.tagName!='SELECT')document.activeElement?.blur()});
-$('snap').onclick=shoot;$('next').onclick=()=>{if(S.daily)return openDaily();if(early())return;clearTimeout(sure);sure=0;if(S.leg<2){S.leg++;t=0;frozen=0;F={x:800,y:560,z:F.z};hold();go('shoot')}else go('edit')};
+$('snap').onclick=shoot;$('next').onclick=()=>{if(S.lesson)return openLesson();if(S.daily)return openDaily();if(early())return;clearTimeout(sure);sure=0;if(S.leg<2){S.leg++;t=0;frozen=0;F={x:800,y:560,z:F.z};hold();go('shoot')}else go('edit')};
 document.querySelectorAll('#zoom button').forEach(b=>b.onclick=()=>zoom(+b.dataset.z));
 const sv=$('scene'),fv=$('finder');let drag=null;
 const aim=e=>{const b=sv.getBoundingClientRect();F.x=(e.clientX-b.left)/b.width*1600;F.y=(e.clientY-b.top)/b.height*900;hold()};
@@ -908,6 +915,25 @@ function drawJudge(d){const n=opened;mark={feel:null,best:null};$('jask').hidden
   $('spread').replaceChildren(...bars(d.felt,d.meant));
   d.mine?act(['Check for new answers',()=>openCut(d.id),1],['Copy the link',()=>copy(urlOf(d.id),'jmsg')],['Go to the start',leave]):act(['Take your own photos',leave,1])}
  develop()}
+/* ---------- lessons ----------
+   One skill at a time: notice it, try it, then say what it did to you. The page checks only facts, such as who is in the frame. The player says what they feel.
+   Distance: one person taken from far and from close in the same second. Time stops after the first photo, so distance is the only thing that changes. */
+const FAR_NEAR=[{p:2,s:0,t:4.6,x:1060,y:540,z:0,solo:'man'},{p:2,s:0,t:4.6,x:1400,y:560,z:2,solo:'man'}],LPLACE=[0,4,2];let lplace=0;
+const lacts=(...a)=>$('lacts').replaceChildren(...a.map(([x,fn,g],i)=>{const b=document.createElement('button');b.id='lact'+i;b.textContent=x;if(g)b.className='go';b.onclick=fn;return b}));
+function drawLessons(){const d=self_.did.far;$('ltext').textContent=d?'You’ve done the distance lesson. Do it again in another place.':'Lesson 1 is distance. Take the same person from far, then from close, and see what changes. It takes about two minutes.';$('tolesson').textContent=d?'Do it again':'Start lesson 1'}
+function openLesson(){opened++;S=fresh();frozen=0;$('lh').textContent='Same person, same second';say('lp','Only the distance is different. Which one feels lonelier to you?');say('lsay','');$('lask').replaceChildren();$('lpics').className='big';lacts(['Go to the start',()=>go('title')]);
+ $('lpics').replaceChildren(...FAR_NEAR.map((f,i)=>{const b=document.createElement('button'),s=document.createElement('span');b.id='lpick'+i;s.textContent=i?'Close':'Far';b.append(pic(f),s);b.setAttribute('aria-pressed',false);b.onclick=()=>{for(const o of $('lpics').children)o.setAttribute('aria-pressed',o==b);
+  say('lsay',i?'You picked the close one, so his face did it. In the far one, look at how much of the picture isn’t him. That space is the other way to say it.':'You picked the far one. His face is almost too small to read there, so the space around him does the talking.');lacts(['Try it yourself',shootLesson,1],['Go to the start',()=>go('title')]);$('lacts').scrollIntoView({block:'nearest'})};return b}));go('lesson')}
+function shootLesson(){const p=LPLACE[lplace++%LPLACE.length];S={...fresh(),screen:'shoot',lesson:1,route:[p,p,p],seed:1+any(1e9)};t=0;frozen=0;pose=0;F={x:800,y:540,z:0};go('shoot')}
+function drawLessonShoot(){const n=S.roll.length;$('where').textContent=PLACES[S.route[0]];$('want').textContent=n?`Photo 2 of 2. Time has stopped. Now go close to ${self_.name}.`:`Photo 1 of 2. Tell ${self_.name} what to do, then take them from far away.`;$('next').textContent='Back';$('next').disabled=false;$('snap').textContent=n?'Take it close':'Take it from far';$('snap').disabled=n>1;if(!(frozen>0))zoom(n*2)}
+function lessonShot(){const q=read(now()),n=S.roll.length;if(n?q.face:q.faces.length)return true;$('want').textContent=`${self_.name} isn’t in ${n?'the middle of ':''}the frame. ${pose>4?'Ask them back with the list, then t':'T'}ry again.`;return false}
+function compareLesson(){const[a,b]=S.roll,ans={};did('far',1);$('lh').textContent='What did distance do?';say('lp',`Here’s ${self_.name} twice, in the same second. There’s no right answer.`);say('lsay','');$('lpics').className='';
+ $('lpics').replaceChildren(...[a,b].map((f,i)=>{const d=document.createElement('div'),s=document.createElement('span');s.textContent=i?'Close':'Far';d.append(pic(f),s);return d}));
+ const end=()=>{const{lonely:l,trust:c}=ans;if(!l||!c)return;say('lsay',(l==c&&l!='same'?`The ${l} one won both times, so the other photo needs a reason to exist.`:l=='same'&&c=='same'?'Distance didn’t change much for you this time. Try leaving more space around them.':l=='far'&&c=='close'?'One person, one second, two feelings. You only changed where you stood.':'Most of the difference came from where you stood, because nothing else changed.')+' When you want loneliness, step back and leave space. When you want people to know someone, go close.');
+  lacts(['Use it: make the city feel lonely',()=>$('brief1').click(),1],['Try another place',shootLesson],['Go to the start',()=>go('title')]);$('lacts').scrollIntoView({block:'nearest'})};
+ $('lask').replaceChildren(...[['lonely','Which one feels lonelier?'],['trust','Which one makes you trust them more?']].flatMap(([k,q])=>{const h=document.createElement('h2'),d=document.createElement('div');h.textContent=q;d.className='row feel';d.append(...[['far','Far'],['close','Close'],['same','No difference']].map(([v,x])=>{const b=document.createElement('button');b.id='l'+k+'-'+v;b.textContent=x;b.setAttribute('aria-pressed',false);b.onclick=()=>{for(const o of d.children)o.setAttribute('aria-pressed',o==b);ans[k]=v;end()};return b}));return[h,d]}));
+ lacts(['Go to the start',()=>go('title')]);go('lesson')}
+$('tolesson').onclick=openLesson;
 /* ---------- daily feeling ----------
    Everyone gets the same feeling and place. Judging two photos comes first: the server names the feeling only after that, so nobody judges knowing it. */
 const fresh=()=>({screen:'title',brief:0,route:[0,1,2],leg:0,seed:1,roll:[],cut:[],arg:null}),spot=p=>['Obalende in the morning','Balogun Market at noon','Makoko at dusk','a barber shop in Yaba','Ojuelegba in the rain','a compound in Mushin at night'][p];
@@ -955,15 +981,15 @@ if(SITE){$('today').hidden=false;$('askreal').hidden=false;$('show').className='
 document.fonts?.ready.then(()=>{cache.clear();develop()});
 let last=0,slow=0,turn=0;function loop(n){const gap=n-last,dt=Math.min(.05,gap/1000||0);last=n;
  if(S.screen=='shoot'&&gap<400){slow=slow*.95+gap*.05;if(slow>27&&Q>.75){Q=Math.max(.75,Q*.75);slow=16}}
- if(S.screen=='shoot'){if(frozen>0)frozen-=dt;t+=dt;const v=620*dt*Z[F.z][0]/570;F.x+=((held.ArrowRight||0)-(held.ArrowLeft||0))*v;F.y+=((held.ArrowDown||0)-(held.ArrowUp||0))*v;hold();
-  turn^=1;const half=Q<=1;if(!half||turn||frozen>0){c=fit(sv,1600,900);const s=sv.width/1600;c.setTransform(s,0,0,s,0,0);you=now().c||'';paint(S.route[S.leg],t,S.seed+S.leg);const[W,H]=Z[F.z],x=F.x-W/2,y=F.y-H/2;c.fillStyle='#12050688';c.beginPath();c.rect(0,0,1600,900);c.rect(x,y,W,H);c.fill('evenodd');
+ if(S.screen=='shoot'){if(frozen>0)frozen-=dt;if(S.lesson&&S.roll.length)t=S.roll[0].t;else t+=dt;const v=620*dt*Z[F.z][0]/570;F.x+=((held.ArrowRight||0)-(held.ArrowLeft||0))*v;F.y+=((held.ArrowDown||0)-(held.ArrowUp||0))*v;hold();
+  turn^=1;const half=Q<=1;if(!half||turn||frozen>0){c=fit(sv,1600,900);const s=sv.width/1600;c.setTransform(s,0,0,s,0,0);you=now().c||'';solo=S.lesson?'you':'';paint(S.route[S.leg],t,S.seed+S.leg);solo='';const[W,H]=Z[F.z],x=F.x-W/2,y=F.y-H/2;c.fillStyle='#12050688';c.beginPath();c.rect(0,0,1600,900);c.rect(x,y,W,H);c.fill('evenodd');
   c.strokeStyle='#fff';c.lineWidth=6;c.lineCap='butt';const k=36;for(const[a,b,m,o]of[[x,y,1,1],[x+W,y,-1,1],[x,y+H,1,-1],[x+W,y+H,-1,-1]]){c.beginPath();c.moveTo(a+m*k,b);c.lineTo(a,b);c.lineTo(a,b+o*k);c.stroke()}
   }if(half&&turn&&!(frozen>0)){requestAnimationFrame(loop);return}
   const last_=S.roll[S.roll.length-1];if(frozen>.6){const g=fit(fv,3,2);g.setTransform(1,0,0,1,0,0);g.fillStyle='#000';g.fillRect(0,0,fv.width,fv.height)}else photo(fv,frozen>0&&last_?last_:now());
   const lab=read(frozen>0&&last_?last_:now()).text;if($('seen').textContent!=lab)$('seen').textContent=lab}
  requestAnimationFrame(loop)}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(develop,120)});
-function start(d){if(d?.S?.roll){S=Object.assign({route:[0,1,2],leg:d.S.place|0,seed:0,arg:null},d.S);if(S.screen=='cinema'||S.screen=='ask'||S.screen=='judge')S.screen='edit';if(S.screen=='self')S.screen='title';if(S.screen=='daily'||S.daily)S=fresh()}const m=SITE&&location.hash.match(LINK);if(m)openCut(m[1]);else if(SITE&&location.hash=='#daily')openDaily();else go(S.screen);requestAnimationFrame(loop)}
+function start(d){if(d?.S?.roll){S=Object.assign({route:[0,1,2],leg:d.S.place|0,seed:0,arg:null},d.S);if(S.screen=='cinema'||S.screen=='ask'||S.screen=='judge')S.screen='edit';if(S.screen=='self')S.screen='title';if(S.screen=='daily'||S.screen=='lesson'||S.daily||S.lesson)S=fresh()}const m=SITE&&location.hash.match(LINK);if(m)openCut(m[1]);else if(SITE&&location.hash=='#daily')openDaily();else go(S.screen);requestAnimationFrame(loop)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data);
 window.twelve={stage,self:self_,set pose(v){pose=v;drawPose()},shot(f){const v=pic(f);v.style.width='300px';document.body.append(v);photo(v,f);const u=v.toDataURL();v.remove();return u},sheet(a,g,live){for(const f of a){const v=live?document.createElement('canvas'):pic(f);v.style.width='100%';g.append(v);if(live){you=live.length?live:'';c=fit(v,1600,900);const s=v.width/1600;c.setTransform(s,0,0,s,0,0);paint(f[0],f[1],0)}else photo(v,f)}},get S(){return S},set S(v){S=v},go,read,judge,bestCut,get F(){return F},headAt,world,Z,setT:v=>t=v,evidence,play,clock,get Q(){return Q}};
 }

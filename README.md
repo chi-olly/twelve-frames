@@ -16,6 +16,12 @@ The daily feeling gives everyone the same feeling and place each day, from the l
 
 Each player has a character of their own who stands somewhere in every place and is the one person they can direct. A look is ten digits stored in the photo as `c`, so anyone who opens the photo sees the same person. The name stays in the player's browser and is never sent. Unlocks are listed in `LOCKS` in `index.html`.
 
+## Lessons
+
+Each lesson teaches one skill: notice it, try it, then say what it did to you. Lesson 1 is distance. The place is cleared of everyone but one person (`solo`), and time stops after the first photo, so distance is the only thing that changes. The page checks only facts, such as whether there is a face in the frame. The player says what they feel. Lesson photos stay on the page and are never saved or sent.
+
+## Changing scenes
+
 Photos are stored as numbers and redrawn, so changing how a scene moves or looks also changes photos already sent out. Free Supabase projects pause after about a week without use and must be woken from the dashboard.
 
 ## Tests
@@ -28,3 +34,4 @@ Need Node and Playwright with Chromium. Screenshots go to `tests/out/`.
 - `node tests/judge.js`: sending photos out and answering, against a stand-in for the server
 - `node tests/daily.js`: the daily feeling, against a stand-in for the server
 - `node tests/character.js`: the player's own character
+- `node tests/lesson.js`: the distance lesson
