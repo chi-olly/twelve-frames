@@ -44,8 +44,13 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:3px}
 /* judged by people */
 .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 22px}.five button{padding:0;border-width:4px;border-color:transparent;border-radius:0;text-align:left;overflow:hidden}.five button span{display:block;padding:6px 8px}.five button:disabled{opacity:1}.five>div span{display:block;padding:6px 0}
 .feel{margin:0 0 22px}#link{color:#fff;overflow-wrap:anywhere;font-weight:650}#mine{margin:0 0 24px}#linked{margin-top:28px}#jask p,#linked p{margin-bottom:14px}
-#spread{max-width:640px;margin:0 0 22px}#spread div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2em;gap:10px;align-items:center;margin:0 0 8px}#spread i{display:block;height:22px;background:var(--p);min-width:3px}#spread .meant{font-weight:650}#spread .meant i{background:#fff}
-@media(max-width:640px){.five{grid-template-columns:minmax(0,1fr)}#askpics{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#askpics span{display:none}#spread div{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2em}}
+.bars{max-width:640px;margin:0 0 22px}.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2em;gap:10px;align-items:center;margin:0 0 8px}.bars i{display:block;height:22px;background:var(--p);min-width:3px}.bars .meant{font-weight:650}.bars .meant i{background:#fff}
+@media(max-width:640px){.five{grid-template-columns:minmax(0,1fr)}#askpics{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#askpics span{display:none}.bars div{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2em}}
+/* daily feeling */
+#today{background:var(--k);padding:20px clamp(14px,2vw,24px);margin:0 0 26px}#today p{margin-bottom:12px}
+#dpic{max-width:680px;margin:0 0 18px}#dask p,#dmsg{margin:0 0 16px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 24px}.shots b,.shots span{display:block}.shots b{padding-top:10px}.shots .bars{margin:8px 0 0}
+@media(max-width:640px){.shots{grid-template-columns:minmax(0,1fr)}}
 /* critics' tastes */
 .wants{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 20px;font-size:15px;line-height:1.35}.wants b{display:block}
 @media(max-width:820px){.wants{grid-template-columns:minmax(0,1fr)}.wants b{display:inline}.wants b::after{content:": "}}
@@ -80,7 +85,7 @@ details{margin-top:22px;max-width:70ch}summary{cursor:pointer;min-height:44px;fo
 </style></head><body><main>
 <section id="title"><canvas id="hero" role="img" aria-label="The lagoon at dusk, with three people waiting on a jetty"></canvas><h1>Twelve frames</h1><p>One day in Lagos, one roll of film, no deleting. Shoot twelve photos, then put five in an order that makes an audience feel something. What they feel depends on which photo came before.</p>
 <div id="demo" aria-label="The same face after three different photos reads as hungry, lonely or hopeful"></div>
-<button id="resume" class="go" hidden></button><div id="mine" hidden><h2>Out for judging</h2><div class="row" id="links"></div></div><h2>Pick a brief</h2><div id="briefs"></div></section>
+<button id="resume" class="go" hidden></button><div id="today" hidden><h2>Today’s feeling</h2><p>Say what two people’s photos make you feel. Then you find out today’s feeling and take one photo of your own.</p><button id="daily0" class="go">Play today</button></div><div id="mine" hidden><h2>Out for judging</h2><div class="row" id="links"></div></div><h2>Pick a brief</h2><div id="briefs"></div></section>
 <section id="route" hidden><header><div><h1>Plan your day</h1><p id="want0"></p></div><button id="begin" class="go">Start the day</button></header><p>Five practice critics judge your cut by fixed rules. Here’s what each one wants.</p><ul class="wants"></ul><div id="legs"></div></section>
 <section id="shoot" hidden><header><div><h2 id="where"></h2><p id="want"></p><p id="pace"></p></div><div class="row" id="top"><button id="mute" aria-pressed="false">Sound on</button><button id="next"></button></div></header>
 <canvas id="scene" class="live" tabindex="0" role="img" aria-label="Live scene. Move the viewfinder with the arrow keys and press space to shoot."></canvas>
@@ -95,9 +100,13 @@ details{margin-top:22px;max-width:70ch}summary{cursor:pointer;min-height:44px;fo
 <section id="ask" hidden><h1>Ask real people</h1><p>They see your five photos in order and say what they feel. Only then do they learn what you meant.</p><div class="five" id="askpics"></div>
 <h2>What do you want them to feel?</h2><div class="row feel" id="meant"></div><div class="row"><button id="mklink" class="go">Get a link to send</button><button id="askback">Back to the cut</button></div>
 <div id="linked" hidden><h2>Your link is ready</h2><p>Send it to as many people as you like. Don’t tell them what you meant.</p><p><a id="link"></a></p><div class="row"><button id="sendlink" class="go" hidden>Share the link</button><button id="copylink">Copy the link</button><button id="answers">See the answers</button></div></div><p id="askmsg" role="status"></p></section>
-<section id="judge" hidden><h1 id="jh"></h1><p id="jp"></p><div id="spread"></div><div class="five" id="jpics"></div>
+<section id="judge" hidden><h1 id="jh"></h1><p id="jp"></p><div id="spread" class="bars"></div><div class="five" id="jpics"></div>
 <div id="jask" hidden><h2>What do they make you feel?</h2><div class="row feel" id="felt"></div><p>If one photo did the most, press it too.</p><p><button id="answer" class="go">Send my answer</button></p><p>The photographer sees your answer, but not who sent it.</p></div>
 <p id="jmsg" role="status"></p><div class="row" id="jacts"></div></section>
+<section id="daily" hidden><h1 id="dh"></h1><p id="dp"></p><div id="dpic"></div>
+<div id="dask" hidden><h2>What does it make you feel?</h2><div class="row feel" id="dfelt"></div><p><button id="dsend" class="go">Send my answer</button></p></div>
+<p id="dmsg" role="status"></p><div class="row feel" id="dacts"></div>
+<div id="dmine" hidden><h2>Your photos</h2><div class="shots"></div></div><div id="djudged" hidden><h2>Photos you judged today</h2><div class="shots"></div></div></section>
 </main>
 <div id="cinema" hidden><div id="screen"></div><div><div id="words" aria-live="polite"></div><div id="seats"></div></div></div>
 <script>
@@ -625,11 +634,11 @@ function play(A,k){const n=A.currentTime;if(k=='click'){for(const d of[0,.07]){c
  const ch={trust:[57,61,64],lonely:[57,60,67],hope:[57,64,71],hungry:[57,58,63],flat:[45]}[k];ch.forEach((m,i)=>{const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.0001,n+i*.12);g.gain.linearRampToValueAtTime(.09,n+i*.12+.08);g.gain.exponentialRampToValueAtTime(.0001,n+2.6);o.connect(g);g.connect(A.destination);o.start(n+i*.12);o.stop(n+2.7)})}
 
 /* ---------- screens ---------- */
-function go(s){S.screen=s;for(const i of['title','route','shoot','edit','end','ask','judge'])$(i).hidden=i!=s;$('cinema').hidden=s!='cinema';scrollTo(0,0);({route:drawRoute,shoot:drawShoot,edit:drawEdit,end:drawEnd,title:drawTitle,ask:drawAsk})[s]?.();if(s!='cinema')save();develop()}
+function go(s){S.screen=s;for(const i of['title','route','shoot','edit','end','ask','judge','daily'])$(i).hidden=i!=s;$('cinema').hidden=s!='cinema';scrollTo(0,0);({route:drawRoute,shoot:drawShoot,edit:drawEdit,end:drawEnd,title:drawTitle,ask:drawAsk})[s]?.();if(s!='cinema')save();develop()}
 const brief=()=>BRIEFS[S.brief];
 document.querySelectorAll('.wants').forEach(u=>u.append(...VIEW.map(v=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=v[0];l.append(b,v[4]);return l})));
 // The roll is kept in this browser. A new brief only replaces it once the first photo is taken.
-const KEY='twelve-roll',save=()=>{if(S.roll.length)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const KEY='twelve-roll',save=()=>{if(S.roll.length&&!S.daily)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 function saved(){try{const d=JSON.parse(localStorage.getItem(KEY)),int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
  if(!d||!int(d.brief,0,2)||!int(d.leg,0,2)||!Number.isFinite(d.seed)||!Array.isArray(d.route)||!LEGS.every((l,i)=>l.indexOf(d.route[i])>0))return null;
  if(!Array.isArray(d.roll)||!int(d.roll.length,1,12)||!d.roll.every(f=>f&&int(f.p,0,5)&&int(f.z,0,2)&&[f.s,f.t,f.x,f.y].every(Number.isFinite)))return null;
@@ -650,7 +659,7 @@ let sure=0;function nextLabel(){clearTimeout(sure);sure=0;$('next').textContent=
 // Leaving early can't be undone, so the first press asks and the second one goes.
 function early(){if(sure||S.roll.length>=12||S.leg<2&&here()>=4)return false;$('next').textContent=S.leg<2?'Press again to leave':'Press again to finish';sure=setTimeout(nextLabel,4000);return true}
 const now=()=>({p:S.route[S.leg],s:S.seed+S.leg,t,...F});
-function drawShoot(){$('where').textContent=PLACES[S.route[S.leg]];{const d=document.createElement('span');d.textContent=' '+brief().d;$('want').replaceChildren(brief().t+'.',d)}
+function drawShoot(){$('roll').hidden=!!S.daily;$('pace').hidden=!!S.daily;if(S.daily)return drawDailyShoot();$('where').textContent=PLACES[S.route[S.leg]];{const d=document.createElement('span');d.textContent=' '+brief().d;$('want').replaceChildren(brief().t+'.',d)}
  const n=here(),left=12-S.roll.length;$('pace').textContent=S.leg==2?`Last place. ${n} taken here.`:left<=4*(2-S.leg)?`${n} taken here. Save the last ${left} for later in the day.`:`${n} taken here. Aim for about 4 at each place.`;
  nextLabel();$('next').disabled=S.leg==2&&S.roll.length<5;
  $('snap').textContent=S.roll.length<12?`Shoot (${12-S.roll.length} left)`:'Roll finished';$('snap').disabled=S.roll.length>=12;
@@ -658,10 +667,10 @@ function drawShoot(){$('where').textContent=PLACES[S.route[S.leg]];{const d=docu
  $('roll').replaceChildren(...Array.from({length:12},(_,i)=>S.roll[i]?pic(S.roll[i]):document.createElement('i')))}
 function hold(){const[W,H]=Z[F.z];F.x=clamp(F.x,W/2,1600-W/2);F.y=clamp(F.y,H/2,900-H/2)}
 function zoom(z){F.z=clamp(z,0,2);hold();document.querySelectorAll('#zoom button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z==F.z))}
-function shoot(){if(S.screen!='shoot'||S.roll.length>=12||frozen>0)return;S.roll.push({p:S.route[S.leg],s:S.seed+S.leg,t:+t.toFixed(2),x:Math.round(F.x),y:Math.round(F.y),z:F.z});snd('click');frozen=.7;drawShoot();save();develop();if(S.roll.length==12)setTimeout(()=>S.screen=='shoot'&&go('edit'),1100)}
+function shoot(){if(S.screen!='shoot'||S.roll.length>=(S.daily?1:12)||frozen>0)return;S.roll.push({p:S.route[S.leg],s:S.seed+S.leg,t:+t.toFixed(2),x:Math.round(F.x),y:Math.round(F.y),z:F.z});snd('click');frozen=.7;drawShoot();save();develop();if(S.daily){const f=S.roll[0];setTimeout(()=>S.screen=='shoot'&&S.roll[0]==f&&keepDaily(f),900)}if(S.roll.length==12)setTimeout(()=>S.screen=='shoot'&&go('edit'),1100)}
 // A mouse or touch press must not keep focus, or space would press that button again instead of shooting.
 $('shoot').addEventListener('click',e=>{if(e.detail)document.activeElement?.blur()});
-$('snap').onclick=shoot;$('next').onclick=()=>{if(early())return;clearTimeout(sure);sure=0;if(S.leg<2){S.leg++;t=0;frozen=0;F={x:800,y:560,z:F.z};hold();go('shoot')}else go('edit')};
+$('snap').onclick=shoot;$('next').onclick=()=>{if(S.daily)return openDaily();if(early())return;clearTimeout(sure);sure=0;if(S.leg<2){S.leg++;t=0;frozen=0;F={x:800,y:560,z:F.z};hold();go('shoot')}else go('edit')};
 document.querySelectorAll('#zoom button').forEach(b=>b.onclick=()=>zoom(+b.dataset.z));
 const sv=$('scene'),fv=$('finder');let drag=null;
 const aim=e=>{const b=sv.getBoundingClientRect();F.x=(e.clientX-b.left)/b.width*1600;F.y=(e.clientY-b.top)/b.height*900;hold()};
@@ -747,6 +756,8 @@ const act=(...a)=>$('jacts').replaceChildren(...a.map(([x,fn,g])=>{const b=docum
 async function openCut(id){const n=++opened;if(location.hash!='#j-'+id)history.replaceState(null,'','#j-'+id);$('jh').textContent='Five photos';say('jp','Loading the photos…');say('jmsg','');$('jpics').replaceChildren();$('spread').replaceChildren();$('jask').hidden=true;act();go('judge');
  try{const d=await call('open_cut',{p_id:id});if(n==opened)d?drawJudge(d):(say('jp','These photos can’t be found. Check that the whole link was copied.'),act(['Take your own photos',leave,1]))}
  catch{if(n==opened){say('jp','The photos couldn’t be loaded. Check your connection and try again.');act(['Try again',()=>openCut(id),1],['Go to the start',leave])}}}
+const count=felt=>Object.values(felt).reduce((a,v)=>a+v,0);
+function bars(felt,meant){const total=count(felt);return(total?[...new Set([meant,...Object.keys(felt)])].sort((x,y)=>(felt[y]||0)-(felt[x]||0)):[]).map(f=>{const r=document.createElement('div'),l=document.createElement('span'),i=document.createElement('i'),c=document.createElement('span'),v=felt[f]||0;l.textContent=FEEL[f]+(f==meant?' (meant)':'');if(f==meant)r.className='meant';i.style.width=v/total*100+'%';c.textContent=v;r.append(l,i,c);return r})}
 function drawJudge(d){const n=opened;mark={feel:null,best:null};$('jask').hidden=d.open;
  $('jpics').replaceChildren(...d.photos.map((f,i)=>{const b=document.createElement(d.open?'div':'button'),s=document.createElement('span');s.textContent='Photo '+(i+1);b.append(pic(f),s);if(!d.open){b.id='best'+i;b.setAttribute('aria-pressed',false);b.onclick=()=>{mark.best=mark.best==i?null:i;[...$('jpics').children].forEach((o,j)=>o.setAttribute('aria-pressed',j==mark.best))}}return b}));
  if(!d.open){$('jh').textContent='What do you feel?';say('jp','Someone took these five photos and put them in this order. Look through them first. There’s no right answer.');$('spread').replaceChildren();act();$('answer').disabled=true;chips($('felt'),Object.keys(FEEL),null,k=>{mark.feel=k;$('answer').disabled=false});
@@ -754,10 +765,35 @@ function drawJudge(d){const n=opened;mark={feel:null,best:null};$('jask').hidden
  else{const k=Object.keys(d.felt),total=k.reduce((a,f)=>a+d.felt[f],0),hit=d.felt[d.meant]||0,top=Math.max(...d.best),b=d.best.indexOf(top);
   $('jh').textContent=(d.mine?'You':'They')+' meant '+low(d.meant);
   say('jp',(d.yours?`You felt ${low(d.yours)}. `:'')+(total?`${hit} of ${people(total)} felt ${low(d.meant)}.`:'Nobody has answered yet. Send the link to a few people, then check back.')+(top&&d.best.filter(v=>v==top).length==1?` Photo ${b+1} did the most, for ${people(top)}.`:''));
-  $('spread').replaceChildren(...(total?[...new Set([d.meant,...k])].sort((x,y)=>(d.felt[y]||0)-(d.felt[x]||0)):[]).map(f=>{const r=document.createElement('div'),l=document.createElement('span'),i=document.createElement('i'),c=document.createElement('span'),v=d.felt[f]||0;l.textContent=FEEL[f]+(f==d.meant?' (meant)':'');if(f==d.meant)r.className='meant';i.style.width=v/total*100+'%';c.textContent=v;r.append(l,i,c);return r}));
+  $('spread').replaceChildren(...bars(d.felt,d.meant));
   d.mine?act(['Check for new answers',()=>openCut(d.id),1],['Copy the link',()=>copy(urlOf(d.id),'jmsg')],['Go to the start',leave]):act(['Take your own photos',leave,1])}
  develop()}
-if(SITE){$('askreal').hidden=false;$('show').className='';$('show').textContent='Practise with the critics';$('sendlink').hidden=!navigator.share;addEventListener('hashchange',()=>{const m=location.hash.match(LINK);if(m)openCut(m[1])})}
+/* ---------- daily feeling ----------
+   Everyone gets the same feeling and place. Judging two photos comes first: the server names the feeling only after that, so nobody judges knowing it. */
+const fresh=()=>({screen:'title',brief:0,route:[0,1,2],leg:0,seed:1,roll:[],cut:[],arg:null}),spot=p=>['the bus stop in the morning','the market at noon','the lagoon at dusk','the barber shop in the morning','a rainy street in the afternoon','the compound at night'][p];
+let day=null;
+const dacts=(...a)=>$('dacts').replaceChildren(...a.filter(Boolean).map(([x,fn,g],i)=>{const b=document.createElement('button');b.id='dact'+i;b.textContent=x;if(g)b.className='go';b.onclick=fn;return b}));
+function clearDaily(h,p){$('dh').textContent=h;say('dp',p);say('dmsg','');$('dpic').replaceChildren();$('dask').hidden=$('dmine').hidden=$('djudged').hidden=true;dacts()}
+async function openDaily(){const n=++opened;S=fresh();if(location.hash!='#daily')history.replaceState(null,'','#daily');clearDaily('Today’s feeling','Loading…');go('daily');
+ try{const d=await call('daily_home',{});if(n==opened)drawDaily(d)}catch{if(n==opened){say('dp','Today couldn’t be loaded. Check your connection and try again.');dacts(['Try again',openDaily,1],['Go to the start',leave])}}}
+function drawDaily(d){day=d;if(!d.open)return judgeDaily(d);const now_=d.mine.find(m=>m.day==d.day),more=d.next&&['Judge another photo',()=>judgeDaily(d)];
+ clearDaily('Today: '+low(d.feeling),now_?(count(now_.felt)?'Your photo is in, and people are answering.':'Your photo is in. Nobody has answered yet, so check back later.')+' A new feeling comes at midnight in Lagos.':`Everyone gets the same place today: ${spot(d.place)}. Take one photo that makes people feel ${low(d.feeling)}.`);
+ now_?dacts(['Check for new answers',openDaily,1],more,[navigator.share?'Invite someone':'Copy the invite link',invite],['Go to the start',leave]):dacts(['Take your photo',shootDaily,1],['Go to the start',leave]);
+ const card=(m,title,text)=>{const e=document.createElement('div'),b=document.createElement('b'),t=document.createElement('span'),w=document.createElement('div');b.textContent=title;t.textContent=text;w.className='bars';w.append(...bars(m.felt,m.meant));e.append(pic(m.photo),b,t,w);return e},
+  put_=(id,a)=>{$(id).hidden=!a.length;$(id).lastElementChild.replaceChildren(...a)};
+ put_('dmine',d.mine.map(m=>{const n=count(m.felt),[y,mo,da]=m.day.split('-');return card(m,(m.day==d.day?'Today':new Date(y,mo-1,da).toLocaleDateString(undefined,{day:'numeric',month:'short'}))+', you meant '+low(m.meant),n?`${m.felt[m.meant]||0} of ${people(n)} felt it.`:'Nobody has answered yet.')}));
+ put_('djudged',d.judged.map(m=>card(m,'They meant '+low(m.meant),`You felt ${low(m.yours)}.`)));develop()}
+function judgeDaily(d){const n=opened,q=d.next;let feel=null;clearDaily('What do you feel?',d.open?'This photo is from an earlier day.':`Photo ${d.done+1} of ${d.need}. Someone took this to make you feel something. There’s no right answer.`);
+ $('dpic').append(pic(q.photo));$('dask').hidden=false;$('dsend').disabled=true;chips($('dfelt'),Object.keys(FEEL),null,k=>{feel=k;$('dsend').disabled=false});dacts(d.open?['Back to today',()=>drawDaily(d)]:['Go to the start',leave]);develop();
+ $('dsend').onclick=async()=>{$('dsend').disabled=true;say('dmsg','Sending…');try{const v=await call('daily_answer',{p_id:q.id,p_feeling:feel});if(n==opened){drawDaily(v);scrollTo(0,0)}}catch{if(n==opened){say('dmsg','Your answer wasn’t sent. Check your connection and try again.');$('dsend').disabled=false}}}}
+function shootDaily(){S={...fresh(),screen:'shoot',daily:1,route:[day.place,day.place,day.place],seed:day.seed};t=0;frozen=0;F={x:800,y:560,z:1};go('shoot')}
+function drawDailyShoot(){$('where').textContent=PLACES[day.place];$('want').textContent=`Make people feel ${low(day.feeling)}. One photo, and you can retake it.`;$('next').textContent='Back';$('next').disabled=false;$('snap').textContent='Take the photo';$('snap').disabled=S.roll.length>0;zoom(F.z)}
+function keepDaily(f){const n=++opened;clearDaily('Send this photo?',`People will say what it makes them feel. You mean ${low(day.feeling)}. Once it’s sent, you can’t change it.`);$('dpic').append(pic(f));
+ dacts(['Send it',async()=>{const b=[...$('dacts').children];b.forEach(x=>x.disabled=true);say('dmsg','Sending…');try{const was=day.day,v=await call('daily_post',{p_photo:{p:f.p,s:f.s,t:f.t,x:f.x,y:f.y,z:f.z}});if(n!=opened)return;S=fresh();S.screen='daily';drawDaily(v);if(v.day!=was)say('dmsg','A new day started before your photo was sent, so here is the new one.');scrollTo(0,0)}
+   catch{if(n==opened){say('dmsg','Your photo wasn’t sent. Check your connection and try again.');b.forEach(x=>x.disabled=false)}}},1],['Take it again',()=>{opened++;S.roll=[];frozen=0;go('shoot')}]);go('daily')}
+const invite=async()=>{const u=`https://${SITE}/#daily`;if(!navigator.share)return copy(u,'dmsg');try{await navigator.share({text:'I took a photo today to make you feel something. Can you tell what?',url:u})}catch(e){if(e.name!='AbortError')copy(u,'dmsg')}};
+$('daily0').onclick=()=>openDaily();
+if(SITE){$('today').hidden=false;$('askreal').hidden=false;$('show').className='';$('show').textContent='Practise with the critics';$('sendlink').hidden=!navigator.share;addEventListener('hashchange',()=>{const m=location.hash.match(LINK);if(m)openCut(m[1]);else if(location.hash=='#daily')openDaily()})}
 document.fonts?.ready.then(()=>{cache.delete(3);develop()});
 let last=0,slow=0,turn=0;function loop(n){const gap=n-last,dt=Math.min(.05,gap/1000||0);last=n;
  if(S.screen=='shoot'&&gap<400){slow=slow*.95+gap*.05;if(slow>27&&Q>.75){Q=Math.max(.75,Q*.75);slow=16}}
@@ -769,7 +805,7 @@ let last=0,slow=0,turn=0;function loop(n){const gap=n-last,dt=Math.min(.05,gap/1
   const lab=read(frozen>0&&last_?last_:now()).text;if($('seen').textContent!=lab)$('seen').textContent=lab}
  requestAnimationFrame(loop)}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(develop,120)});
-function start(d){if(d?.S?.roll){S=Object.assign({route:[0,1,2],leg:d.S.place|0,seed:0,arg:null},d.S);if(S.screen=='cinema'||S.screen=='ask'||S.screen=='judge')S.screen='edit'}const m=SITE&&location.hash.match(LINK);if(m)openCut(m[1]);else go(S.screen);requestAnimationFrame(loop)}
+function start(d){if(d?.S?.roll){S=Object.assign({route:[0,1,2],leg:d.S.place|0,seed:0,arg:null},d.S);if(S.screen=='cinema'||S.screen=='ask'||S.screen=='judge')S.screen='edit';if(S.screen=='daily'||S.daily)S=fresh()}const m=SITE&&location.hash.match(LINK);if(m)openCut(m[1]);else if(SITE&&location.hash=='#daily')openDaily();else go(S.screen);requestAnimationFrame(loop)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data);
 window.twelve={stage,shot(f){const v=pic(f);v.style.width='300px';document.body.append(v);photo(v,f);const u=v.toDataURL();v.remove();return u},sheet(a,g,live){for(const f of a){const v=live?document.createElement('canvas'):pic(f);v.style.width='100%';g.append(v);if(live){c=fit(v,1600,900);const s=v.width/1600;c.setTransform(s,0,0,s,0,0);paint(f[0],f[1],0)}else photo(v,f)}},get S(){return S},set S(v){S=v},go,read,judge,bestCut,F,headAt,world,Z,setT:v=>t=v,evidence,play,clock,get Q(){return Q}};
 }
