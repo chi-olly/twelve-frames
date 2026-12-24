@@ -688,7 +688,7 @@ function drawSelf(){for(const k in WON)if(has(k)&&!self_.seen.includes(k))self_.
  $('opts').replaceChildren(...group('Outfit',0,OUTFIT),...group('Skin',1,['Skin 1','Skin 2','Skin 3','Skin 4','Skin 5'],SKINS.map(k=>k[1])),...group('Head',2,HEAD,0,'h'),...group('Top',3,DYES,TOPS),...group(self_.c[0]=='0'?'Wrapper':'Trousers',4,DYES2,LOWS),...group('Cloth',5,['Plain','Patterned'],0,'p'))}
 $('nick').oninput=()=>{self_.name=clean($('nick').value)||'Your character';named();keepSelf()};
 $('toself').onclick=()=>go('self');$('selfdone').onclick=()=>go('title');$('shuffle').onclick=()=>{self_.c=roll_();keepSelf();drawSelf();portraits()};
-function drawPose(){const s=$('pose');s.setAttribute('aria-label',`Tell ${self_.name} what to do`);s.replaceChildren(...POSES.map((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(self_.name.length>9?self_.name.slice(0,8)+'…':self_.name)+': '+x.toLowerCase();return o}));s.value=pose}
+function drawPose(){const s=$('pose');s.setAttribute('aria-label',`Tell ${self_.name} what to do`);s.replaceChildren(...POSES.map((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(self_.name.length>7?self_.name.slice(0,6)+'…':self_.name)+': '+x.toLowerCase();return o}));s.value=pose}
 {let byHand=0;$('pose').onpointerdown=()=>byHand=1;$('pose').onkeydown=()=>byHand=0;$('pose').onchange=()=>{pose=+$('pose').value;if(byHand)$('pose').blur()}}
 
 /* ---------- screens ---------- */
