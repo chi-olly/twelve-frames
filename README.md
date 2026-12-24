@@ -8,6 +8,12 @@ The whole game is `index.html`. There is no build step: open it in a browser.
 
 GitHub Pages serves the `main` branch as it is. `preview.jpg` is the picture shown when someone shares the link. The address in the `og:` tags of `index.html` is written in by hand, so change it if the site moves. The address on the photo strip follows the site by itself.
 
+## Judging by people
+
+A player can send their five photos to real people, who say what they feel before they see what was meant. This runs only on the hosted site. The answers live in a Supabase project, set up by `supabase/migrations`. The browser can call three functions there and read no tables, so the key in `index.html` is safe to publish.
+
+Photos are stored as numbers and redrawn, so changing how a scene moves or looks also changes photos already sent out. Free Supabase projects pause after about a week without use and must be woken from the dashboard.
+
 ## Tests
 
 Need Node and Playwright with Chromium. Screenshots go to `tests/out/`.
@@ -15,3 +21,4 @@ Need Node and Playwright with Chromium. Screenshots go to `tests/out/`.
 - `node tests/game.js`: every place across many seeds, scoring, sound, and a full verdict
 - `node tests/phone.js`: phone layout and frame rate on a slowed processor
 - `node tests/site.js`: the game as a hosted website, with saved rolls, the pace prompt, the space bar and the photo strip
+- `node tests/judge.js`: sending photos out and answering, against a stand-in for the server
