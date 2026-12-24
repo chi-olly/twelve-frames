@@ -34,7 +34,7 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:3px}
 #shoot header{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;align-items:end}#shoot header p{margin:0}#shoot h2{margin:0}
 #scene{aspect-ratio:16/9;cursor:none;touch-action:none}#finder{aspect-ratio:3/2;touch-action:none}
 #side{display:grid;gap:10px}#side output{font-weight:650;min-height:1.5em}
-#see{display:flex;justify-content:space-between;align-items:center;gap:10px}#seen{flex:1;line-height:1.25}select,input{font:650 16px/1.25 Saira,system-ui,sans-serif;min-height:44px;padding:8px 10px;border:2px solid var(--w);border-radius:4px;background:var(--k);color:var(--w)}select:focus-visible,input:focus-visible{outline:3px solid var(--p);outline-offset:3px}#pose{max-width:54%}
+#see{display:flex;justify-content:space-between;align-items:center;gap:10px}#seen{flex:1;line-height:1.25}select,input{font:650 16px/1.25 Saira,system-ui,sans-serif;min-height:44px;padding:8px 10px;border:2px solid var(--w);border-radius:4px;background:var(--k);color:var(--w)}select:focus-visible,input:focus-visible{outline:3px solid var(--p);outline-offset:3px}#pose{max-width:64%;padding-inline:8px 2px;font-size:15px}
 #zoom{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#zoom button{padding:8px}
 #snap{min-height:58px;font-size:19px}
 .film{background:var(--k);padding:16px 10px;display:grid;gap:5px;position:relative;grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -49,6 +49,7 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:3px}
 @media(max-width:640px){.five{grid-template-columns:minmax(0,1fr)}#askpics{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#askpics span{display:none}.bars div{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2em}}
 /* daily feeling */
 #today{background:var(--k);padding:20px clamp(14px,2vw,24px);margin:0 0 26px}#today p{margin-bottom:12px}
+#dkeep{margin:4px 0 0;padding:0 0 0 20px;line-height:1.4}
 #dclues{margin:0 0 18px;padding:0;list-style:none;font-weight:650;font-size:20px;line-height:1.35;display:grid;gap:8px}
 #dpic{max-width:680px;margin:0 0 18px}#dask p,#dmsg{margin:0 0 16px}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 24px}.shots b,.shots span{display:block}.shots b{padding-top:10px}.shots .bars{margin:8px 0 0}
@@ -99,7 +100,7 @@ details{margin-top:22px;max-width:70ch}summary{cursor:pointer;min-height:44px;fo
 <canvas id="scene" class="live" tabindex="0" role="img" aria-label="Live scene. Move the viewfinder with the arrow keys and press space to shoot."></canvas>
 <div id="side"><canvas id="finder" class="bw" role="img" aria-label="Viewfinder"></canvas><div id="see"><output id="seen"></output><select id="pose"></select></div>
 <div id="zoom"><button data-z="0">Wide</button><button data-z="1">Medium</button><button data-z="2">Close</button></div><button id="snap" class="go"></button>
-<small class="mouse">Move over the scene and click to shoot. Scroll to change distance. Arrow keys, 1 to 3 and space also work.</small></div>
+<ul id="dkeep" hidden></ul><small class="mouse">Move over the scene and click to shoot. Scroll to change distance. Arrow keys, 1 to 3 and space also work.</small></div>
 <div id="roll" class="film"></div></section>
 <section id="edit" hidden><h1>Choose five, in order</h1><p id="want2"></p><ul class="wants"></ul><div id="sheet" class="film"></div><h2>Your cut</h2><ol class="cut" id="cut"></ol><div class="row"><button id="askreal" class="go" hidden>Ask real people</button><button id="show" class="go">Show it to the audience</button><button id="clear">Clear the cut</button></div></section>
 <section id="end" hidden><p id="score"></p><h2 id="line"></h2><p id="note"></p><ol class="cut" id="res"></ol><div id="argue" hidden></div><h2>What the five critics said</h2><p>They follow fixed rules, so treat them as practice. Only people can tell you what a photo really does.</p><ul id="view"></ul><div class="row" id="acts"></div>
@@ -687,7 +688,7 @@ function drawSelf(){for(const k in WON)if(has(k)&&!self_.seen.includes(k))self_.
  $('opts').replaceChildren(...group('Outfit',0,OUTFIT),...group('Skin',1,['Skin 1','Skin 2','Skin 3','Skin 4','Skin 5'],SKINS.map(k=>k[1])),...group('Head',2,HEAD,0,'h'),...group('Top',3,DYES,TOPS),...group(self_.c[0]=='0'?'Wrapper':'Trousers',4,DYES2,LOWS),...group('Cloth',5,['Plain','Patterned'],0,'p'))}
 $('nick').oninput=()=>{self_.name=clean($('nick').value)||'Your character';named();keepSelf()};
 $('toself').onclick=()=>go('self');$('selfdone').onclick=()=>go('title');$('shuffle').onclick=()=>{self_.c=roll_();keepSelf();drawSelf();portraits()};
-function drawPose(){const s=$('pose');s.setAttribute('aria-label',`Tell ${self_.name} what to do`);s.replaceChildren(...POSES.map((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=self_.name+': '+x.toLowerCase();return o}));s.value=pose}
+function drawPose(){const s=$('pose');s.setAttribute('aria-label',`Tell ${self_.name} what to do`);s.replaceChildren(...POSES.map((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(self_.name.length>9?self_.name.slice(0,8)+'…':self_.name)+': '+x.toLowerCase();return o}));s.value=pose}
 {let byHand=0;$('pose').onpointerdown=()=>byHand=1;$('pose').onkeydown=()=>byHand=0;$('pose').onchange=()=>{pose=+$('pose').value;if(byHand)$('pose').blur()}}
 
 /* ---------- screens ---------- */
@@ -716,7 +717,7 @@ let sure=0;function nextLabel(){clearTimeout(sure);sure=0;$('next').textContent=
 // Leaving early can't be undone, so the first press asks and the second one goes.
 function early(){if(sure||S.roll.length>=12||S.leg<2&&here()>=4)return false;$('next').textContent=S.leg<2?'Press again to leave':'Press again to finish';sure=setTimeout(nextLabel,4000);return true}
 const now=()=>({p:S.route[S.leg],s:S.seed+S.leg,t,...F,...(pose<5?{c:self_.c+pose}:{})});
-function drawShoot(){drawPose();$('roll').hidden=!!S.daily;$('pace').hidden=!!S.daily;if(S.daily)return drawDailyShoot();$('where').textContent=PLACES[S.route[S.leg]];{const d=document.createElement('span');d.textContent=' '+brief().d;$('want').replaceChildren(brief().t+'.',d)}
+function drawShoot(){drawPose();$('dkeep').hidden=!S.daily;$('roll').hidden=!!S.daily;$('pace').hidden=!!S.daily;if(S.daily)return drawDailyShoot();$('where').textContent=PLACES[S.route[S.leg]];{const d=document.createElement('span');d.textContent=' '+brief().d;$('want').replaceChildren(brief().t+'.',d)}
  const n=here(),left=12-S.roll.length;$('pace').textContent=S.leg==2?`Last place. ${n} taken here.`:left<=4*(2-S.leg)?`${n} taken here. Save the last ${left} for later in the day.`:`${n} taken here. Aim for about 4 at each place.`;
  nextLabel();$('next').disabled=S.leg==2&&S.roll.length<5;
  $('snap').textContent=S.roll.length<12?`Shoot (${12-S.roll.length} left)`:'Roll finished';$('snap').disabled=S.roll.length>=12;
@@ -828,12 +829,19 @@ function drawJudge(d){const n=opened;mark={feel:null,best:null};$('jask').hidden
 /* ---------- daily feeling ----------
    Everyone gets the same feeling and place. Judging two photos comes first: the server names the feeling only after that, so nobody judges knowing it. */
 const fresh=()=>({screen:'title',brief:0,route:[0,1,2],leg:0,seed:1,roll:[],cut:[],arg:null}),spot=p=>['Obalende in the morning','Balogun Market at noon','Makoko at dusk','a barber shop in Yaba','Ojuelegba in the rain','a compound in Mushin at night'][p];
-// What each feeling looks like, from vague to plain. Used to guess the day's feeling, then as things to look for with the camera.
-const CLUES={trust:['It takes years to build and a minute to lose.','You’d let this person hold your change.','Eyes that meet yours, and hands that give.'],lonely:['It can happen in a crowd.','Look for space around one person.','An empty chair says it best.'],
- hope:['It needs something that hasn’t happened yet.','Look for someone watching the distance.','A light in the dark, or somebody arriving.'],hungry:['It gets louder the longer you wait.','Look at who is watching the pan.','Your stomach knows this one.'],
- joy:['You can often hear it before you see it.','It’s hard to hide, and it spreads.','Look for a smile or a wave.'],calm:['Nobody is in a hurry.','Look for stillness and soft light.','It’s like breathing out slowly.'],
- worry:['It’s about something that might happen.','Look for lowered eyes.','The bus is late and the sky is dark.'],pride:['It stands up straight.','Look for someone who made something.','A fresh haircut, and the whole street should see it.'],
- work:['It often starts before sunrise.','Look at the hands more than the face.','Sweat, skill, and another customer waiting.'],city:['It’s never just one person.','Step back and let the frame fill up.','Danfos, sellers and horns, all at once.']};
+// Three everyday moments for each feeling. The first is a real situation, and the last nearly says it.
+const CLUES={trust:['You ask her to watch your shop while you step out.','You pay before you get the goods, and you don’t count your change.','You’re sure this person won’t cheat you.'],
+ lonely:['Everyone on the bus is talking, but not to you.','You cook for one again tonight.','You wish somebody would sit in the empty chair.'],
+ hope:['The results aren’t out, but you’ve already told your mother.','You keep looking down the road for the bus.','You believe something good is coming.'],
+ hungry:['You skipped breakfast, and now it’s 2pm.','You can smell akara frying.','Your stomach is making noise.'],
+ joy:['Your team just scored.','You can’t stop smiling, and you want to dance.','It’s being very, very happy.'],
+ calm:['The generator next door finally goes off.','You sit by the water, and nobody needs anything from you.','Nothing is rushing you, and you breathe slowly.'],
+ worry:['It’s late, and their phone is switched off.','You keep thinking of what could go wrong.','You can’t sleep because of it.'],
+ pride:['Your mother shows every visitor your graduation photo.','You did it well, and you want people to see.','You stand taller because of what you achieved.'],
+ work:['You’re up at 4am so the food is ready by 6.','Your back aches, and customers are still coming.','It’s sweat and effort, all day.'],
+ city:['A danfo conductor is shouting the next stop.','Horns, sellers and music, all at once.','It isn’t one person’s feeling. It belongs to all of Lagos.']};
+// What to point the camera at. Shown only once the feeling is known.
+const TIP={trust:'Look for eyes that meet yours, or hands giving.',lonely:'Look for space around one person, or an empty chair.',hope:'Look for someone watching the distance, or a light.',hungry:'Look for food, and who is watching it.',joy:'Look for a smile or a wave.',calm:'Look for stillness and soft light.',worry:'Look for lowered eyes, or a dark place.',pride:'Look for someone standing tall, or what they made.',work:'Look for busy hands.',city:'Step back and fill the frame with people.'};
 let day=null,guess={};try{guess=JSON.parse(localStorage.getItem('twelve-guess'))||{}}catch{}
 const keepGuess=()=>{try{localStorage.setItem('twelve-guess',JSON.stringify(guess))}catch{}},clues=(f,n)=>$('dclues').replaceChildren(...CLUES[f].slice(0,n).map(x=>{const l=document.createElement('li');l.textContent=x;return l}));
 const dacts=(...a)=>$('dacts').replaceChildren(...a.filter(Boolean).map(([x,fn,g],i)=>{const b=document.createElement('button');b.id='dact'+i;b.textContent=x;if(g)b.className='go';b.onclick=fn;return b}));
@@ -842,7 +850,7 @@ async function openDaily(){const n=++opened;S=fresh();if(location.hash!='#daily'
  try{const d=await call('daily_home',{});if(n==opened)drawDaily(d)}catch{if(n==opened){say('dp','Today couldn’t be loaded. Check your connection and try again.');dacts(['Try again',openDaily,1],['Go to the start',leave])}}}
 function drawDaily(d){day=d;if(!d.open)return judgeDaily(d);const now_=d.mine.find(m=>m.day==d.day),more=d.next&&['Judge another photo',()=>judgeDaily(d)];if(!now_&&!(guess.day==d.day&&guess.done))return guessDaily(d);
  clearDaily('Today: '+low(d.feeling),now_?(count(now_.felt)?'Your photo is in, and people are answering.':'Your photo is in. Nobody has answered yet, so check back later.')+' A new feeling comes at midnight in Lagos.':(guess.got?`You got it on clue ${guess.got}. `:'')+`Everyone gets the same place today: ${spot(d.place)}. Take one photo that makes people feel ${low(d.feeling)}.`);
- if(!now_)clues(d.feeling,3);now_?dacts(['Check for new answers',openDaily,1],more,[navigator.share?'Invite someone':'Copy the invite link',invite],['Go to the start',leave]):dacts(['Take your photo',shootDaily,1],['Go to the start',leave]);
+ if(!now_){clues(d.feeling,3);const l=document.createElement('li');l.textContent=TIP[d.feeling];$('dclues').append(l)}now_?dacts(['Check for new answers',openDaily,1],more,[navigator.share?'Invite someone':'Copy the invite link',invite],['Go to the start',leave]):dacts(['Take your photo',shootDaily,1],['Go to the start',leave]);
  const card=(m,title,text)=>{const e=document.createElement('div'),b=document.createElement('b'),t=document.createElement('span'),w=document.createElement('div');b.textContent=title;t.textContent=text;w.className='bars';w.append(...bars(m.felt,m.meant));e.append(pic(m.photo),b,t,w);return e},
   put_=(id,a)=>{$(id).hidden=!a.length;$(id).lastElementChild.replaceChildren(...a)};
  put_('dmine',d.mine.map(m=>{const n=count(m.felt),[y,mo,da]=m.day.split('-');return card(m,(m.day==d.day?'Today':new Date(y,mo-1,da).toLocaleDateString(undefined,{day:'numeric',month:'short'}))+', you meant '+low(m.meant),n?`${m.felt[m.meant]||0} of ${people(n)} felt it.`:'Nobody has answered yet.')}));
@@ -855,7 +863,7 @@ function judgeDaily(d){const n=opened,q=d.next;let feel=null;clearDaily('What do
  $('dpic').append(pic(q.photo));$('dq').textContent='What does it make you feel?';$('dsend').textContent='Send my answer';$('dask').hidden=false;$('dsend').disabled=true;chips($('dfelt'),Object.keys(FEEL),null,k=>{feel=k;$('dsend').disabled=false});dacts(d.open?['Back to today',()=>drawDaily(d)]:['Go to the start',leave]);develop();
  $('dsend').onclick=async()=>{$('dsend').disabled=true;say('dmsg','Sending…');try{const v=await call('daily_answer',{p_id:q.id,p_feeling:feel});did('judge');if(n==opened){drawDaily(v);scrollTo(0,0)}}catch{if(n==opened){say('dmsg','Your answer wasn’t sent. Check your connection and try again.');$('dsend').disabled=false}}}}
 function shootDaily(){S={...fresh(),screen:'shoot',daily:1,route:[day.place,day.place,day.place],seed:day.seed};t=0;frozen=0;F={x:800,y:560,z:1};go('shoot')}
-function drawDailyShoot(){$('where').textContent=PLACES[day.place];$('want').textContent=`Make people feel ${low(day.feeling)}. One photo, and you can retake it.`;$('next').textContent='Back';$('next').disabled=false;$('snap').textContent='Take the photo';$('snap').disabled=S.roll.length>0;zoom(F.z)}
+function drawDailyShoot(){$('where').textContent=PLACES[day.place];$('want').textContent=`Make people feel ${low(day.feeling)}. ${TIP[day.feeling]}`;$('dkeep').replaceChildren(...CLUES[day.feeling].map(x=>{const l=document.createElement('li');l.textContent=x;return l}));$('next').textContent='Back';$('next').disabled=false;$('snap').textContent='Take the photo';$('snap').disabled=S.roll.length>0;zoom(F.z)}
 function keepDaily(f){const n=++opened;clearDaily('Send this photo?',`People will say what it makes them feel. You mean ${low(day.feeling)}. Once it’s sent, you can’t change it.`);$('dpic').append(pic(f));
  dacts(['Send it',async()=>{const b=[...$('dacts').children];b.forEach(x=>x.disabled=true);say('dmsg','Sending…');try{const was=day.day,v=await call('daily_post',{p_photo:{p:f.p,s:f.s,t:f.t,x:f.x,y:f.y,z:f.z,...(f.c?{c:f.c}:{})}});if(v.mine?.some(m=>m.day==v.day))did('daily');if(n!=opened)return;S=fresh();S.screen='daily';drawDaily(v);if(v.day!=was)say('dmsg','A new day started before your photo was sent, so here is the new one.');scrollTo(0,0)}
    catch{if(n==opened){say('dmsg','Your photo wasn’t sent. Check your connection and try again.');b.forEach(x=>x.disabled=false)}}},1],['Take it again',()=>{opened++;S.roll=[];frozen=0;go('shoot')}]);go('daily')}

@@ -12,7 +12,7 @@ GitHub Pages serves the `main` branch as it is. `preview.jpg` is the picture sho
 
 A player can send their five photos to real people, who say what they feel before they see what was meant. This runs only on the hosted site. The answers live in a Supabase project, set up by `supabase/migrations`. The browser can call three functions there and read no tables, so the key in `index.html` is safe to publish.
 
-The daily feeling gives everyone the same feeling and place each day, from the list in the `daily_feeling` migration. A player judges two photos first, and only then does the server send the feeling, so nobody judges knowing the answer. The page then gives up to three clues to guess it from (`CLUES` in `index.html`), which stay on screen as things to look for. If there are too few photos to judge, the day opens anyway. Days change at midnight in Lagos.
+The daily feeling gives everyone the same feeling and place each day, from the list in the `daily_feeling` migration. A player judges two photos first, and only then does the server send the feeling, so nobody judges knowing the answer. The page then gives up to three clues to guess it from (`CLUES` in `index.html`), which stay on screen while the player takes the photo, with a tip on what to look for (`TIP`). If there are too few photos to judge, the day opens anyway. Days change at midnight in Lagos.
 
 Each player has a character of their own who stands somewhere in every place and is the one person they can direct. A look is seven digits stored in the photo as `c`, so anyone who opens the photo sees the same person. The name stays in the player's browser and is never sent. Unlocks are listed in `LOCKS` in `index.html`.
 
