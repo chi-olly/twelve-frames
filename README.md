@@ -14,6 +14,8 @@ A player can send their five photos to real people, who say what they feel befor
 
 The daily feeling gives everyone the same feeling and place each day, from the list in the `daily_feeling` migration. A player judges two photos first, and only then does the server send the feeling, so nobody judges knowing the answer. The page then gives up to three clues to guess it from (`CLUES` in `index.html`), which stay on screen as things to look for. If there are too few photos to judge, the day opens anyway. Days change at midnight in Lagos.
 
+Each player has a character of their own who stands somewhere in every place and is the one person they can direct. A look is seven digits stored in the photo as `c`, so anyone who opens the photo sees the same person. The name stays in the player's browser and is never sent. Unlocks are listed in `LOCKS` in `index.html`.
+
 Photos are stored as numbers and redrawn, so changing how a scene moves or looks also changes photos already sent out. Free Supabase projects pause after about a week without use and must be woken from the dashboard.
 
 ## Tests
@@ -25,3 +27,4 @@ Need Node and Playwright with Chromium. Screenshots go to `tests/out/`.
 - `node tests/site.js`: the game as a hosted website, with saved rolls, the pace prompt, the space bar and the photo strip
 - `node tests/judge.js`: sending photos out and answering, against a stand-in for the server
 - `node tests/daily.js`: the daily feeling, against a stand-in for the server
+- `node tests/character.js`: the player's own character

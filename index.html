@@ -34,6 +34,7 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:3px}
 #shoot header{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;align-items:end}#shoot header p{margin:0}#shoot h2{margin:0}
 #scene{aspect-ratio:16/9;cursor:none;touch-action:none}#finder{aspect-ratio:3/2;touch-action:none}
 #side{display:grid;gap:10px}#side output{font-weight:650;min-height:1.5em}
+#see{display:flex;justify-content:space-between;align-items:center;gap:10px}#seen{flex:1;line-height:1.25}select,input{font:650 16px/1.25 Saira,system-ui,sans-serif;min-height:44px;padding:8px 10px;border:2px solid var(--w);border-radius:4px;background:var(--k);color:var(--w)}select:focus-visible,input:focus-visible{outline:3px solid var(--p);outline-offset:3px}#pose{max-width:54%}
 #zoom{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#zoom button{padding:8px}
 #snap{min-height:58px;font-size:19px}
 .film{background:var(--k);padding:16px 10px;display:grid;gap:5px;position:relative;grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -52,6 +53,12 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:3px}
 #dpic{max-width:680px;margin:0 0 18px}#dask p,#dmsg{margin:0 0 16px}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 24px}.shots b,.shots span{display:block}.shots b{padding-top:10px}.shots .bars{margin:8px 0 0}
 @media(max-width:640px){.shots{grid-template-columns:minmax(0,1fr)}}
+/* your character */
+#card{display:grid;grid-template-columns:140px minmax(0,1fr);gap:clamp(14px,2vw,24px);align-items:center;margin:0 0 28px}#card p{margin-bottom:12px}#cardpic{background:#7d8f92}
+#fit{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px clamp(20px,4vw,48px);align-items:start}#look{position:sticky;top:16px}#full{background:#7d8f92}
+#fit label{display:block;font-weight:650;margin-bottom:6px}#nick{width:min(100%,320px)}#nickhelp{margin:8px 0 20px}#opts h2{font-size:26px;margin:0 0 8px}#opts .row{margin:0 0 20px}
+#opts button small{display:block;font-weight:450;font-size:14px}#opts button:disabled{opacity:1;border:2px dashed #ffffff88;color:#fbdcd6}#opts .dye{width:48px;height:48px;padding:0;border-color:transparent}#opts .dye[aria-pressed=true]{border-color:#fff;box-shadow:inset 0 0 0 4px var(--k)}
+@media(max-width:640px){#card{grid-template-columns:104px minmax(0,1fr)}#fit{grid-template-columns:minmax(0,1fr)}#look{top:0;z-index:1;margin-inline:-16px;background:#7d8f92}#full{width:140px;margin:auto}}
 /* critics' tastes */
 .wants{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 20px;font-size:15px;line-height:1.35}.wants b{display:block}
 @media(max-width:820px){.wants{grid-template-columns:minmax(0,1fr)}.wants b{display:inline}.wants b::after{content:": "}}
@@ -86,11 +93,11 @@ details{margin-top:22px;max-width:70ch}summary{cursor:pointer;min-height:44px;fo
 </style></head><body><main>
 <section id="title"><canvas id="hero" role="img" aria-label="Makoko at dusk, with three people waiting on a jetty"></canvas><h1>Twelve frames</h1><p>One day in Lagos, one roll of film, no deleting. Shoot twelve photos, then put five in an order that makes an audience feel something. What they feel depends on which photo came before.</p>
 <div id="demo" aria-label="The same face after three different photos reads as hungry, lonely or hopeful"></div>
-<button id="resume" class="go" hidden></button><div id="today" hidden><h2>Today’s feeling</h2><p>Say what two people’s photos make you feel. Then follow the clues to today’s feeling, and take one photo of your own.</p><button id="daily0" class="go">Play today</button></div><div id="mine" hidden><h2>Out for judging</h2><div class="row" id="links"></div></div><h2>Pick a brief</h2><div id="briefs"></div></section>
+<button id="resume" class="go" hidden></button><div id="today" hidden><h2>Today’s feeling</h2><p>Say what two people’s photos make you feel. Then follow the clues to today’s feeling, and take one photo of your own.</p><button id="daily0" class="go">Play today</button></div><div id="card"><canvas id="cardpic" role="img"></canvas><div><h2 id="cardname"></h2><p id="cardtext"></p><button id="toself"></button></div></div><div id="mine" hidden><h2>Out for judging</h2><div class="row" id="links"></div></div><h2>Pick a brief</h2><div id="briefs"></div></section>
 <section id="route" hidden><header><div><h1>Plan your day</h1><p id="want0"></p></div><button id="begin" class="go">Start the day</button></header><p>Five practice critics judge your cut by fixed rules. Here’s what each one wants.</p><ul class="wants"></ul><div id="legs"></div></section>
 <section id="shoot" hidden><header><div><h2 id="where"></h2><p id="want"></p><p id="pace"></p></div><div class="row" id="top"><button id="mute" aria-pressed="false">Sound on</button><button id="next"></button></div></header>
 <canvas id="scene" class="live" tabindex="0" role="img" aria-label="Live scene. Move the viewfinder with the arrow keys and press space to shoot."></canvas>
-<div id="side"><canvas id="finder" class="bw" role="img" aria-label="Viewfinder"></canvas><output id="seen"></output>
+<div id="side"><canvas id="finder" class="bw" role="img" aria-label="Viewfinder"></canvas><div id="see"><output id="seen"></output><select id="pose"></select></div>
 <div id="zoom"><button data-z="0">Wide</button><button data-z="1">Medium</button><button data-z="2">Close</button></div><button id="snap" class="go"></button>
 <small class="mouse">Move over the scene and click to shoot. Scroll to change distance. Arrow keys, 1 to 3 and space also work.</small></div>
 <div id="roll" class="film"></div></section>
@@ -104,6 +111,8 @@ details{margin-top:22px;max-width:70ch}summary{cursor:pointer;min-height:44px;fo
 <section id="judge" hidden><h1 id="jh"></h1><p id="jp"></p><div id="spread" class="bars"></div><div class="five" id="jpics"></div>
 <div id="jask" hidden><h2>What do they make you feel?</h2><div class="row feel" id="felt"></div><p>If one photo did the most, press it too.</p><p><button id="answer" class="go">Send my answer</button></p><p>The photographer sees your answer, but not who sent it.</p></div>
 <p id="jmsg" role="status"></p><div class="row" id="jacts"></div></section>
+<section id="self" hidden><h1>Your character</h1><p>They stand somewhere in every place you visit, and they’re the one person you can direct. Judging photos and playing unlocks more to wear.</p>
+<div id="fit"><div id="look"><canvas id="full" role="img"></canvas></div><div><label for="nick">Name</label><input id="nick" maxlength="16" autocomplete="off" spellcheck="false"><p id="nickhelp">The name stays on this device. Other people see how they look, not what they’re called.</p><div id="opts"></div><div class="row"><button id="selfdone" class="go">Done</button><button id="shuffle">Surprise me</button></div></div></div></section>
 <section id="daily" hidden><h1 id="dh"></h1><p id="dp"></p><ul id="dclues"></ul><div id="dpic"></div>
 <div id="dask" hidden><h2 id="dq">What does it make you feel?</h2><div class="row feel" id="dfelt"></div><p><button id="dsend" class="go">Send my answer</button></p></div>
 <p id="dmsg" role="status"></p><div class="row feel" id="dacts"></div>
@@ -159,12 +168,14 @@ function world(p,t,s){let k;[t,k]=clock(t,s);const alt=s&&hash(s,k,'alt')<.4;con
  for(const q of[her,man,boy])for(const x of[o.bus,o.boat,o.visit])if(x!=null&&x>-250&&x<1850&&Math.abs(x-q.x)>40)q.dir=x>q.x?1:-1;
  return o}
 
-/* ---------- reading a photo ---------- */
+/* ---------- reading a photo ----------
+   The player's character can hold any pose anywhere, so each of their poses counts once in a cut, whatever the place. */
 const NAME={her:'The akara seller',man:'The old man',boy:'The boy'},IT={her:'her',man:'him',boy:'him'},HE={her:'She',man:'He',boy:'He'};
 function read(f){const w=world(f.p,f.t,f.s),[W,H]=Z[f.z],L=f.x-W/2,T=f.y-H/2,c=[],all=[];
  const add=(tag,x,y,bw,bh,o={})=>{const iw=Math.min(x+bw/2,L+W)-Math.max(x-bw/2,L),ih=Math.min(y+bh/2,T+H)-Math.max(y-bh/2,T);if(iw<=0||ih<=0)return;const vis=iw*ih/(bw*bh);if(vis<.55)return;
   const d=Math.hypot((x-f.x)/W,(y-f.y)/H);all.push({tag,...o});if(f.z&&d>.38)return;c.push({tag,s:vis*Math.pow(Math.min(1,bw*bh/(W*H)),.3)*(1.15-d*1.7),...o})};
  for(const k of['her','man','boy']){const q=w[k],h=headAt(q);if(q.out)continue;add(k,h[0],h[1],84,96,{face:1,look:q.look,smile:!!q.smile,wave:!!q.wave})}
+ if(f.c){const q=youAt(f.p,w,f.c),h=headAt(q);add('you',h[0],h[1],84,96,{face:1,look:q.look,smile:q.smile,wave:q.wave,theirs:f.o})}
  if(w.chair)add('chair',w.chair[0],w.chair[1]-62,96,130);if(w.food)add('food',w.food[0]+5,w.food[1]-8,140,60);
  if(w.give){const g=w.give===true?[888,545,110,80,'food']:w.give;add('give',g[0],g[1],g[2],g[3],{her:g[4]!='cut',g:g[4]});if(g[4]=='cut'&&c.length&&c[c.length-1].tag=='give')c[c.length-1].s*=1.2}if(w.mirror)add('mirror',1110,490,150,200);if(w.lamp)add('lamp',...w.lamp,70,90);if(w.sun)add('sun',...w.sun,110,110);
  if(w.bus!=null)add(w.leaving?'leaving':'coming',w.bus,600,430,230,{v:'bus'});if(w.boat!=null)add(w.leaving?'leaving':'coming',w.boat,585,330,150,{v:'boat'});if(w.visit!=null)add(w.leaving?'leaving':'coming',w.visit,665,110,250,{v:'visitor'});
@@ -172,19 +183,20 @@ function read(f){const w=world(f.p,f.t,f.s),[W,H]=Z[f.z],L=f.x-W/2,T=f.y-H/2,c=[
  if(f.z==0)r={tag:'wide',n:c.filter(q=>q.face).length,her:c.some(q=>q.tag=='her')};
  else if(!r||r.s<.06)r={tag:'none'};
  r=Object.assign({},r);r.z=f.z;r.p=f.p;r.all=all.map(q=>q.tag);r.faces=all.filter(q=>q.face);r.v=r.v||all.find(q=>q.v)?.v;r.wet=w.rain>.4;r.dark=f.p==5&&!w.lit;r.sunny=all.some(q=>q.tag=='sun'||q.tag=='lamp');r.her=r.her||r.tag=='her';
- r.key=r.face?r.tag+(r.wave?'wave':r.smile?'smile':r.look)+f.p:r.tag=='chair'?'chair':r.tag+f.p;
- r.text=r.face?NAME[r.tag]+(r.wave?', waving':r.smile?', smiling':r.look=='cam'?', looking at you':r.look=='down'?', looking down':', looking away'):
+ r.key=r.face?r.tag+(r.wave?'wave':r.smile?'smile':r.look)+(r.tag=='you'?'':f.p):r.tag=='chair'?'chair':r.tag+f.p;
+ r.text=r.face?(r.theirs?'Someone':NAME[r.tag])+(r.wave?', waving':r.smile?', smiling':r.look=='cam'?', looking at you':r.look=='down'?', looking down':', looking away'):
   ({wide:r.n?'People, small in a big place':'The place, with nobody in it',chair:'An empty chair',food:'Akara in the pan',give:{food:'Food passing between hands',cut:'Careful hands, a haircut',umbrella:'Two people, one umbrella'}[r.g],mirror:'The mirror',lamp:'A lamp, burning',sun:['The sun, low','','The sun, low','Daylight at the door','The rain, stopping','The light, back on'][f.p],none:'Nothing in particular',coming:({bus:'The bus, here',boat:'The boat, coming in',visitor:'A visitor, arriving'})[r.v],leaving:({bus:'The bus, leaving',boat:'The boat, going',visitor:'The visitor, going home'})[r.v]})[r.tag];
  return r}
 // a = photo before, b = this photo. Returns feeling, strength, reason.
 // Every cue adds weight to a feeling, and the weights become votes from five viewers. Cues can pull different ways,
 // so viewers can split. Some directions follow published findings (linked on the results page); the rest, and all sizes, are tuned for play.
+const lc=H=>H=='She'||H=='He'?H.toLowerCase():H;
 const OBJ={ // what an object says beside a face
- chair:['lonely',2.3,(H,a)=>H+' hasn’t changed expression. But the chair was empty, so '+H.toLowerCase()+' must miss someone.','Somebody should be sitting there, next to that person.'],
- leaving:['lonely',2.3,(H,a)=>`The ${a.v} went, and ${H.toLowerCase()}’s still here.`,'Someone was waiting, and it’s going without them.'],
+ chair:['lonely',2.3,(H,a)=>H+' hasn’t changed expression. But the chair was empty, so '+lc(H)+' must miss someone.','Somebody should be sitting there, next to that person.'],
+ leaving:['lonely',2.3,(H,a)=>`The ${a.v} went, and ${lc(H)}’s still here.`,'Someone was waiting, and it’s going without them.'],
  coming:['hope',2,(H,a)=>`${H} has seen the ${a.v}. Maybe it’s the one.`,'Someone was waiting, and here it is.'],
  lamp:['hope',2,H=>'A small light, then a face. '+H+'’s keeping it going.','One small flame, and someone to keep it going.'],
- sun:['hope',2,H=>'The light seems to be what '+H.toLowerCase()+'’s looking at.','After that face, the light feels like an answer.'],
+ sun:['hope',2,H=>'The light seems to be what '+lc(H)+'’s looking at.','After that face, the light feels like an answer.'],
  mirror:['hope',1.6,H=>'First a new haircut in the mirror, then the face that saw it.','That person is about to see themselves new.']};
 const GL={away:1,down:.8,cam:.5}; // a glance out of the frame ties a face to the next thing; a stare at the camera doesn't
 function feel(rs,i,seen){const b=rs[i],a=rs[i-1],z=rs[i-2],w={},y={},add=(f,n,t)=>{w[f]=(w[f]||0)+n;if(!y[f]||n>y[f][0])y[f]=[n,t]};
@@ -200,7 +212,7 @@ function feel(rs,i,seen){const b=rs[i],a=rs[i-1],z=rs[i-2],w={},y={},add=(f,n,t)
    if(a?.face&&A!=b.tag){if(a.look=='cam'&&b.look=='cam')add('trust',1,'Two people, both looking at us.');else add('trust',1.6,'Two faces in a row. They seem to be looking at each other.')}
    if(A=='wide')add('lonely',1,'One face out of that whole place.');
    if(b.look=='down')add('lonely',.5,H+' won’t look up.');
-   if(b.all.includes('coming'))add('hope',1.6,`The ${b.v} is right there in the frame with ${IT[b.tag]}.`);else if(b.all.includes('leaving'))add('lonely',1.6,`The ${b.v} is leaving, and ${H.toLowerCase()}’s in the same frame.`);
+   if(b.all.includes('coming'))add('hope',1.6,`The ${b.v} is right there in the frame with ${IT[b.tag]}.`);else if(b.all.includes('leaving'))add('lonely',1.6,`The ${b.v} is leaving, and ${lc(H)}’s in the same frame.`);
    if(b.all.includes('chair'))add('lonely',1.6,`The empty chair is right there beside ${IT[b.tag]}.`);
    if(z&&!o&&OBJ[z.tag]&&!a.face)add(OBJ[z.tag][0],.7,'They’re still thinking about the photo two back.')}
   if(b.look=='cam'&&!b.smile)add('trust',1,H+' meets their eyes.');
@@ -263,6 +275,20 @@ const SC={her:1,man:1,boy:.76};
 const headAt=q=>{const s=SC[q.who],top=q.sit?(q.who=='boy'?206:216):(q.who=='boy'?270:276);return[q.x,q.y-top*s-(q.who=='boy'&&q.sit?14:0)]};
 const SKIN={her:['#c98a5e','#8a5334','#4b2a1b'],man:['#bb8059','#7f4d32','#46291a'],boy:['#d09566','#94593a','#53301f']};
 
+/* ---------- the player's own character ----------
+   A look is seven digits: outfit, skin, head, top colour, bottom colour, pattern, pose. It travels inside the photo, so whoever opens the photo sees the same person.
+   The name stays in this browser. The character is the only person in a scene the player can direct. */
+const LOOK=/^[0-2][0-4][0-8][0-7][0-7][01][0-4]$/,OUTFIT=['Blouse and wrapper','Kaftan and trousers','T-shirt and trousers'],WEARS=['hair','braids','afro','','beanie','scarf','straw','gele','cap'],HEAD=['Short hair','Braids','Afro','Shaved','Beanie','Headscarf','Straw hat','Gele','Fila cap'],
+ TOPS=['#b9432f','#d99a1e','#2d6f74','#3f5f9a','#e6decf','#6d8a3a','#a8325a','#26415a'],LOWS=['#1f6c72','#33384a','#8a5a3a','#d3c9b7','#7a3a63','#33613f','#c98a1e','#5c6874'],DYES=['Red','Gold','Teal','Blue','Cream','Green','Pink','Navy'],DYES2=['Teal','Charcoal','Brown','Sand','Purple','Green','Gold','Grey'],
+ POSES=['Looking away','Looking at you','Looking down','Smiling','Waving','Out of the shot'],STAND=[[590,1],[440,1],[690,1],[545,1],[375,1],[945,-1]];
+let you=''; // the look being drawn right now
+function youKey(code){const k='y'+code.slice(0,6);if(!LOOKS[k]){const o=+code[0];LOOKS[k]={...LOOKS[o?'vis':'p3'],sk:SKINS[code[1]],wear:WEARS[code[2]],tash:0,age:0,ring:code[2]=='7',o,top:TOPS[code[3]],low:LOWS[code[4]],pr:+code[5]};SKIN[k]=SKINS[code[1]];SC[k]=1;ID[k]=5.3}return k}
+function youAt(p,w,code){const m=+code[6],q={who:youKey(code),x:STAND[p][0],y:800,dir:STAND[p][1],look:m==1||m==3?'cam':m==2?'down':'away',smile:m==3,wave:m==4};for(const x of[w.bus,w.boat,w.visit])if(x!=null&&x>-250&&x<1850&&Math.abs(x-q.x)>40)q.dir=x>q.x?1:-1;return q}
+// Live views ease from one pose to the next. A finished photo shows the pose it was given.
+const eased={};
+function drawYou(p,w,t){if(!you)return;const q=youAt(p,w,you),d=q.look=='cam'?0:q.dir,g=[d,q.look=='down'?1:0,q.smile?1:0,q.wave?1:0,d,...reach(q,t)];let v=eased[p];if(still||!v)v=[...g];else v=v.map((x,i)=>x+(g[i]-x)*.22);if(!still)eased[p]=v;
+ q.po={tu:v[0],dn:v[1],sm:v[2],wv:v[3],lean:v[4],st:0,hy:headAt(q)[1]-q.y,y:q.y,a:v.slice(5),amp:0,go:1,ph:0};light(p,w,q.x);person(q,t)}
+
 /* Every face uses its own proportions. wear = what is on the head. */
 const SKIN2=[['#a8704a','#6b3d27','#361c13'],['#c08558','#82492f','#44251a'],['#8f5c3e','#59331f','#2c1710']];
 const LOOKS={
@@ -275,11 +301,13 @@ const LOOKS={
  p1:{sk:SKIN2[1],wear:'scarf',ck:.92,jx:.58,ch:.42,jaw:1.04,ey:0,gap:.36,wd:.19,op:.1,nw:.22,ny:0,lw:1.1,lh:1.2,my:0,brow:.8,age:.2},
  p2:{sk:SKIN2[2],wear:'fade',ck:.82,jx:.62,ch:.44,jaw:1.12,ey:0,gap:.34,wd:.17,op:.09,nw:.27,ny:.02,lw:1.1,lh:1,my:0,brow:1.2,age:.3},
  p3:{sk:SKIN2[0],wear:'braids',ck:.9,jx:.56,ch:.4,jaw:1.03,ey:0,gap:.36,wd:.195,op:.11,nw:.21,ny:0,lw:1.05,lh:1.2,my:0,brow:.8,age:0}};
+const SKINS=[SKIN2[1],SKIN.boy,SKIN.her,SKIN2[0],SKIN2[2]];
 /* tu: turn -1..1 (0 faces the camera), dn: looking down 0..1, sm: smile 0..1, bl: blink 0..1, ex: eye drift. Drawn at 0,0 with radius 1. */
 function head(who,{tu=0,dn=0,sm=0,bl=0,ex=0}){const F=LOOKS[who],[hi,md,lo]=F.sk,l=LD.d,tA=Math.abs(tu),sd=tu<0?-1:1,W=F.wear,mix=(a,b,k)=>a+(b-a)*k,al=(a,f)=>{if(a<.02)return;const g=c.globalAlpha;c.globalAlpha=g*Math.min(1,a);f();c.globalAlpha=g};
  const ox=tu*mix(.25,.14,dn),oy=.15*dn,{ck,jx,ch,jaw}=F,es=F.ear||1;
  shape(lin(-.45,0,.45,0,l<0?hi:lo,md,l<0?lo:hi),()=>{const n=who=='man'?.36:who=='boy'?.31:.35,b=who=='her'?1.8:who=='man'?1.56:1.42;M(-n,.4);Qd(-n+.03,1,-.45,1.2);Qd(0,b,.45,1.2);Qd(n-.03,1,n,.4)});soft(ox*.4,1.0,.42,.3,'#1c0c08',.75);
  if(who=='man')for(const m of[-1,1])C(m*.12+ox*.3,.95,m*.1,1.15,m*.05,1.32,lo+'88',.03);
+ if(W=='afro'){shape(lin(-1.4*l,0,1.4*l,-.5,'#0b0605','#1d120e','#3a2720'),()=>c.ellipse(0,-.42,1.32,1.2,0,0,TAU));seedR(9);for(let i=0;i<240;i++){const a=rn()*TAU,k=Math.sqrt(rn())*1.27;O(Math.cos(a)*k,-.42+Math.sin(a)*k*.92,.02,i%3?'#4a352b88':'#00000088')}}
  if(W=='braids')for(const m of[-1,1])for(let i=0;i<3;i++)C(m*(.72+i*.07),-.3,m*(.95+i*.06),.4,m*(.8+i*.08),1.15,i%2?'#2a1a14':'#130a07',.11);
  for(const m of[-1,1]){const X=m==sd?m*(.83-.24*tA):m*.83-tu*.05;O(X,.06+F.ey*.6,.15*es,md,.25*es,m*.12);O(X+m*.015,.05+F.ey*.6,.085*es,lo,.16*es,m*.12);C(X+m*.07,-.12+F.ey*.6,X+m*.14*es,.05+F.ey*.6,X+m*.04,.24+F.ey*.6,hi+'99',.035)}
  const face=()=>{M(0,-1.08);B(.5,-1.08,.85,-.75,.84,-.2);B(.86,.1,ck,.4,jx,.72);B(ch,.94,.2,jaw,0,jaw);B(-.2,jaw,-ch,.94,-jx,.72);B(-ck,.4,-.86,.1,-.84,-.2);B(-.85,-.75,-.5,-1.08,0,-1.08)};
@@ -321,7 +349,7 @@ function head(who,{tu=0,dn=0,sm=0,bl=0,ex=0}){const F=LOOKS[who],[hi,md,lo]=F.sk
   band(()=>{M(-.95,-.18);Qd(-1.04,-.4,-.93,-.56);B(-.3,-1.0,.5,-.88,1.0,-.42);Qd(1.0,-.28,.93,-.18);Qd(0,-.72,-.95,-.18)},-.5,.5);soft(0,-.36,.85,.16,'#1c0c08',.4)}
  if(F.ring)for(const m of[-1,1])al(m==sd?1-tA*1.8:1,()=>{const X=m*.86-tu*.1;O(X,.36,.05,'#f4c65a');O(X,.47,.085,'#d99a1e');O(X-.02,.44,.03,'#fff1b8')});
  if(W=='cap'){const g='#e8e0d0',K=()=>{M(-.87,-.42);Qd(0,-.78,.87,-.42);B(.86,-.9,.8,-1.2,.66,-1.3);Qd(0,-1.52,-.7,-1.26);B(-.82,-1.15,-.88,-.85,-.87,-.42)};shape(lin(-1*l,0,1*l,0,sh(g,-.5),[.5,g],sh(g,.5)),K);c.save();c.beginPath();K();c.clip();for(let i=0;i<12;i++){const a=-.8+i*.146;L([[a,-.52-Math.cos(a*1.5)*.12],[a+.073,-.68-Math.cos(a*1.5)*.12],[a+.146,-.52-Math.cos(a*1.5)*.12]],'#2f5f66',.022)}C(-.86,-.72,0,-1.05,.86,-.72,'#9a8c74',.025);soft(-.75*l,-.9,.5,.6,'#2a1c12',.45);c.restore();soft(0,-.5,.8,.12,'#1c0c08',.4);for(const m of[-1,1])al(m==sd?1-tA:1,()=>soft(m*.8,-.2,.07,.22,'#bdb6ae',.9))}
- if(W=='hair'||W=='fade'||W=='braids'){const H=()=>{M(-.86,-.12);B(-.8,-.34,-.68,-.46,-.4,-.52);Qd(0,-.58,.4,-.52);B(.68,-.46,.8,-.34,.86,-.12);B(1,-.85,.55,-1.2,0,-1.2);B(-.55,-1.2,-1,-.85,-.86,-.12)};shape(lin(-1*l,0,1*l,-.5,'#0b0605','#1d120e','#3a2720'),H);c.save();c.beginPath();H();c.clip();seedR(5);if(W=='braids')for(let i=-6;i<7;i++)C(i*.14,-.45,i*.13,-.9,i*.05,-1.25,'#4a352b',.03);else for(let i=0;i<170;i++)O(-1+rn()*2,-1.2+rn()*1.1,.017,i%3?'#4a352b88':'#00000088');c.restore();for(const m of[-1,1])soft(m*.8,-.2,.13,.24,'#1a0f0b',.6)}
+ if(W=='hair'||W=='fade'||W=='braids'||W=='afro'){const H=()=>{M(-.86,-.12);B(-.8,-.34,-.68,-.46,-.4,-.52);Qd(0,-.58,.4,-.52);B(.68,-.46,.8,-.34,.86,-.12);B(1,-.85,.55,-1.2,0,-1.2);B(-.55,-1.2,-1,-.85,-.86,-.12)};shape(lin(-1*l,0,1*l,-.5,'#0b0605','#1d120e','#3a2720'),H);c.save();c.beginPath();H();c.clip();seedR(5);if(W=='braids')for(let i=-6;i<7;i++)C(i*.14,-.45,i*.13,-.9,i*.05,-1.25,'#4a352b',.03);else for(let i=0;i<170;i++)O(-1+rn()*2,-1.2+rn()*1.1,.017,i%3?'#4a352b88':'#00000088');c.restore();for(const m of[-1,1])soft(m*.8,-.2,.13,.24,'#1a0f0b',.6)}
  if(W=='beanie'||W=='scarf'){const g=W=='scarf'?'#a8325a':'#26415a',K=()=>{M(-.9,-.2);Qd(0,-.66,.9,-.2);B(1.05,-1,.6,-1.32,0,-1.32);B(-.6,-1.32,-1.05,-1,-.9,-.2)};shape(lin(-1*l,0,1*l,0,sh(g,-.5),g,sh(g,.35)),K);c.save();c.beginPath();K();c.clip();for(let i=0;i<5;i++)C(-1,-.35-i*.2,0,-.8-i*.2,1,-.35-i*.2,sh(g,i%2?.3:-.4)+'99',.04);c.restore();soft(0,-.4,.8,.12,'#1c0c08',.4)}
  if(W=='straw'){const g='#c9a15a';soft(0,-.38,.95,.3,'#1c0c08',.6);shape(lin(-1.7*l,0,1.7*l,0,sh(g,-.5),g,sh(g,.35)),()=>{M(-1.75,-.42);Qd(0,-1.0,1.75,-.42);Qd(0,-.32,-1.75,-.42)});shape(lin(-.8*l,0,.8*l,0,sh(g,-.4),g,sh(g,.4)),()=>{M(-.78,-.68);B(-.72,-1.45,.72,-1.45,.78,-.68);Qd(0,-.55,-.78,-.68)});C(-.77,-.74,0,-.6,.77,-.74,'#7a2f22',.1);for(let i=0;i<4;i++)C(-1.6+i*.2,-.44-i*.03,0,-.92+i*.05,1.6-i*.2,-.44-i*.03,'#7a5a2866',.02)}
  c.restore()}
@@ -331,7 +359,7 @@ function limb(p,w0,w1,f){const n=p.length-1;for(let i=0;i<n;i++){const a=p[i],b=
   const gx=[a[0]+x*wa*s,a[1]+y*wa*s],hx_=[a[0]-x*wa*s,a[1]-y*wa*s];const G=lin(hx_[0],hx_[1],gx[0],gx[1],sh(f,-.55),[.45,f],sh(f,.28));c.fillStyle=G;c.beginPath();c.moveTo(a[0]+x*wa,a[1]+y*wa);c.lineTo(b[0]+x*wb,b[1]+y*wb);c.lineTo(b[0]-x*wb,b[1]-y*wb);c.lineTo(a[0]-x*wa,a[1]-y*wa);c.fill();O(b[0],b[1],wb/2,G);if(!i)O(a[0],a[1],wa/2,G)}}
 function hand(x,y,a,k,s=1,open=0){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);const f=SKIN[k];for(let i=0;i<4;i++){const u=-6+i*4,l=[15,18,17,13][i]*(open?1:.8);L([[4,u*.8],[4+l*.6,u*(open?1.35:.9)],[4+l,u*(open?1.6:.7)]],i%2?f[1]:mix2(f[1],f[0],.35),4.4)}L([[-1,-6],[5,-12],[11,-13]],mix2(f[1],f[0],.4),4.6);O(0,0,9.5,f[1],8.5);soft(2*LD.d,-2,8,6,f[0],.6);c.restore()}
 function print(who,x0,y0,x1,y1){ // cloth pattern, inside a clip
- if(who=='her')for(let y=y0,j=0;y<y1;y+=19,j++)for(let x=x0+(j%2)*12;x<x1;x+=24){O(x,y,8,'#e0a11c');O(x,y,5.4,'#8f2c1c');O(x,y,2.6,'#f6e6c0');O(x+12,y+1,1.8,'#f6e6c0')}}
+ if(who=='her'||LOOKS[who]?.pr)for(let y=y0,j=0;y<y1;y+=19,j++)for(let x=x0+(j%2)*12;x<x1;x+=24){O(x,y,8,'#e0a11c');O(x,y,5.4,'#8f2c1c');O(x,y,2.6,'#f6e6c0');O(x+12,y+1,1.8,'#f6e6c0')}}
 // Live views reuse a bitmap of each pose or prop until it changes. Finished photos are always drawn fresh.
 const sprites=new Map();
 function spr(key,x,y,l,tp,w,h,fn){if(still)return fn();const z=c.getTransform(),k=z.a;if((x+l+w)*k+z.e<0||(x+l)*k+z.e>c.canvas.width||(y+tp+h)*k+z.f<0||(y+tp)*k+z.f>c.canvas.height)return;key+='|'+k.toFixed(2);let v=sprites.get(key);
@@ -375,14 +403,14 @@ function face(who,x,y,r,o){const q=v=>Math.round(v*20)/20;o={tu:q(o.tu||0),dn:q(
 const packet=(x,y)=>{c.save();c.translate(x-889,y-543);R(866,527,46,32,lin(866,527,912,559,'#fffaf0','#cdbf9f'),4);for(let i=0;i<4;i++)L([[872,535+i*6],[904,537+i*6]],'#9a8c74',1.3);P([[866,527],[880,519],[912,527]],'#e6d9bd');O(883,526,10,'#a8561f',7.5);O(899,527,9.5,'#c4702a',7);soft(886,523,7,3.5,'#f0ad58',.9);c.restore()};
 const armSeen={};
 /* only: 'body' leaves out the right arm, 'arm' draws nothing else (the seller reaches over the counter) */
-function person(q,t,only){const who=q.who,o=q.po,s=SC[who],her=who=='her',man=who=='man',boy=who=='boy',l=LD.d,id=ID[who],sit=q.sit,k=who,sk=SKIN[who][1],amp=o.amp,ph=o.ph;
- const top=her?'#b9432f':man?'#e6decf':'#ece8de',low=her?'#1f6c72':man?'#d3c9b7':'#33613f',sy=o.hy+(boy?55:50),w=her?46:man?47:40;
+function person(q,t,only){const who=q.who,o=q.po,s=SC[who],me=LOOKS[who].top&&LOOKS[who],her=who=='her'||me?.o===0,man=who=='man'||me?.o===1,boy=who=='boy',l=LD.d,id=ID[who],sit=q.sit,k=who,sk=SKIN[who][1],amp=o.amp,ph=o.ph;
+ const top=me?me.top:her?'#b9432f':man?'#e6decf':'#ece8de',low=me?me.low:her?'#1f6c72':man?'#d3c9b7':'#33613f',sy=o.hy+(boy?55:50),w=her?46:boy?40:47;
  const tw=Math.round(clamp(o.lean*(sit?.24:.34)*(1-amp)+amp*o.go*.9,-1,1)*10)/10,ta=Math.abs(tw),fs=tw<0?-1:1;
  const idle=1-amp*.8,sway=wob(t,boy?.95:.6,id)*(sit?2.5:boy?9:7)*idle,br=Math.sin(t*1.55+id),hop=sit?0:o.wv*Math.abs(Math.sin(t*5))*(boy?7:3),bob=amp*Math.abs(Math.sin(ph))*5,hip=sit?-92:man?-100:-120;
  if(only!='arm'){soft(q.x-l*26*s,q.y+4,96*s,13,'#0a0508',.65);soft(q.x,q.y+1,50*s*(1-hop*.02),8,'#0a0508',.7)}
  c.save();c.translate(q.x,o.y);const base=c.getTransform();c.scale(s,s);
  const shoe=(x,y,f,d=0)=>{c.save();c.translate(x,y);if(d<0)c.scale(-1,1);shape(lin(0,-15,0,0,sh(f,.2),sh(f,-.4)),()=>{M(-16,-2);Qd(-17,-15,0,-15);Qd(17,-13,19+Math.abs(d)*6,-3);Qd(18+Math.abs(d)*6,0,14,0);c.lineTo(-14,0)});C(-9,-12,0,-6,9,-12,sh(f,-.6),2.5);c.restore()},sf=her?'#5b2f22':man?'#4a2c1e':'#3a2018';
- const skirt=(p,fold)=>{c.save();c.beginPath();p();c.clip();c.fillStyle=lin(-50*l,0,50*l,0,sh(low,-.62),[.5,low],sh(low,.22));c.fillRect(-70,-140,140,142);if(her)print('her',-60,-130,60,0);for(const f of fold){C(...f,'#0a141899',5);C(f[0]+3*l,f[1],f[2]+3*l,f[3],f[4]+3*l,f[5],'#ffffff2e',3)}soft(-46*l,-60,40,90,'#080c10',.55);c.restore()};
+ const skirt=(p,fold)=>{c.save();c.beginPath();p();c.clip();c.fillStyle=lin(-50*l,0,50*l,0,sh(low,-.62),[.5,low],sh(low,.22));c.fillRect(-70,-140,140,142);if(her)print(who,-60,-130,60,0);for(const f of fold){C(...f,'#0a141899',5);C(f[0]+3*l,f[1],f[2]+3*l,f[3],f[4]+3*l,f[5],'#ffffff2e',3)}soft(-46*l,-60,40,90,'#080c10',.55);c.restore()};
  const shorts=()=>skirt(()=>{M(-34,-140);c.lineTo(34,-140);c.lineTo(38,-92);c.lineTo(5,-88);c.lineTo(0,-104);c.lineTo(-5,-88);c.lineTo(-38,-92)},[[-18,-130,-22,-104,-22,-90],[18,-130,22,-104,22,-90]]);
  if(only!='arm'){
  if(sit){const sw=boy?Math.round(wob(t,2.1)*4):0;part([k,'sit',sw].join(),-75,-145,150,160,()=>{
@@ -418,11 +446,12 @@ function torso(q,sy,w,top,l,her,man,boy,tw){
  const ta=Math.abs(tw),lf=tw<0?-7*ta:6*ta,rt=tw>0?7*ta:-6*ta,turn=()=>{c.translate(tw*w*.4,0);c.scale(1-.28*ta,1)};c.save();c.scale(1-.2*ta,1);
  const bot=q.sit?-88:man?-100:-120,T=()=>{M(-w*.42,sy-9);Qd(-w*.95,sy-5,-w-2,sy+20);B(-w+3+lf,sy+50,-w+6+lf,bot-30,-w+(man?-1:6),bot);Qd(0,bot+9,w-(man?-1:6),bot);B(w-6+rt,bot-30,w-3+rt,sy+50,w+2,sy+20);Qd(w*.95,sy-5,w*.42,sy-9);Qd(0,sy+(her?22:10),-w*.42,sy-9)};
  c.save();c.beginPath();T();c.clip();c.fillStyle=lin(-w*l,0,w*l,-10,sh(top,-.55),[.42,sh(top,-.12)],[.75,top],sh(top,.35));c.fillRect(-80,sy-20,160,260);c.save();if(!her)turn();
- if(her){for(let i=0;i<7;i++)for(let j=0;j<8;j++)O(-48+i*16+(j%2)*8,sy+j*13,2.1,'#f0c04a');c.save();c.translate(tw*7,0);C(-22,sy-4,0,sy+30,22,sy-4,'#f0c04a',4);c.restore()}
+ if(!her&&LOOKS[q.who].pr)print(q.who,-60,sy-6,60,bot+14);
+ if(her){if(q.who=='her'||LOOKS[q.who].pr)for(let i=0;i<7;i++)for(let j=0;j<8;j++)O(-48+i*16+(j%2)*8,sy+j*13,2.1,'#f0c04a');c.save();c.translate(tw*7,0);C(-22,sy-4,0,sy+30,22,sy-4,'#f0c04a',4);c.restore()}
  if(man){c.strokeStyle='#8a7a55';c.lineWidth=2.4;c.strokeRect(-9,sy+2,18,58);for(let i=0;i<6;i++)O(0,sy+10+i*9,1.8,'#8a7a55');for(const m of[-1,1])C(m*9,sy+4,m*24,sy+16,m*9,sy+34,'#a8976c',1.8)}
  if(boy){P([[-15,sy-9],[0,sy+13],[-20,sy+12]],'#fffdf6');P([[15,sy-9],[0,sy+13],[20,sy+12]],'#fffdf6');L([[0,sy+14],[0,bot]],'#bcb5a6',1.6);for(let i=0;i<4;i++)O(0,sy+24+i*17,1.5,'#8d8778');c.strokeStyle='#bcb5a6';c.lineWidth=1.6;c.strokeRect(11,sy+28,15,15);for(const m of[-1,1]){L([[m*22,sy-8],[m*25,bot]],'#27482f',9);L([[m*22+2*l,sy-8],[m*25+2*l,bot]],'#4b7a57',2)}}
  c.restore();for(const m of[-1,1]){C(m*w*.75,sy+34,m*w*.45,sy+44,m*w*.3,sy+66,'#0000002b',4);C(m*w*.8,bot-34,m*w*.4,bot-22,m*w*.2,bot-6,'#00000026',4)}soft(-w*.9*l,sy+60,30,95,'#120708',.5);soft(0,sy-2,30,16,'#1c0c08',.5);c.restore();
- if(her&&!q.sit){c.save();turn();const ap=()=>{M(-27,-134);c.lineTo(27,-134);Qd(35,-90,32,-46);Qd(0,-40,-32,-46);Qd(-35,-90,-27,-134)};shape(lin(-32*l,0,32*l,0,'#a3937b','#e3d6bd','#fbf2de'),ap);L([[-44,-130],[44,-130]],'#cdbd9f',6);c.strokeStyle='#a3937b';c.lineWidth=2;c.beginPath();M(-18,-100);c.lineTo(-17,-72);Qd(0,-66,17,-72);c.lineTo(18,-100);c.closePath();c.stroke();C(-8,-128,-13,-112,-10,-102,'#00000022',3);C(24,-120,20,-80,26,-50,'#00000020',3);c.restore()}
+ if(q.who=='her'&&!q.sit){c.save();turn();const ap=()=>{M(-27,-134);c.lineTo(27,-134);Qd(35,-90,32,-46);Qd(0,-40,-32,-46);Qd(-35,-90,-27,-134)};shape(lin(-32*l,0,32*l,0,'#a3937b','#e3d6bd','#fbf2de'),ap);L([[-44,-130],[44,-130]],'#cdbd9f',6);c.strokeStyle='#a3937b';c.lineWidth=2;c.beginPath();M(-18,-100);c.lineTo(-17,-72);Qd(0,-66,17,-72);c.lineTo(18,-100);c.closePath();c.stroke();C(-8,-128,-13,-112,-10,-102,'#00000022',3);C(24,-120,20,-80,26,-50,'#00000020',3);c.restore()}
  c.globalAlpha=LD.a*.8;C(w*.42*l,sy-8,w*.95*l,sy-4,(w+1)*l,sy+22,LD.rim,3);c.globalAlpha=1;c.restore()}
 function chair(x,y){spr('chair'+lk(),x,y,-100,-140,200,160,()=>chair_(x,y))}
 function chair_(x,y){const l=LD.d;soft(x-l*16,y+3,74,10,'#0a0508',.6);const f='#e9ecea',d='#9fa9a8';for(const[a,b,e]of[[-26,-30,1],[26,30,1],[-34,-42,0],[34,42,0]])limb([[x+a,y-60],[x+b,y-2]],e?8:10,e?6:8,e?'#8d9796':f);
@@ -578,7 +607,7 @@ function back(p,w,t){light(p,w,0);
 const crate=(x,y,w,h)=>spr('crate'+[x,w,h]+lk(),x,y,-60,-10,w+120,h+30,()=>crate_(x,y,w,h));
 const crate_=(x,y,w,h)=>{soft(x+w/2,y+h+2,w*.75,9,'#0a0508',.7);R(x,y,w,h,'#2a1812',3);for(let i=0;i<3;i++){const H=h/3-3,Y=y+1+i*(h/3);R(x,Y,w,H,lin(x,0,x+w,0,LD.d>0?'#5a3524':'#a5704c',LD.d>0?'#a5704c':'#5a3524'),2);C(x+6,Y+H*.4,x+w*.5,Y+H*.7,x+w-8,Y+H*.35,'#2a181266',1.6);O(x+7,Y+H/2,1.8,'#1c100c');O(x+w-7,Y+H/2,1.8,'#1c100c')}};
 const seat=(x,y,w)=>{for(const X of[x+14,x+w-14])R(X-5,y+8,10,800-y-8,'#3a241a',2);R(x,y,w,9,'#a5714c',3);R(x,y+9,w,5,'#4a2f22',2)};
-function front(p,w,t){const who=q=>{light(p,w,q.x);person(q,t)},ch=()=>{light(p,w,w.chair[0]);chair(...w.chair)};
+function front(p,w,t){const who=q=>{light(p,w,q.x);person(q,t)},ch=()=>{light(p,w,w.chair[0]);chair(...w.chair)};drawYou(p,w,t);
  if(p==0){ch();soft(1080,802,70,9,'#0a0508',.6);R(1050,742,80,58,lin(1050,0,1130,0,'#1f4c78','#3f88c4'),7);R(1050,770,80,4,'#ffffff44');R(1045,730,90,17,V(730,747,'#ffffff','#b9c6cc'),6);C(1064,730,1090,712,1116,730,'#dfe6e8',5);who(w.man);who(w.her);who(w.boy)}
  if(p==1){light(p,w,0);for(const x of[500,1050])R(x-5,296,10,508,lin(x-5,0,x+5,0,'#4a2f22','#a5764a'));soft(775,806,360,20,'#3a2010',.55);ch();light(p,w,w.her.x);person(w.her,t,'body');
   spr('stall',640,560,-70,-400,560,670,()=>{
@@ -619,13 +648,13 @@ function paint(p,t,s){const w=stage(p,t,s);back(p,w,t);front(p,w,t)}
 function fit(cv,w,h){const d=Math.min(devicePixelRatio||1,cv.id=='scene'||cv.id=='finder'?Q:2),W=cv._w||Math.round((cv.clientWidth||w)*d),H=Math.round(W*h/w);if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}return cv.getContext('2d')}
 let Q=2; // live canvases drop resolution on slow devices
 const FAR=['coming','leaving','sun','mirror','none'];
-function photo(cv,f){const[W,H]=Z[f.z],m=fit(cv,W,H),s=cv.width/W,w=stage(f.p,f.t,f.s),X=-(f.x-W/2),Y=-(f.y-H/2),k=f.z&&!FAR.includes(read(f).tag)?(f.z==2?7:4)*cv.width/700:0;still=!!cv._f;
+function photo(cv,f){const[W,H]=Z[f.z],m=fit(cv,W,H),s=cv.width/W,w=stage(f.p,f.t,f.s),X=-(f.x-W/2),Y=-(f.y-H/2),k=f.z&&!FAR.includes(read(f).tag)?(f.z==2?7:4)*cv.width/700:0;still=!!cv._f;you=f.c||'';
  if(k>1.2){const[v,g]=off(0,cv.width/k,cv.height/k),q=v.width/W;c=g;g.setTransform(q,0,0,q,X*q,Y*q);back(f.p,w,f.t);const[u,gu]=off(1,v.width/2,v.height/2);gu.drawImage(v,0,0,u.width,u.height);g.setTransform(1,0,0,1,0,0);g.globalAlpha=.6;g.drawImage(u,0,0,v.width,v.height);g.globalAlpha=1;c=m;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(v,0,0,cv.width,cv.height);c.setTransform(s,0,0,s,X*s,Y*s)}
  else{c=m;c.setTransform(s,0,0,s,X*s,Y*s);back(f.p,w,f.t)}
  front(f.p,w,f.t);still=false;film(cv,f.t+f.x)}
 function pic(f,alt=1){const v=document.createElement('canvas');v.className='bw';v.style.aspectRatio='3/2';if(alt){v.setAttribute('role','img');v.setAttribute('aria-label',read(f).text)}v._f=f;return v}
-function hero(){const v=$('hero');if(!v?.clientWidth)return;c=fit(v,1600,560);const s=v.width/1600;c.setTransform(s,0,0,s,0,-290*s);paint(2,15.6,0);film(v,3)}
-const develop=()=>{hero();plates()};
+function hero(){const v=$('hero');if(!v?.clientWidth)return;c=fit(v,1600,560);const s=v.width/1600;c.setTransform(s,0,0,s,0,-290*s);you=self_.c+'0';still=true;paint(2,15.6,0);still=false;film(v,3)}
+const develop=()=>{hero();plates();portraits()};
 const plates=()=>document.querySelectorAll('canvas').forEach(v=>v._f&&v.clientWidth&&photo(v,v._f));
 
 /* ---------- sound ---------- */
@@ -635,20 +664,46 @@ function snd(k){if(quiet)return;try{A=A||new(window.AudioContext||webkitAudioCon
 function play(A,k){const n=A.currentTime;if(k=='click'){for(const d of[0,.07]){const b=A.createBuffer(1,900,A.sampleRate),x=b.getChannelData(0);for(let i=0;i<900;i++)x[i]=(Math.random()*2-1)*(1-i/900)**3;const s=A.createBufferSource();s.buffer=b;const g=A.createGain();g.gain.value=.35;s.connect(g);g.connect(A.destination);s.start(n+d)}return}
  const ch={trust:[57,61,64],lonely:[57,60,67],hope:[57,64,71],hungry:[57,58,63],flat:[45]}[k];ch.forEach((m,i)=>{const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.0001,n+i*.12);g.gain.linearRampToValueAtTime(.09,n+i*.12+.08);g.gain.exponentialRampToValueAtTime(.0001,n+2.6);o.connect(g);g.connect(A.destination);o.start(n+i*.12);o.stop(n+2.7)})}
 
+/* ---------- your character: saved look, unlocks, screens ---------- */
+const NAMES=['Tola','Tobi','Temi','Dayo','Ife','Simi','Ebere','Chidera','Efe','Ayo','Uche','Kelechi','Ola','Nkem','Osas'];
+// what each locked thing asks for: [counter, how many, words]
+const LOCKS={h4:['cut',1,'Finish a cut with the critics'],h5:['judge',2,'Judge 2 photos'],h6:['daily',1,'Send a daily photo'],h7:['judge',10,'Judge 10 photos'],h8:['daily',3,'Send 3 daily photos'],p1:['link',1,'Send a cut to real people']},WON={h4:'a beanie',h5:'a headscarf',h6:'a straw hat',h7:'a gele',h8:'a fila cap',p1:'patterned cloth'};
+const any=n=>Math.floor(Math.random()*n);let pose=0;
+const self_=(()=>{let d;try{d=JSON.parse(localStorage.getItem('twelve-self'))}catch{}const n=v=>Number.isInteger(v)&&v>0?v:0;return{c:LOOK.test(d?.c+'0')?d.c:roll_(),name:clean(d?.name)||NAMES[any(NAMES.length)],did:Object.fromEntries(['cut','judge','daily','link'].map(k=>[k,n(d?.did?.[k])])),seen:Array.isArray(d?.seen)?d.seen.filter(k=>WON[k]):[]}})();
+function clean(x){return typeof x=='string'?x.replace(/\s+/g,' ').trim().slice(0,16):''}
+function roll_(){return[any(3),any(5),any(4),any(8),any(8),0].join('')}
+const keepSelf=()=>{try{localStorage.setItem('twelve-self',JSON.stringify(self_))}catch{}},has=k=>!LOCKS[k]||self_.did[LOCKS[k][0]]>=LOCKS[k][1],named=()=>{NAME.you=HE.you=IT.you=self_.name};
+function did(k,once){self_.did[k]=once?1:self_.did[k]+1;keepSelf()}
+named();keepSelf();
+// A plain portrait. face_ zooms in on the head and shoulders.
+function portrait(v,code,face_){if(!v.clientWidth)return;const[w,h]=face_?[180,180]:[230,390];c=fit(v,w,h);const s=v.width/w;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,v.width,v.height);c.setTransform(s,0,0,s,-(100-w/2)*s,-(face_?68:60)*s);LD={d:1,rim:'#ffe6b0',a:.5};const q={who:youKey(code+'3'),x:100,y:440};q.po={tu:0,dn:0,sm:.7,wv:0,lean:0,st:0,hy:headAt(q)[1]-q.y,y:q.y,a:reach(q,0),amp:0,go:1,ph:0};still=true;person(q,0);still=false}
+const portraits=()=>{portrait($('cardpic'),self_.c,1);portrait($('full'),self_.c)};
+const lists=new Intl.ListFormat('en');
+function drawCard(){const won=Object.keys(WON).filter(k=>has(k)&&!self_.seen.includes(k));$('cardname').textContent=self_.name;$('cardpic').setAttribute('aria-label',self_.name+', your character');$('cardtext').textContent=won.length?`You’ve unlocked ${lists.format(won.map(k=>WON[k]))}.`:'Your character. Find them in every place, and tell them what to do.';$('toself').textContent=won.length?'Try it on':'Change how they look'}
+function drawSelf(){for(const k in WON)if(has(k)&&!self_.seen.includes(k))self_.seen.push(k);keepSelf();if(document.activeElement!=$('nick'))$('nick').value=self_.name;$('full').setAttribute('aria-label',`${self_.name}: ${OUTFIT[self_.c[0]]}, ${HEAD[self_.c[2]].toLowerCase()}`);
+ const set=(i,v,id)=>{self_.c=self_.c.slice(0,i)+v+self_.c.slice(i+1);keepSelf();drawSelf();portraits();$(id)?.focus({preventScroll:true})};
+ const group=(title,i,items,dye,lock)=>{const h=document.createElement('h2'),d=document.createElement('div');h.textContent=title;d.className='row';d.append(...items.map((x,v)=>{const b=document.createElement('button'),k=lock+v;b.id='o'+i+v;b.setAttribute('aria-pressed',self_.c[i]==v);if(dye){b.className='dye';b.style.background=dye[v];b.setAttribute('aria-label',x)}else b.textContent=x;
+   if(lock&&!has(k)){const[n,m,w]=LOCKS[k],e=document.createElement('small');b.disabled=true;e.textContent=w+(m>1?` (${self_.did[n]} so far)`:'');b.append(e)}b.onclick=()=>set(i,v,b.id);return b}));return[h,d]};
+ $('opts').replaceChildren(...group('Outfit',0,OUTFIT),...group('Skin',1,['Skin 1','Skin 2','Skin 3','Skin 4','Skin 5'],SKINS.map(k=>k[1])),...group('Head',2,HEAD,0,'h'),...group('Top',3,DYES,TOPS),...group(self_.c[0]=='0'?'Wrapper':'Trousers',4,DYES2,LOWS),...group('Cloth',5,['Plain','Patterned'],0,'p'))}
+$('nick').oninput=()=>{self_.name=clean($('nick').value)||'Your character';named();keepSelf()};
+$('toself').onclick=()=>go('self');$('selfdone').onclick=()=>go('title');$('shuffle').onclick=()=>{self_.c=roll_();keepSelf();drawSelf();portraits()};
+function drawPose(){const s=$('pose');s.setAttribute('aria-label',`Tell ${self_.name} what to do`);s.replaceChildren(...POSES.map((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=self_.name+': '+x.toLowerCase();return o}));s.value=pose}
+{let byHand=0;$('pose').onpointerdown=()=>byHand=1;$('pose').onkeydown=()=>byHand=0;$('pose').onchange=()=>{pose=+$('pose').value;if(byHand)$('pose').blur()}}
+
 /* ---------- screens ---------- */
-function go(s){S.screen=s;for(const i of['title','route','shoot','edit','end','ask','judge','daily'])$(i).hidden=i!=s;$('cinema').hidden=s!='cinema';scrollTo(0,0);({route:drawRoute,shoot:drawShoot,edit:drawEdit,end:drawEnd,title:drawTitle,ask:drawAsk})[s]?.();if(s!='cinema')save();develop()}
+function go(s){S.screen=s;for(const i of['title','route','shoot','edit','end','ask','judge','daily','self'])$(i).hidden=i!=s;$('cinema').hidden=s!='cinema';scrollTo(0,0);({route:drawRoute,shoot:drawShoot,edit:drawEdit,end:drawEnd,title:drawTitle,ask:drawAsk,self:drawSelf})[s]?.();if(s!='cinema')save();develop()}
 const brief=()=>BRIEFS[S.brief];
 document.querySelectorAll('.wants').forEach(u=>u.append(...VIEW.map(v=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=v[0];l.append(b,v[4]);return l})));
 // The roll is kept in this browser. A new brief only replaces it once the first photo is taken.
 const KEY='twelve-roll',save=()=>{if(S.roll.length&&!S.daily)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 function saved(){try{const d=JSON.parse(localStorage.getItem(KEY)),int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
  if(!d||!int(d.brief,0,2)||!int(d.leg,0,2)||!Number.isFinite(d.seed)||!Array.isArray(d.route)||!LEGS.every((l,i)=>l.indexOf(d.route[i])>0))return null;
- if(!Array.isArray(d.roll)||!int(d.roll.length,1,12)||!d.roll.every(f=>f&&int(f.p,0,5)&&int(f.z,0,2)&&[f.s,f.t,f.x,f.y].every(Number.isFinite)))return null;
+ if(!Array.isArray(d.roll)||!int(d.roll.length,1,12)||!d.roll.every(f=>f&&int(f.p,0,5)&&int(f.z,0,2)&&[f.s,f.t,f.x,f.y].every(Number.isFinite)&&(f.c==null||LOOK.test(f.c))))return null;
  if(!Array.isArray(d.cut)||d.cut.length>5||new Set(d.cut).size!=d.cut.length||!d.cut.every(i=>int(i,0,d.roll.length-1)))return null;
  let screen=d.screen=='end'&&d.cut.length==5?'end':d.screen=='shoot'&&d.roll.length<12?'shoot':'edit';if(screen=='edit'&&d.roll.length<5)screen='shoot';
  const g=d.arg,arg=g&&int(g.i,0,d.cut.length-1)&&int(g.e,0,evidence(read(d.roll[d.cut[g.i]])).length-1)?{i:g.i,e:g.e}:null;
  return{screen,brief:d.brief,route:d.route.slice(0,3),leg:d.leg,seed:d.seed,roll:d.roll,cut:d.cut,arg}}catch{return null}}
-function drawTitle(){drawLinks();const d=saved(),b=$('resume');b.hidden=!d;if(d)b.textContent=d.screen=='end'?'Back to your last verdict':d.screen=='edit'?'Continue your cut':`Continue your roll (${d.roll.length} of 12 shot)`}
+function drawTitle(){drawLinks();drawCard();const d=saved(),b=$('resume');b.hidden=!d;if(d)b.textContent=d.screen=='end'?'Back to your last verdict':d.screen=='edit'?'Continue your cut':`Continue your roll (${d.roll.length} of 12 shot)`}
 $('resume').onclick=()=>{const d=saved();if(!d)return drawTitle();S=d;t=0;frozen=0;F={x:800,y:560,z:1};go(S.screen)};
 BRIEFS.forEach((b,i)=>{const e=document.createElement('button');e.id='brief'+i;e.innerHTML=`${b.t}<small>${b.d}</small>`;e.onclick=()=>{S={screen:'route',brief:i,route:S.route,leg:0,seed:1+Math.floor(Math.random()*1e9),roll:[],cut:[],arg:null};go('route')};$('briefs').append(e)});
 const FACE={p:2,t:7,x:548,y:588,z:2};[[{p:1,t:3,x:905,y:568,z:2},'Hungry'],[{p:2,t:3,x:270,y:738,z:2},'Lonely'],[{p:2,t:20,x:1110,y:585,z:1},'Hopeful']].forEach(([f,w])=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=w;d.append(pic(f),pic(FACE),b);$('demo').append(d)});
@@ -660,8 +715,8 @@ const here=()=>S.roll.filter(f=>f.s==S.seed+S.leg).length;
 let sure=0;function nextLabel(){clearTimeout(sure);sure=0;$('next').textContent=S.leg<2?'Go to '+TO[S.route[S.leg+1]]:'Develop the roll'}
 // Leaving early can't be undone, so the first press asks and the second one goes.
 function early(){if(sure||S.roll.length>=12||S.leg<2&&here()>=4)return false;$('next').textContent=S.leg<2?'Press again to leave':'Press again to finish';sure=setTimeout(nextLabel,4000);return true}
-const now=()=>({p:S.route[S.leg],s:S.seed+S.leg,t,...F});
-function drawShoot(){$('roll').hidden=!!S.daily;$('pace').hidden=!!S.daily;if(S.daily)return drawDailyShoot();$('where').textContent=PLACES[S.route[S.leg]];{const d=document.createElement('span');d.textContent=' '+brief().d;$('want').replaceChildren(brief().t+'.',d)}
+const now=()=>({p:S.route[S.leg],s:S.seed+S.leg,t,...F,...(pose<5?{c:self_.c+pose}:{})});
+function drawShoot(){drawPose();$('roll').hidden=!!S.daily;$('pace').hidden=!!S.daily;if(S.daily)return drawDailyShoot();$('where').textContent=PLACES[S.route[S.leg]];{const d=document.createElement('span');d.textContent=' '+brief().d;$('want').replaceChildren(brief().t+'.',d)}
  const n=here(),left=12-S.roll.length;$('pace').textContent=S.leg==2?`Last place. ${n} taken here.`:left<=4*(2-S.leg)?`${n} taken here. Save the last ${left} for later in the day.`:`${n} taken here. Aim for about 4 at each place.`;
  nextLabel();$('next').disabled=S.leg==2&&S.roll.length<5;
  $('snap').textContent=S.roll.length<12?`Shoot (${12-S.roll.length} left)`:'Roll finished';$('snap').disabled=S.roll.length>=12;
@@ -669,9 +724,9 @@ function drawShoot(){$('roll').hidden=!!S.daily;$('pace').hidden=!!S.daily;if(S.
  $('roll').replaceChildren(...Array.from({length:12},(_,i)=>S.roll[i]?pic(S.roll[i]):document.createElement('i')))}
 function hold(){const[W,H]=Z[F.z];F.x=clamp(F.x,W/2,1600-W/2);F.y=clamp(F.y,H/2,900-H/2)}
 function zoom(z){F.z=clamp(z,0,2);hold();document.querySelectorAll('#zoom button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z==F.z))}
-function shoot(){if(S.screen!='shoot'||S.roll.length>=(S.daily?1:12)||frozen>0)return;S.roll.push({p:S.route[S.leg],s:S.seed+S.leg,t:+t.toFixed(2),x:Math.round(F.x),y:Math.round(F.y),z:F.z});snd('click');frozen=.7;drawShoot();save();develop();if(S.daily){const f=S.roll[0];setTimeout(()=>S.screen=='shoot'&&S.roll[0]==f&&keepDaily(f),900)}if(S.roll.length==12)setTimeout(()=>S.screen=='shoot'&&go('edit'),1100)}
+function shoot(){if(S.screen!='shoot'||S.roll.length>=(S.daily?1:12)||frozen>0)return;S.roll.push({p:S.route[S.leg],s:S.seed+S.leg,t:+t.toFixed(2),x:Math.round(F.x),y:Math.round(F.y),z:F.z,...(pose<5?{c:self_.c+pose}:{})});snd('click');frozen=.7;drawShoot();save();develop();if(S.daily){const f=S.roll[0];setTimeout(()=>S.screen=='shoot'&&S.roll[0]==f&&keepDaily(f),900)}if(S.roll.length==12)setTimeout(()=>S.screen=='shoot'&&go('edit'),1100)}
 // A mouse or touch press must not keep focus, or space would press that button again instead of shooting.
-$('shoot').addEventListener('click',e=>{if(e.detail)document.activeElement?.blur()});
+$('shoot').addEventListener('click',e=>{if(e.detail&&e.target.tagName!='SELECT')document.activeElement?.blur()});
 $('snap').onclick=shoot;$('next').onclick=()=>{if(S.daily)return openDaily();if(early())return;clearTimeout(sure);sure=0;if(S.leg<2){S.leg++;t=0;frozen=0;F={x:800,y:560,z:F.z};hold();go('shoot')}else go('edit')};
 document.querySelectorAll('#zoom button').forEach(b=>b.onclick=()=>zoom(+b.dataset.z));
 const sv=$('scene'),fv=$('finder');let drag=null;
@@ -679,7 +734,7 @@ const aim=e=>{const b=sv.getBoundingClientRect();F.x=(e.clientX-b.left)/b.width*
 sv.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'||e.buttons)aim(e)});sv.addEventListener('pointerdown',e=>{aim(e);if(e.pointerType=='mouse'&&e.button==0)shoot();else sv.setPointerCapture(e.pointerId)});
 for(const v of[sv,fv])v.addEventListener('wheel',e=>{e.preventDefault();const n=performance.now();if(n-(v._w||0)>180&&Math.abs(e.deltaY)>3){v._w=n;zoom(F.z+(e.deltaY<0?1:-1))}},{passive:false});
 fv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];fv.setPointerCapture(e.pointerId)});fv.addEventListener('pointermove',e=>{if(!drag||!e.buttons)return;const k=Z[F.z][0]/fv.clientWidth;F.x-=(e.clientX-drag[0])*k;F.y-=(e.clientY-drag[1])*k;drag=[e.clientX,e.clientY];hold()});fv.addEventListener('pointerup',()=>drag=null);
-const held={};addEventListener('keydown',e=>{if(S.screen!='shoot'||e.ctrlKey||e.metaKey)return;if(e.code.startsWith('Arrow')){held[e.code]=1;e.preventDefault()}else if(/^Digit[123]$/.test(e.code))zoom(+e.code[5]-1);else if(e.code=='Space'&&!e.repeat&&e.target.tagName!='BUTTON'){e.preventDefault();shoot()}});addEventListener('keyup',e=>held[e.code]=0);addEventListener('blur',()=>{for(const k in held)held[k]=0});
+const held={};addEventListener('keydown',e=>{if(S.screen!='shoot'||e.ctrlKey||e.metaKey||e.target.tagName=='SELECT')return;if(e.code.startsWith('Arrow')){held[e.code]=1;e.preventDefault()}else if(/^Digit[123]$/.test(e.code))zoom(+e.code[5]-1);else if(e.code=='Space'&&!e.repeat&&e.target.tagName!='BUTTON'){e.preventDefault();shoot()}});addEventListener('keyup',e=>held[e.code]=0);addEventListener('blur',()=>{for(const k in held)held[k]=0});
 function drawEdit(){$('want2').textContent=brief().t+'. '+brief().d;
  $('sheet').replaceChildren(...S.roll.map((f,i)=>{const b=document.createElement('button'),n=S.cut.indexOf(i);b.id='f'+i;b.append(pic(f));b.setAttribute('aria-pressed',n>=0);b.style.background='none';if(n>=0){b.className='in';const e=document.createElement('em');e.textContent=n+1;b.append(e)}b.onclick=()=>{n>=0?S.cut.splice(n,1):S.cut.length<5&&S.cut.push(i);redo('f'+i)};return b}));
  $('cut').replaceChildren(...Array.from({length:5},(_,i)=>{const l=document.createElement('li'),k=S.cut[i];if(k==null){l.innerHTML=`<div class="slot"></div><span>Photo ${i+1}</span>`;return l}
@@ -725,7 +780,7 @@ if(SITE){dl={save({filename,data}){const a=document.createElement('a'),u=URL.cre
 $('send').onclick=async()=>{if(!made)return;const k=$('kept');k.textContent='';try{await navigator.share({files:[new File([made.blob],NAME_,{type:'image/png'})],text:`${brief().t}. Can you do better? https://${SITE}/`})}catch(e){if(e.name!='AbortError')k.textContent='Sharing didn’t work here. Save the picture instead.'}};
 window.claude?.use?.('downloads').then(d=>{dl=d;$('keep').hidden=!d}).catch(()=>{});
 $('keep').onclick=async()=>{if(!dl||!made)return;const k=$('kept');k.textContent='';try{await dl.save({filename:NAME_,data:made.blob});k.textContent='Sent to your downloads.'}catch{k.textContent='It wasn’t saved. You can still save it from the picture itself.'}};
-function drawEnd(){$('argue').hidden=true;making++;$('print').hidden=true;$('oops')?.remove();const r=result(),f=brief().f,best=bestCut(f);$('score').textContent=`${r.n} of 5 critics won`;$('line').textContent=brief().t;
+function drawEnd(){did('cut',1);$('argue').hidden=true;making++;$('print').hidden=true;$('oops')?.remove();const r=result(),f=brief().f,best=bestCut(f);$('score').textContent=`${r.n} of 5 critics won`;$('line').textContent=brief().t;
  $('note').textContent=(r.cap?'You were asked to make them trust her, but she’s barely in it. ':r.n==5?'You won the whole room. Now try the same roll on a different brief. ':r.n>=3?'Most of the room is with you. ':'They felt something, but not what you were asked for. ')+(best.n>r.n?`This roll has a cut that wins ${best.n} of 5.`:r.n<5?'No other cut of this roll does better without an argument. The rest needed different photos.':'');
  strip($('res'),S.cut,f,r);$('view').replaceChildren(...r.view.map(v=>{const l=document.createElement('li'),b=document.createElement('b');if(v.on)l.className='on';b.textContent=v.n;l.append(b,v.t);return l}));const acts=[...(SITE?[['Ask real people',()=>go('ask'),1]]:[]),['Cut it again',()=>{go('edit')},!SITE],['Make a photo strip',makePrint,0,'mkprint']];
  if(best.n>r.n)acts.push([`Show me the ${best.n} of 5 cut`,()=>{S.cut=[...best.c];S.arg=null;go('end')}]);
@@ -738,7 +793,7 @@ const DB='https://mdevkpyuoxdfnaufzsbk.supabase.co/rest/v1/rpc/',DBKEY='sb_publi
 const FEEL={trust:'Trust',lonely:'Loneliness',hope:'Hope',hungry:'Hunger',joy:'Joy',calm:'Calm',worry:'Worry',pride:'Pride',work:'Hard work',city:'The heartbeat of the city',flat:'Nothing much'},low=f=>FEEL[f].toLowerCase();
 const people=n=>n==1?'1 person':n+' people',LINK=/^#j-([0-9a-f]{12})$/,urlOf=id=>`https://${SITE}/#j-${id}`;
 let me_='';function me(){if(!me_){try{me_=localStorage.getItem('twelve-me')||''}catch{}if(!/^[0-9a-f-]{36}$/.test(me_)){me_=crypto.randomUUID();try{localStorage.setItem('twelve-me',me_)}catch{}}}return me_}
-async function call(fn,body){const r=await fetch(DB+fn,{method:'POST',headers:{apikey:DBKEY,'Content-Type':'application/json'},body:JSON.stringify({p_me:me(),...body}),signal:AbortSignal.timeout?.(15000)});if(!r.ok)throw Error(r.status);return r.json()}
+async function call(fn,body){const r=await fetch(DB+fn,{method:'POST',headers:{apikey:DBKEY,'Content-Type':'application/json'},body:JSON.stringify({p_me:me(),...body}),signal:AbortSignal.timeout?.(15000)});if(!r.ok)throw Error(r.status);return JSON.parse(await r.text(),(k,v)=>{if(v?.c!=null&&v.p!=null){if(LOOK.test(v.c))v.o=1;else delete v.c}return v})}
 let mem=[];const links=()=>{try{const a=JSON.parse(localStorage.getItem('twelve-links'));if(Array.isArray(a))return a.filter(l=>l&&/^[0-9a-f]{12}$/.test(l.id)&&FEEL[l.feeling])}catch{}return mem};
 function drawLinks(){const a=SITE?links():[];$('mine').hidden=!a.length;$('links').replaceChildren(...a.map(l=>{const b=document.createElement('button');b.textContent=`${FEEL[l.feeling]}, ${new Date(l.at).toLocaleDateString(undefined,{day:'numeric',month:'short'})}`;b.onclick=()=>openCut(l.id);return b}))}
 const chips=(el,keys,on,pick)=>el.replaceChildren(...keys.map(k=>{const b=document.createElement('button');b.id=el.id+'-'+k;b.textContent=FEEL[k];b.setAttribute('aria-pressed',k==on);b.onclick=()=>{for(const o of el.children)o.setAttribute('aria-pressed',o==b);pick(k)};return b}));
@@ -748,7 +803,7 @@ function drawAsk(){const f=cutNow(),sig=JSON.stringify(f);$('askpics').replaceCh
  const set=k=>{ask={feel:k,sig,id:links().find(l=>l.sig==sig&&l.feeling==k)?.id};say('askmsg','');showLink()};set(brief().f);chips($('meant'),Object.keys(FEEL).filter(k=>k!='flat'),ask.feel,set)}
 function showLink(){const id=ask.id;$('mklink').hidden=!!id;$('linked').hidden=!id;if(id){$('link').href=$('link').textContent=urlOf(id)}}
 $('mklink').onclick=async()=>{const a=ask,b=$('mklink');b.disabled=true;say('askmsg','Making your link…');
- try{const id=await call('share_cut',{p_feeling:a.feel,p_photos:cutNow()});a.id=id;mem=[{id,feeling:a.feel,at:Date.now(),sig:a.sig},...links()].slice(0,12);try{localStorage.setItem('twelve-links',JSON.stringify(mem))}catch{}
+ try{const id=await call('share_cut',{p_feeling:a.feel,p_photos:cutNow()});a.id=id;did('link');mem=[{id,feeling:a.feel,at:Date.now(),sig:a.sig},...links()].slice(0,12);try{localStorage.setItem('twelve-links',JSON.stringify(mem))}catch{}
   if(ask==a&&S.screen=='ask'){say('askmsg','');showLink();$('linked').scrollIntoView({block:'nearest'})}}catch{if(ask==a)say('askmsg','The link couldn’t be made. Check your connection and try again.')}b.disabled=false};
 const sendLink=async(id,el)=>{try{await navigator.share({text:'What do these five photos make you feel?',url:urlOf(id)})}catch(e){if(e.name!='AbortError')copy(urlOf(id),el)}};
 $('askback').onclick=()=>go('edit');$('sendlink').onclick=()=>sendLink(ask.id,'askmsg');$('copylink').onclick=()=>copy(urlOf(ask.id),'askmsg');$('answers').onclick=()=>openCut(ask.id);$('askreal').onclick=()=>go('ask');
@@ -763,7 +818,7 @@ function bars(felt,meant){const total=count(felt);return(total?[...new Set([mean
 function drawJudge(d){const n=opened;mark={feel:null,best:null};$('jask').hidden=d.open;
  $('jpics').replaceChildren(...d.photos.map((f,i)=>{const b=document.createElement(d.open?'div':'button'),s=document.createElement('span');s.textContent='Photo '+(i+1);b.append(pic(f),s);if(!d.open){b.id='best'+i;b.setAttribute('aria-pressed',false);b.onclick=()=>{mark.best=mark.best==i?null:i;[...$('jpics').children].forEach((o,j)=>o.setAttribute('aria-pressed',j==mark.best))}}return b}));
  if(!d.open){$('jh').textContent='What do you feel?';say('jp','Someone took these five photos and put them in this order. Look through them first. There’s no right answer.');$('spread').replaceChildren();act();$('answer').disabled=true;chips($('felt'),Object.keys(FEEL),null,k=>{mark.feel=k;$('answer').disabled=false});
-  $('answer').onclick=async()=>{$('answer').disabled=true;say('jmsg','Sending…');try{const v=await call('judge_cut',{p_id:d.id,p_feeling:mark.feel,p_best:mark.best});if(n==opened){say('jmsg','');drawJudge(v);scrollTo(0,0)}}catch{if(n==opened){say('jmsg','Your answer wasn’t sent. Check your connection and try again.');$('answer').disabled=false}}}}
+  $('answer').onclick=async()=>{$('answer').disabled=true;say('jmsg','Sending…');try{const v=await call('judge_cut',{p_id:d.id,p_feeling:mark.feel,p_best:mark.best});did('judge');if(n==opened){say('jmsg','');drawJudge(v);scrollTo(0,0)}}catch{if(n==opened){say('jmsg','Your answer wasn’t sent. Check your connection and try again.');$('answer').disabled=false}}}}
  else{const k=Object.keys(d.felt),total=k.reduce((a,f)=>a+d.felt[f],0),hit=d.felt[d.meant]||0,top=Math.max(...d.best),b=d.best.indexOf(top);
   $('jh').textContent=(d.mine?'You':'They')+' meant '+low(d.meant);
   say('jp',(d.yours?`You felt ${low(d.yours)}. `:'')+(total?`${hit} of ${people(total)} felt ${low(d.meant)}.`:'Nobody has answered yet. Send the link to a few people, then check back.')+(top&&d.best.filter(v=>v==top).length==1?` Photo ${b+1} did the most, for ${people(top)}.`:''));
@@ -798,11 +853,11 @@ function guessDaily(d,wrong){if(guess.day!=d.day)guess={day:d.day,tried:[]};cons
  $('dsend').onclick=()=>{if(feel==d.feeling)return end(n);guess.tried.push(feel);keepGuess();if(guess.tried.length>2)return end(0);guessDaily(d,feel);scrollTo(0,0)}}
 function judgeDaily(d){const n=opened,q=d.next;let feel=null;clearDaily('What do you feel?',d.open?'This photo is from an earlier day.':`Photo ${d.done+1} of ${d.need}. Someone took this to make you feel something. There’s no right answer.`);
  $('dpic').append(pic(q.photo));$('dq').textContent='What does it make you feel?';$('dsend').textContent='Send my answer';$('dask').hidden=false;$('dsend').disabled=true;chips($('dfelt'),Object.keys(FEEL),null,k=>{feel=k;$('dsend').disabled=false});dacts(d.open?['Back to today',()=>drawDaily(d)]:['Go to the start',leave]);develop();
- $('dsend').onclick=async()=>{$('dsend').disabled=true;say('dmsg','Sending…');try{const v=await call('daily_answer',{p_id:q.id,p_feeling:feel});if(n==opened){drawDaily(v);scrollTo(0,0)}}catch{if(n==opened){say('dmsg','Your answer wasn’t sent. Check your connection and try again.');$('dsend').disabled=false}}}}
+ $('dsend').onclick=async()=>{$('dsend').disabled=true;say('dmsg','Sending…');try{const v=await call('daily_answer',{p_id:q.id,p_feeling:feel});did('judge');if(n==opened){drawDaily(v);scrollTo(0,0)}}catch{if(n==opened){say('dmsg','Your answer wasn’t sent. Check your connection and try again.');$('dsend').disabled=false}}}}
 function shootDaily(){S={...fresh(),screen:'shoot',daily:1,route:[day.place,day.place,day.place],seed:day.seed};t=0;frozen=0;F={x:800,y:560,z:1};go('shoot')}
 function drawDailyShoot(){$('where').textContent=PLACES[day.place];$('want').textContent=`Make people feel ${low(day.feeling)}. One photo, and you can retake it.`;$('next').textContent='Back';$('next').disabled=false;$('snap').textContent='Take the photo';$('snap').disabled=S.roll.length>0;zoom(F.z)}
 function keepDaily(f){const n=++opened;clearDaily('Send this photo?',`People will say what it makes them feel. You mean ${low(day.feeling)}. Once it’s sent, you can’t change it.`);$('dpic').append(pic(f));
- dacts(['Send it',async()=>{const b=[...$('dacts').children];b.forEach(x=>x.disabled=true);say('dmsg','Sending…');try{const was=day.day,v=await call('daily_post',{p_photo:{p:f.p,s:f.s,t:f.t,x:f.x,y:f.y,z:f.z}});if(n!=opened)return;S=fresh();S.screen='daily';drawDaily(v);if(v.day!=was)say('dmsg','A new day started before your photo was sent, so here is the new one.');scrollTo(0,0)}
+ dacts(['Send it',async()=>{const b=[...$('dacts').children];b.forEach(x=>x.disabled=true);say('dmsg','Sending…');try{const was=day.day,v=await call('daily_post',{p_photo:{p:f.p,s:f.s,t:f.t,x:f.x,y:f.y,z:f.z,...(f.c?{c:f.c}:{})}});if(v.mine?.some(m=>m.day==v.day))did('daily');if(n!=opened)return;S=fresh();S.screen='daily';drawDaily(v);if(v.day!=was)say('dmsg','A new day started before your photo was sent, so here is the new one.');scrollTo(0,0)}
    catch{if(n==opened){say('dmsg','Your photo wasn’t sent. Check your connection and try again.');b.forEach(x=>x.disabled=false)}}},1],['Take it again',()=>{opened++;S.roll=[];frozen=0;go('shoot')}]);go('daily')}
 const invite=async()=>{const u=`https://${SITE}/#daily`;if(!navigator.share)return copy(u,'dmsg');try{await navigator.share({text:'I took a photo today to make you feel something. Can you tell what?',url:u})}catch(e){if(e.name!='AbortError')copy(u,'dmsg')}};
 $('daily0').onclick=()=>openDaily();
@@ -811,15 +866,15 @@ document.fonts?.ready.then(()=>{cache.clear();develop()});
 let last=0,slow=0,turn=0;function loop(n){const gap=n-last,dt=Math.min(.05,gap/1000||0);last=n;
  if(S.screen=='shoot'&&gap<400){slow=slow*.95+gap*.05;if(slow>27&&Q>.75){Q=Math.max(.75,Q*.75);slow=16}}
  if(S.screen=='shoot'){if(frozen>0)frozen-=dt;t+=dt;const v=620*dt*Z[F.z][0]/570;F.x+=((held.ArrowRight||0)-(held.ArrowLeft||0))*v;F.y+=((held.ArrowDown||0)-(held.ArrowUp||0))*v;hold();
-  turn^=1;const half=Q<=1;if(!half||turn||frozen>0){c=fit(sv,1600,900);const s=sv.width/1600;c.setTransform(s,0,0,s,0,0);paint(S.route[S.leg],t,S.seed+S.leg);const[W,H]=Z[F.z],x=F.x-W/2,y=F.y-H/2;c.fillStyle='#12050688';c.beginPath();c.rect(0,0,1600,900);c.rect(x,y,W,H);c.fill('evenodd');
+  turn^=1;const half=Q<=1;if(!half||turn||frozen>0){c=fit(sv,1600,900);const s=sv.width/1600;c.setTransform(s,0,0,s,0,0);you=now().c||'';paint(S.route[S.leg],t,S.seed+S.leg);const[W,H]=Z[F.z],x=F.x-W/2,y=F.y-H/2;c.fillStyle='#12050688';c.beginPath();c.rect(0,0,1600,900);c.rect(x,y,W,H);c.fill('evenodd');
   c.strokeStyle='#fff';c.lineWidth=6;c.lineCap='butt';const k=36;for(const[a,b,m,o]of[[x,y,1,1],[x+W,y,-1,1],[x,y+H,1,-1],[x+W,y+H,-1,-1]]){c.beginPath();c.moveTo(a+m*k,b);c.lineTo(a,b);c.lineTo(a,b+o*k);c.stroke()}
   }if(half&&turn&&!(frozen>0)){requestAnimationFrame(loop);return}
   const last_=S.roll[S.roll.length-1];if(frozen>.6){const g=fit(fv,3,2);g.setTransform(1,0,0,1,0,0);g.fillStyle='#000';g.fillRect(0,0,fv.width,fv.height)}else photo(fv,frozen>0&&last_?last_:now());
   const lab=read(frozen>0&&last_?last_:now()).text;if($('seen').textContent!=lab)$('seen').textContent=lab}
  requestAnimationFrame(loop)}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(develop,120)});
-function start(d){if(d?.S?.roll){S=Object.assign({route:[0,1,2],leg:d.S.place|0,seed:0,arg:null},d.S);if(S.screen=='cinema'||S.screen=='ask'||S.screen=='judge')S.screen='edit';if(S.screen=='daily'||S.daily)S=fresh()}const m=SITE&&location.hash.match(LINK);if(m)openCut(m[1]);else if(SITE&&location.hash=='#daily')openDaily();else go(S.screen);requestAnimationFrame(loop)}
+function start(d){if(d?.S?.roll){S=Object.assign({route:[0,1,2],leg:d.S.place|0,seed:0,arg:null},d.S);if(S.screen=='cinema'||S.screen=='ask'||S.screen=='judge')S.screen='edit';if(S.screen=='self')S.screen='title';if(S.screen=='daily'||S.daily)S=fresh()}const m=SITE&&location.hash.match(LINK);if(m)openCut(m[1]);else if(SITE&&location.hash=='#daily')openDaily();else go(S.screen);requestAnimationFrame(loop)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data);
-window.twelve={stage,shot(f){const v=pic(f);v.style.width='300px';document.body.append(v);photo(v,f);const u=v.toDataURL();v.remove();return u},sheet(a,g,live){for(const f of a){const v=live?document.createElement('canvas'):pic(f);v.style.width='100%';g.append(v);if(live){c=fit(v,1600,900);const s=v.width/1600;c.setTransform(s,0,0,s,0,0);paint(f[0],f[1],0)}else photo(v,f)}},get S(){return S},set S(v){S=v},go,read,judge,bestCut,F,headAt,world,Z,setT:v=>t=v,evidence,play,clock,get Q(){return Q}};
+window.twelve={stage,self:self_,set pose(v){pose=v;drawPose()},shot(f){const v=pic(f);v.style.width='300px';document.body.append(v);photo(v,f);const u=v.toDataURL();v.remove();return u},sheet(a,g,live){for(const f of a){const v=live?document.createElement('canvas'):pic(f);v.style.width='100%';g.append(v);if(live){you=live.length?live:'';c=fit(v,1600,900);const s=v.width/1600;c.setTransform(s,0,0,s,0,0);paint(f[0],f[1],0)}else photo(v,f)}},get S(){return S},set S(v){S=v},go,read,judge,bestCut,get F(){return F},headAt,world,Z,setT:v=>t=v,evidence,play,clock,get Q(){return Q}};
 }
 </script></body></html>
